@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import Globe from 'react-globe.gl';
-import { analyzeLocationByCoordinates, geocodeLocation, getCityHealthSnapshot } from '../services/geminiService';
+import { analyzeLocationByCoordinates, geocodeLocation, getCityHealthSnapshot } from '../services/geoSickService';
 import type { LocationAnalysisResult, Facility, CityHealthSnapshot } from '../types';
 import { LocationReport } from './LocationReport';
 import { CityHealthReport } from './CityHealthReport';
@@ -79,7 +79,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       setLocationAnalysis({ result: analysis, imageUrl: imageUrl });
       setPanelTitle(analysis.locationName);
     } catch (err) {
-      setError('Analysis failed. The Gemini quota might be exhausted. Please try again in a minute.');
+      setError(err instanceof Error && err.message ? err.message : "Couldn't load live data for this place. Please try again in a minute.");
     } finally {
       setIsLoading(false);
     }
@@ -97,7 +97,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         const snapshot = await getCityHealthSnapshot(city.name, city.country, language);
         setCitySnapshot(snapshot);
     } catch (err) {
-        setError('Failed to generate snapshot. Quota exceeded.');
+        setError(err instanceof Error && err.message ? err.message : "Couldn't load the snapshot for this city. Please try again in a minute.");
     } finally {
         setIsLoading(false);
     }
@@ -116,7 +116,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         const { lat, lng, foundLocationName } = await geocodeLocation(searchQuery);
         startLocationAnalysis(lat, lng, foundLocationName);
     } catch (err) {
-        setSearchError("Location not found.");
+        setSearchError(err instanceof Error && err.message ? err.message : "Location not found.");
     } finally {
         setIsSearching(false);
     }
@@ -155,11 +155,8 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             ref={globeEl}
             width={globeDimensions.width}
             height={globeDimensions.height}
-            globeImageUrl="//unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
-            globeTileEngineUrl={(x: number, y: number, z: number) => 
-                `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`
-            }
-            backgroundImageUrl="//unpkg.com/three-globe/example/img/night-sky.png"
+            globeImageUrl="/textures/earth-blue-marble.jpg"
+            backgroundImageUrl="/textures/night-sky.png"
             onGlobeClick={handleGlobeClick}
             atmosphereColor="lightblue"
             atmosphereAltitude={0.25}
@@ -221,7 +218,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     <div className="flex flex-col items-center justify-center h-full p-8 text-center">
                         <LoadingSpinner />
                         <p className="mt-4 text-slate-600 font-semibold">{analysisType === 'city' ? 'Compiling Health Snapshot...' : 'Analyzing local environmental data...'}</p>
-                        <p className="text-sm text-slate-500 mt-2">Checking Google Grounding sources...</p>
+                        <p className="text-sm text-slate-500 mt-2">Checking live weather and air-quality data...</p>
                     </div>
                 )}
                 {error && <div className="bg-red-50 text-red-700 p-4 m-4 rounded-lg border-l-4 border-red-500 shadow-sm">{error}</div>}
