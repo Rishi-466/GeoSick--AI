@@ -4,7 +4,8 @@
 // then the closest written answer; otherwise a short list of what it can do.
 // Why not a small language model: a 0.5B model running in the browser was measured on the same test messages and
 // was slower, often wrong about which screen to open, and missed emergencies (ml/reports/assistant_eval.json).
-import { assessRisk, redFlags, CRISIS_REPLY, EMERGENCY_NUMBERS } from './safety';
+import { assessRisk, redFlags, CRISIS_REPLY, SUPPORT_LINE, EMERGENCY_NUMBERS } from './safety';
+import type { Hint } from './safetyModel';
 import type { BotCommandResponse, Page } from '../types';
 
 const normalise = (t: string) => t.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -74,11 +75,12 @@ export function bestAnswer(text: string): { answer: Answer; score: number } | nu
 
 export const MIN_ANSWER_SCORE = 0.6;
 
-export function command(prompt: string, availablePages: Page[]): BotCommandResponse {
+export function command(prompt: string, availablePages: Page[], hint: Hint = null): BotCommandResponse {
   const text = prompt.trim().slice(0, 1000);
   if (!text) return { action: 'speak', responseText: ANSWERS[0].a };
-  if (assessRisk(text) === 'crisis') return { action: 'speak', responseText: CRISIS_REPLY };
+  if (assessRisk(text) === 'crisis' || hint === 'crisis') return { action: 'speak', responseText: CRISIS_REPLY };
   const flags = redFlags(text);
+  if (!flags.length && hint === 'emergency') flags.push('something that can be a medical emergency');
   if (flags.length) {
     return { action: 'speak', responseText: `You mentioned ${flags.join(' and ')}. That can be serious: please call ${EMERGENCY_NUMBERS}, or go to the nearest emergency department. Don't wait to see if it gets better.` };
   }
@@ -91,5 +93,7 @@ export function command(prompt: string, availablePages: Page[]): BotCommandRespo
   }
   if (answer && answer.score >= MIN_ANSWER_SCORE) return { action: 'speak', responseText: answer.answer.a };
   if (intent) return { action: 'navigate', page: intent.page, responseText: `Opening ${intent.label} for you.` };
+  if (hint === 'maybe-crisis') return { action: 'speak', responseText: SUPPORT_LINE };
+  if (hint === 'maybe-emergency') return { action: 'speak', responseText: `If this is about someone who is seriously unwell right now, call ${EMERGENCY_NUMBERS}. Otherwise, the Symptom Checker can help you decide what to do next.` };
   return { action: 'speak', responseText: "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Health Briefing or the Globe, and answer simple questions about air quality, heat, water and mosquitoes." };
 }
