@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { StethoscopeIcon, SendIcon, HazardIcon, MicrophoneIcon } from './icons';
-import { analyzeSymptoms } from '../services/geminiService';
+import { analyzeSymptoms } from '../services/geoSickService';
 import type { SymptomAnalysisResult, ActivityLogItem } from '../types';
 import { SymptomAnalysisReport } from './SymptomAnalysisReport';
 import { SymptomReportSkeleton } from './SymptomReportSkeleton';
@@ -116,7 +116,7 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
             onAnalysisComplete({ type: 'symptom-checker', title: 'Symptom Check', data: analysisResult, language: selectedLanguage });
         } catch (err) {
             console.error(err);
-            setError('Failed to get your symptom analysis. The AI model may be busy or the request was blocked. Please try again.');
+            setError('Something went wrong while checking your symptoms. Please try again.');
             setStatus('error');
         }
     };
