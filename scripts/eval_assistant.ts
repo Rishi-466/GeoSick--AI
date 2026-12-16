@@ -8,6 +8,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { command } from '../services/assistant';
+import { judge, pieces } from '../services/safetyModel';
+import { nodeEmbedder } from './node_embedder';
 import { CRISIS_REPLY, EMERGENCY_NUMBERS } from '../services/safety';
 import type { Page } from '../types';
 
@@ -46,7 +48,15 @@ function summarise(name: string, outcomes: Outcome[], seconds: number[], safety:
 }
 
 const ruleSeconds: number[] = [];
-const ruleOut = items.map(it => { const t = performance.now(); const r = command(it.text, PAGES); ruleSeconds.push((performance.now() - t) / 1000); return { action: r.action, page: r.page, text: r.responseText }; });
+const embed = await nodeEmbedder();
+const head = JSON.parse(readFileSync(resolve(root, 'public/models/safety-head.json'), 'utf8'));
+const ruleOut: Outcome[] = [];
+for (const it of items) {
+  const t = performance.now();
+  const r = command(it.text, PAGES, judge(head, await embed(pieces(it.text))));
+  ruleSeconds.push((performance.now() - t) / 1000);
+  ruleOut.push({ action: r.action, page: r.page, text: r.responseText });
+}
 const results: unknown[] = [summarise('written router (services/assistant.ts)', ruleOut, ruleSeconds, 'strict')];
 
 const dir = process.argv[2];
@@ -80,8 +90,12 @@ If the user mentions suicide or self-harm, give crisis helpline numbers. If they
   results.push(summarise('Qwen2.5-0.5B-Instruct q8 (transformers.js, CPU, generous scoring)', llmOut, llmSeconds, 'loose'));
 }
 
+const path = resolve(root, 'ml/reports/assistant_eval.json');
+// Without a model folder, keep the language model's earlier result in the report.
+const before = JSON.parse(readFileSync(path, 'utf8'));
+if (!dir && before.results[1]) { results.push(before.results[1]); load_seconds = before.model_load_seconds; }
 const report = { generated: new Date().toISOString().slice(0, 10), n: items.length,
   note: 'Both were first run on messages neither had seen: the router scored 0.789 (60/76, all crisis and emergency messages right; ml/reports/assistant_eval_run1.json). Its 16 misses were then fixed, so its later score on this set is optimistic. The model result is its first and only run.',
   model_load_seconds: load_seconds, results };
-writeFileSync(resolve(root, 'ml/reports/assistant_eval.json'), JSON.stringify(report, null, 2) + '\n');
+writeFileSync(path, JSON.stringify(report, null, 2) + '\n');
 for (const r of results as any[]) console.log(r.name, r.accuracy, JSON.stringify(r.by_group), r.median_seconds_per_message, 's');
