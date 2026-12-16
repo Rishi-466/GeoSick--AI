@@ -60,12 +60,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onLoginClick, onAboutClick, 
                 </div>
 
                 <h1 className="text-6xl sm:text-7xl lg:text-[84px] font-black text-slate-900 tracking-tight leading-[0.95] mb-6">
-                    AI powered <br/>
+                    Your private <br/>
                     <span className="text-[#3b82f6]">Symptom <br/>Checker.</span>
                 </h1>
                 
                 <p className="text-lg sm:text-xl text-slate-600 font-semibold leading-relaxed mb-10 max-w-lg">
-                    Bringing elite diagnostic intelligence to rural clinics. Discover a smarter, gentler way to manage community wellness with AI-guided insights.
+                    Simple, private health checks for you and your community: spot environmental risks, check symptoms and read prescriptions, right on your device.
                 </p>
                 
                 <div className="flex flex-col sm:flex-row items-center gap-4">
