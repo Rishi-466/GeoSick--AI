@@ -1,4 +1,8 @@
-/* GeoSick base stylesheet */
+/* GeoSick base stylesheet. Tailwind is built with the app (no CDN), so the app works offline. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 @layer base {
   body {
     margin: 0;
