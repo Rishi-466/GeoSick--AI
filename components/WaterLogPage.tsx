@@ -29,7 +29,7 @@ const useWaterReminder = (settings: WaterLogSettings['notifications']) => {
     }
 
     const checkAndNotify = () => {
-      if (Notification.permission !== 'granted') {
+      if (permissionNow() !== 'granted') {
         return;
       }
 
@@ -65,10 +65,13 @@ const useWaterReminder = (settings: WaterLogSettings['notifications']) => {
   }, [settings]);
 };
 
+// iPhone Safari has no Notification outside installed apps; reading it there crashed the whole screen.
+const permissionNow = (): NotificationPermission => ('Notification' in window ? Notification.permission : 'denied');
+
 export const WaterLogPage: React.FC<WaterLogPageProps> = ({ onBack }) => {
   const [settings, setSettings] = useState<WaterLogSettings>(DEFAULT_SETTINGS);
   const [log, setLog] = useState<WaterLogEntry[]>([]);
-  const [notificationPermission, setNotificationPermission] = useState(Notification.permission);
+  const [notificationPermission, setNotificationPermission] = useState(permissionNow);
   
   useEffect(() => {
     // Load settings
@@ -92,7 +95,7 @@ export const WaterLogPage: React.FC<WaterLogPageProps> = ({ onBack }) => {
     // Add event listener to check permission when tab visibility changes
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
-        setNotificationPermission(Notification.permission);
+        setNotificationPermission(permissionNow());
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -126,6 +129,7 @@ export const WaterLogPage: React.FC<WaterLogPageProps> = ({ onBack }) => {
   };
   
   const requestNotificationPermission = async () => {
+    if (!('Notification' in window)) return false;
     if (Notification.permission === 'granted') return true;
     const permission = await Notification.requestPermission();
     setNotificationPermission(permission);
