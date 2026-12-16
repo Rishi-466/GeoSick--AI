@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-16",
+ "messages": {
+  "emergency": 233,
+  "crisis": 280,
+  "safe": 408
+ },
+ "cv_macro_f1": {
+  "0.3": 0.8339,
+  "1": 0.8499,
+  "3": 0.8652,
+  "10": 0.8711,
+  "30": 0.8659,
+  "100": 0.8545
+ },
+ "chosen_C": 10,
+ "thresholds": {
+  "emergency": 0.75,
+  "crisis": 0.66,
+  "maybeEmergency": 0.38,
+  "maybeCrisis": 0.29
+ },
+ "cv_model_alone": {
+  "recall": {
+   "emergency": 0.721,
+   "crisis": 0.861,
+   "maybeEmergency": 0.901,
+   "maybeCrisis": 0.957
+  },
+  "recall_any_urgent_help": 0.799,
+  "false_alarm_rate": 0.096
+ }
+}
