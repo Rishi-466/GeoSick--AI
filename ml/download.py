@@ -13,8 +13,9 @@
                       plus the hand-checked blue-sky photos of GeoTrace (ml/commons_seed.json)
     The first run walks the categories and writes the file list into the manifest; later runs download exactly
     the files listed there, so the set does not change when Commons categories change.
-  Model -> public/models/dinov2-small/  (committed; this re-creates it)
-    onnx-community/dinov2-small (facebook/dinov2-small, Apache-2.0), int8 ONNX.
+  Models -> public/models/  (committed; this re-creates them), int8 ONNX, Apache-2.0
+    dinov2-small/  onnx-community/dinov2-small (facebook/dinov2-small): photo features
+    minilm/        Xenova/all-MiniLM-L6-v2 (sentence-transformers): sentence meaning for the safety check
 
 Be gentle: Commons rate-limits fast anonymous clients, so every API call waits 2 s. Resumable.
 Usage (from the repo root): ml/.venv/bin/python ml/download.py
@@ -35,8 +36,12 @@ UA = {"User-Agent": "geosick-ml/1.0 (dataset build script)"}
 API = "https://commons.wikimedia.org/w/api.php"
 PAUSE = 2.0
 FREE = ("cc0", "cc by", "cc-by", "public domain", "pd")
-MODEL = ("onnx-community/dinov2-small", "8b1f705a3a7f6f062f6bdd21986c1583d3ef105d",
-         ["config.json", "preprocessor_config.json", "onnx/model_quantized.onnx"])
+MODELS = {
+    "dinov2-small": ("onnx-community/dinov2-small", "8b1f705a3a7f6f062f6bdd21986c1583d3ef105d",
+                     ["config.json", "preprocessor_config.json", "onnx/model_quantized.onnx"]),
+    "minilm": ("Xenova/all-MiniLM-L6-v2", "751bff37182d3f1213fa05d7196b954e230abad9",
+               ["config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "onnx/model_quantized.onnx"]),
+}
 
 ROOTS = {
     "standing_water": (["Puddles"], 2, 260),
@@ -168,11 +173,11 @@ def main():
         print(label, sum("file" in f for f in items), "photos", flush=True)
     lists = {label: [f for f in items if "file" in f] for label, items in lists.items()}
     manifest = {**old, "photos": {"source": "Wikimedia Commons", "roots": {k: v[0] for k, v in ROOTS.items()}, "files": lists}, "models": {}}
-    repo, rev, paths = MODEL
-    for p in paths:
-        dest = ROOT / "public" / "models" / "dinov2-small" / p
-        fetch(f"https://huggingface.co/{repo}/resolve/{rev}/{p}", dest)
-        manifest["models"][f"dinov2-small/{p}"] = {"repo": repo, "revision": rev, "licence": "Apache-2.0", "sha256": sha256(dest)}
+    for name, (repo, rev, paths) in MODELS.items():
+        for p in paths:
+            dest = ROOT / "public" / "models" / name / p
+            fetch(f"https://huggingface.co/{repo}/resolve/{rev}/{p}", dest)
+            manifest["models"][f"{name}/{p}"] = {"repo": repo, "revision": rev, "licence": "Apache-2.0", "sha256": sha256(dest)}
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n")
     print("wrote ml/data_manifest.json:", {k: len(v) for k, v in lists.items()})
 
