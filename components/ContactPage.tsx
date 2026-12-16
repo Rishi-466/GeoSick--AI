@@ -90,17 +90,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
     if (status !== 'idle') return;
     
     setStatus('sending');
-    // Simulate API call
+    // GeoSick has no message service; nothing leaves the device.
     setTimeout(() => {
-      console.log('Form submitted:', { name, email, message });
       setStatus('sent');
     }, 1500);
   };
   
   const faqs = [
     { q: "Is GeoSick a replacement for a doctor?", a: "Absolutely not. GeoSick is an informational tool designed to provide insights into environmental health risks and potential conditions. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider with any health concerns." },
-    { q: "How does the AI analysis work?", a: "Our platform uses Google's advanced Gemini AI models. We provide the AI with data (like geographic coordinates or an image) and a carefully crafted prompt. The AI then analyzes this information to identify patterns, hazards, and potential health correlations based on its vast training data." },
-    { q: "Is my data private and secure?", a: "For this demonstration version, all user data, including login information and activity history, is stored locally in your browser's localStorage. No personal data is sent to or stored on our servers, ensuring your privacy. A production version would use a secure, dedicated authentication service." },
+    { q: "How does the analysis work?", a: "Photos and prescriptions are checked on your own device by small built-in models, so they are never uploaded. Location reports and your daily briefing use live weather and air-quality data from Open-Meteo, places come from OpenStreetMap, and outbreak news comes from the World Health Organization. Symptom and wellness guidance follows fixed, cautious rules and always tells you when to get help." },
+    { q: "Is my data private and secure?", a: "Your account, history and check-ins are stored only in this browser on this device, and passwords are stored as secure hashes. GeoSick has no servers. To get live data, your rounded location is sent to Open-Meteo and OpenStreetMap; nothing else about you is shared." },
     { q: "Who is GeoSick for?", a: "GeoSick is designed for everyone. Individuals can use it for personal health awareness, communities can monitor local environmental conditions, and public health organizations can leverage it for large-scale risk assessment and proactive planning." }
   ];
 
@@ -152,9 +151,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
                                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
                                     <CheckCircleIcon className="w-10 h-10 text-green-500" />
                                 </div>
-                                <h2 className="text-3xl font-bold text-slate-800">Message Sent!</h2>
+                                <h2 className="text-3xl font-bold text-slate-800">Thank You!</h2>
                                 <p className="mt-2 text-slate-600">
-                                    Thank you for reaching out. We've received your message and will get back to you shortly.
+                                    GeoSick doesn't have a message service yet, so your message hasn't been sent anywhere. To reach the team, please open an issue on the GeoSick project page on GitHub.
                                 </p>
                             </div>
                         ) : (
