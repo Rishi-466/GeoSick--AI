@@ -9,6 +9,7 @@
 // The triage text is worded so the report's colour matches it: emergency text says "prompt medical attention" (red),
 // urgent text says "consult" (amber), routine text uses neither (green).
 import { assessRisk, redFlags, CRISIS_REPLY, SUPPORT_LINE, EMERGENCY_NUMBERS } from './safety';
+import type { Hint } from './safetyModel';
 import type { SymptomAnalysisResult } from '../types';
 
 export type Triage = 'crisis' | 'emergency' | 'urgent' | 'routine';
@@ -73,13 +74,15 @@ const PATTERNS: Pattern[] = [
 ];
 
 /** Picks the triage level for a description. */
-export function triage(text: string): { level: Triage; reasons: string[] } {
-  if (assessRisk(text) === 'crisis') return { level: 'crisis', reasons: ['words about suicide, self-harm or overdose'] };
+export function triage(text: string, hint: Hint = null): { level: Triage; reasons: string[] } {
+  if (assessRisk(text) === 'crisis' || hint === 'crisis') return { level: 'crisis', reasons: ['words about suicide, self-harm or overdose'] };
   const flags = redFlags(text);
   if (flags.length) return { level: 'emergency', reasons: flags };
+  if (hint === 'emergency') return { level: 'emergency', reasons: ['something that can be a medical emergency'] };
   const t = normalise(text);
   const urgent = [...new Set(URGENT.filter(([re]) => re.test(t)).map(([, why]) => why))];
   if (urgent.length) return { level: 'urgent', reasons: urgent };
+  if (hint === 'maybe-emergency') return { level: 'urgent', reasons: ['symptoms that can sometimes be serious'] };
   return { level: 'routine', reasons: [] };
 }
 
@@ -92,9 +95,9 @@ export function matchConditions(text: string) {
 
 const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0]);
 
-export function analyse(symptoms: string): SymptomAnalysisResult {
+export function analyse(symptoms: string, hint: Hint = null): SymptomAnalysisResult {
   const text = symptoms.trim().slice(0, 2000);
-  const { level, reasons } = triage(text);
+  const { level, reasons } = triage(text, hint);
   if (level === 'crisis') {
     return {
       summary: CRISIS_REPLY,
@@ -110,7 +113,7 @@ export function analyse(symptoms: string): SymptomAnalysisResult {
     };
   }
   const conditions = level === 'emergency' ? [] : matchConditions(text);
-  const concern = assessRisk(text) === 'concern';
+  const concern = assessRisk(text) === 'concern' || hint === 'maybe-crisis';
   if (level === 'emergency') {
     return {
       summary: `You mentioned ${list(reasons)}. This can be a sign of a serious problem that needs help straight away. GeoSick can't assess emergencies.`,
@@ -140,7 +143,7 @@ export function analyse(symptoms: string): SymptomAnalysisResult {
   if (concern) steps.push(SUPPORT_LINE);
 
   const summary = level === 'urgent'
-    ? `You described ${list(reasons)}. This isn't an emergency from what you've written, but it's worth having a doctor check you soon.`
+    ? `You described ${list(reasons)}. It's worth having a doctor check you soon. If it is severe, sudden or getting worse, treat it as an emergency.`
     : conditions.length
       ? `From what you've described, this sounds like something that often gets better with self-care, but keep an eye on it.`
       : `GeoSick couldn't match your description to a common pattern. That doesn't mean anything is wrong; if you're worried, a doctor or pharmacist can help.`;
