@@ -7,9 +7,9 @@
       standing_water  Puddles
       waste_sewage    Litter, Garbage dumps, Illegal dumping, Waste in India, Open sewers
       flooding        Floods
-      mould_damp      Mold on buildings, Damp
+      mould_damp      Mold on buildings, Damp, Efflorescence, Water damage
       smoke_haze      the hand-checked smog and haze photos of the sister project GeoTrace (ml/commons_seed.json)
-      no_hazard       Quality images of streams, Quality images of street furniture in North Rhine-Westphalia,
+      no_hazard       Quality images of streams, street furniture, streets and parks, rooms of all kinds, walls, villages,
                       plus the hand-checked blue-sky photos of GeoTrace (ml/commons_seed.json)
     The first run walks the categories and writes the file list into the manifest; later runs download exactly
     the files listed there, so the set does not change when Commons categories change.
@@ -50,6 +50,13 @@ ROOTS = {
     "mould_damp": (["Mold on buildings", "Damp"], 2, 200),
     "no_hazard": (["Quality images of streams", "Quality images of street furniture in North Rhine-Westphalia"], 1, 200),
 }
+# Added after the first review: few usable mould photos (the category "Damp" turned out to hold a seaside town of that
+# name), and no ordinary rooms or streets among the photos without a hazard. (category, how many), files directly in it.
+EXTRA = {
+    "mould_damp": [("Efflorescence", 34), ("Water damage", 10)],
+    "no_hazard": [("Living rooms", 35), ("Bathrooms", 35), ("Kitchens", 35), ("Bedrooms", 35), ("Empty rooms", 30),
+                  ("Walls", 25), ("Quality images of streets", 40), ("Quality images of parks", 30), ("Villages in India", 40)],
+}
 SKIP_CATS = ("art", "painting", "map", "chart", "diagram", "video", "logo", "drawing", "illustration", "poster", "stamp",
              "postcard", "aerial", "satellite", "microscop", "culture", "fossil", "museum", "people", "portrait", "sign")
 
@@ -74,8 +81,7 @@ def api(**params):
     raise SystemExit("Commons API failed: " + url)
 
 
-def crawl(label: str):
-    roots, max_depth, cap = ROOTS[label]
+def crawl(label: str, roots: list, max_depth: int, cap: int):
     seen, titles, queue = set(), [], [(c, 0) for c in roots]
     while queue and len(titles) < cap * 4:
         cat, depth = queue.pop(0)
@@ -146,7 +152,11 @@ def main():
         lists = json.loads(crawl_cache.read_text())
     if not lists:
         seed = json.loads((ROOT / "ml" / "commons_seed.json").read_text())
-        lists = {label: crawl(label) for label in ROOTS}
+        lists = {label: crawl(label, *root) for label, root in ROOTS.items()}
+        for label, cats in EXTRA.items():
+            for cat, n in cats:
+                have = {f["title"] for items in lists.values() for f in items}
+                lists[label] += [f for f in crawl(label, [cat], 0, n) if f["title"] not in have]
         lists["smoke_haze"] = seed["smoke_haze"]
         lists["no_hazard"] = lists["no_hazard"] + seed["sky_clear"][::2]  # half the blue-sky set, so sky does not dominate
         crawl_cache.parent.mkdir(parents=True, exist_ok=True)
@@ -172,7 +182,7 @@ def main():
             f["file"], f["sha256"] = f"{label}/{dest.name}", digest
         print(label, sum("file" in f for f in items), "photos", flush=True)
     lists = {label: [f for f in items if "file" in f] for label, items in lists.items()}
-    manifest = {**old, "photos": {"source": "Wikimedia Commons", "roots": {k: v[0] for k, v in ROOTS.items()}, "files": lists}, "models": {}}
+    manifest = {**old, "photos": {"source": "Wikimedia Commons", "roots": {k: v[0] + [c for c, _ in EXTRA.get(k, [])] for k, v in ROOTS.items()}, "files": lists}, "models": {}}
     for name, (repo, rev, paths) in MODELS.items():
         for p in paths:
             dest = ROOT / "public" / "models" / name / p
