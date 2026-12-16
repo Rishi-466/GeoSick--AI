@@ -11,6 +11,23 @@ const headers = {
   'Strict-Transport-Security': 'max-age=31536000',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=(self), payment=(), usb=()',
+  // Photos and symptoms are read on the device: the page may only talk to this site and the public data services it names.
+  // blob: is how the text reader and the model runtime start their workers; inline styles come from React.
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "script-src 'self' 'wasm-unsafe-eval' blob:",
+    "worker-src 'self' blob:",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "connect-src 'self' data: blob: https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.private.coffee https://www.who.int",
+    'frame-src https://www.openstreetmap.org',
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+  ].join('; '),
 };
 
 const root = resolve(import.meta.dirname, '..');
@@ -61,6 +78,6 @@ writeFileSync(join(out, 'wrangler.json'), JSON.stringify({
   preview_urls: false,
   send_metrics: false,
   routes: [{ pattern: `${NAME}.${DOMAIN}/*`, zone_name: DOMAIN }],
-  assets: { directory: './public', binding: 'ASSETS', not_found_handling: 'single-page-application', run_worker_first: ['/api/*', ...Object.keys(big)] },
+  assets: { directory: './public', binding: 'ASSETS', not_found_handling: 'none', run_worker_first: ['/api/*', ...Object.keys(big)] },
 }, null, 2));
 console.log(`.cloudflare/ is ready for ${NAME}.${DOMAIN}. Split files: ${Object.keys(big).join(', ') || 'none'}`);
