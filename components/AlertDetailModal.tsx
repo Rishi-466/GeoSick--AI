@@ -39,7 +39,7 @@ export const AlertDetailModal: React.FC<{ alert: Alert, onClose: () => void }> =
                         <div className="flex-shrink-0">{getIconForCategory(alert.category, "w-6 h-6")}</div>
                         <h2 className="text-lg font-bold text-slate-800 truncate">{alert.title}</h2>
                     </div>
-                     <button onClick={onClose} className="p-2 rounded-full hover:bg-slate-200 flex-shrink-0">
+                     <button onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-slate-200 flex-shrink-0">
                         <CloseIcon className="w-6 h-6 text-slate-600" />
                     </button>
                 </header>
