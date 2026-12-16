@@ -82,16 +82,17 @@ export function describe(probs: number[], head: Pick<HazardHead, 'labels' | 'thr
   const order = probs.map((p, i) => [p, i] as const).sort((a, b) => b[0] - a[0]);
   const [pTop, iTop] = order[0];
   const top = head.labels[iTop];
-  const pct = Math.round(pTop * 100);
   const note = 'This is an estimate from the photo only. It can miss things that are hard to see (like germs in water or invisible pollution) and can be fooled by unusual photos.';
+  // The raw confidence runs too high to show as a percentage, so a named hazard quotes the held-out test instead (101 of 123 right).
+  const rate = 'In testing, GeoSick was right about 8 times in 10 when it named a hazard.';
   if (pTop < head.threshold) {
-    const guesses = order.slice(0, 2).map(([p, i]) => `${LABEL_NAMES[head.labels[i]]} (${Math.round(p * 100)}%)`).join(' or ');
+    const guesses = order.slice(0, 2).map(([, i]) => LABEL_NAMES[head.labels[i]]).join(' or ');
     return { top, confidence: pTop, hazards: [], diseases: [],
       summary: `GeoSick couldn't tell clearly what this photo shows. Its best guesses are ${guesses}. Try a clearer photo of the area, taken in daylight. ${note}` };
   }
   if (top === 'no_hazard') {
     return { top, confidence: pTop, hazards: [], diseases: [],
-      summary: `GeoSick didn't see an obvious environmental hazard in this photo (${pct}% sure). Things like dirty water, mould behind surfaces or polluted air aren't always visible. ${note}` };
+      summary: `GeoSick didn't see an obvious environmental hazard in this photo. Things like dirty water, mould behind surfaces or polluted air aren't always visible. ${note}` };
   }
   const labels: Exclude<Label, 'no_hazard'>[] = [top as Exclude<Label, 'no_hazard'>];
   // A second hazard is added when it is also clearly likely (for example rubbish in flood water).
@@ -100,7 +101,7 @@ export function describe(probs: number[], head: Pick<HazardHead, 'labels' | 'thr
   const hazards = labels.map(l => ({ hazard: INFO[l].hazard, description: INFO[l].description }));
   const diseases = labels.flatMap(l => INFO[l].diseases);
   return { top, confidence: pTop, hazards, diseases,
-    summary: `This photo most likely shows ${LABEL_NAMES[top]} (${pct}% sure)${labels[1] ? `, possibly with ${LABEL_NAMES[labels[1]]}` : ''}. Below are the health risks this can bring and simple ways to reduce them. ${note}` };
+    summary: `This photo most likely shows ${LABEL_NAMES[top]}${labels[1] ? `, possibly with ${LABEL_NAMES[labels[1]]}` : ''}. Below are the health risks this can bring and simple ways to reduce them. ${rate} ${note}` };
 }
 
 let loaded: Promise<{ extract: (img: unknown) => Promise<number[]>; head: HazardHead }> | null = null;
