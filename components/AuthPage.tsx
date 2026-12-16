@@ -52,10 +52,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
             if (!formData.name || !formData.phone || !formData.email) {
               throw new Error('Please fill in your name, mobile number and email.');
             }
+            if (formData.password.length < 6) {
+              throw new Error('Please use a password of at least 6 characters.');
+            }
             if (formData.password !== formData.confirm) {
               throw new Error("The two passwords don't match.");
             }
-            if (allUsers.some(u => u.phone === formData.phone || (u.email && u.email === formData.email))) {
+            if (allUsers.some(u => u.phone === formData.phone.trim() || (u.email && u.email === formData.email.trim().toLowerCase()))) {
               throw new Error('An account with this mobile number or email already exists on this device.');
             }
             
@@ -81,8 +84,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/10 backdrop-blur-md animate-fade-in">
-      <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-[1000px] min-h-[640px] flex flex-col md:flex-row overflow-hidden animate-fade-in-up">
+    <div className="fixed inset-0 z-[60] flex justify-center overflow-y-auto p-4 bg-slate-900/10 backdrop-blur-md animate-fade-in">
+      <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-[1000px] min-h-[640px] my-auto flex flex-col md:flex-row overflow-hidden animate-fade-in-up">
         
         {/* Left Branding Panel - Exact Screenshot 2 Match */}
         <div className="relative w-full md:w-[45%] h-64 md:h-auto overflow-hidden">
@@ -152,7 +155,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Mobile Number or Email</label>
                                 <input 
-                                    type="text" required 
+                                    aria-label="Mobile Number or Email" type="text" required 
                                     className="w-full px-5 py-4 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 focus:bg-white transition-all font-medium" 
                                     placeholder="you@example.com" 
                                     value={formData.identifier} 
@@ -163,10 +166,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
                             <div className="space-y-1.5">
                                 <div className="flex justify-between items-center mb-0.5 px-1">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Password</label>
-                                    <button type="button" className="text-[10px] font-black text-[#6366f1] hover:underline uppercase tracking-wider">Reset?</button>
+                                    <button type="button" onClick={() => setError("A forgotten password can't be reset: accounts exist only on this device. You can register again with another number or email.")} className="text-[10px] font-black text-[#6366f1] hover:underline uppercase tracking-wider">Reset?</button>
                                 </div>
                                 <input 
-                                    type="password" required 
+                                    aria-label="Password" type="password" required 
                                     className="w-full px-5 py-4 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 focus:bg-white transition-all font-medium" 
                                     placeholder="••••••••" 
                                     value={formData.password} 
@@ -180,7 +183,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
                                 <input 
-                                    type="text" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" 
+                                    aria-label="Full Name" type="text" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" 
                                     placeholder="Dr. Sarah Jenkins" 
                                     value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} 
                                 />
@@ -188,28 +191,28 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Mobile</label>
-                                    <input type="tel" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" placeholder="+91..." value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
+                                    <input aria-label="Mobile" type="tel" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" placeholder="+91..." value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
                                 </div>
                                 <div className="space-y-1.5">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Email</label>
-                                    <input type="email" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" placeholder="name@clinic.com" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
+                                    <input aria-label="Email" type="email" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" placeholder="name@clinic.com" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
                                 </div>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Password</label>
-                                    <input type="password" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" placeholder="••••••••" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} />
+                                    <input aria-label="Password" type="password" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" placeholder="••••••••" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} />
                                 </div>
                                 <div className="space-y-1.5">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Confirm</label>
-                                    <input type="password" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" placeholder="••••••••" value={formData.confirm} onChange={e => setFormData({...formData, confirm: e.target.value})} />
+                                    <input aria-label="Confirm" type="password" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" placeholder="••••••••" value={formData.confirm} onChange={e => setFormData({...formData, confirm: e.target.value})} />
                                 </div>
                             </div>
                         </div>
                     )}
 
                     {error && (
-                        <div className="p-4 bg-rose-50 text-rose-600 text-[11px] font-bold rounded-xl border border-rose-100 animate-fade-in flex items-center gap-2">
+                        <div role="alert" className="p-4 bg-rose-50 text-rose-600 text-[11px] font-bold rounded-xl border border-rose-100 animate-fade-in flex items-center gap-2">
                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span> {error}
                         </div>
                     )}
