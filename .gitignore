@@ -37,3 +37,4 @@ __pycache__/
 # Generated at install/build time
 public/tesseract/
 .archify/
+.cloudflare/
