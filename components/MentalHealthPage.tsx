@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { BrainCircuitIcon, SendIcon } from './icons';
-import { analyzeMentalHealth } from '../services/geminiService';
+import { analyzeMentalHealth } from '../services/geoSickService';
 import type { MentalHealthResult, ActivityLogItem } from '../types';
 import { MentalHealthReport } from './MentalHealthReport';
 import { LoadingSpinner } from './LoadingSpinner';
@@ -93,7 +93,7 @@ export const MentalHealthPage: React.FC<MentalHealthPageProps> = ({ onBack, onAn
             onAnalysisComplete({ type: 'mental-health', title: 'Mental Wellness Check-in', data: analysisResult, language });
         } catch (err) {
             console.error(err);
-            setError('Failed to get your wellness analysis. The AI model may be busy. Please try again.');
+            setError("Something went wrong while preparing your reflection. Please try again.");
             setStatus('error');
         }
     };
@@ -112,7 +112,7 @@ export const MentalHealthPage: React.FC<MentalHealthPageProps> = ({ onBack, onAn
                         <BrainCircuitIcon className="w-16 h-16 mx-auto text-indigo-500 mb-4" />
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-800">A Moment for You</h2>
                         <p className="mt-3 text-slate-600 max-w-prose mx-auto">
-                            Let's take a brief, confidential moment to check in with your well-being. Answer a few questions to receive a gentle, AI-powered reflection.
+                            Let's take a brief, confidential moment to check in with your well-being. Answer a few questions to receive a gentle reflection with ideas that may help. It's not a diagnosis, and your answers stay on this device.
                         </p>
                         <button
                             onClick={() => setStatus('answering')}
