@@ -33,7 +33,7 @@ export const ContactWaveBackground: React.FC = () => {
             <div
                 className="absolute w-[200%] max-w-none h-auto aspect-video animate-[slow-spin_120s_linear_infinite]"
                 style={{
-                    backgroundImage: `url(https://raw.githubusercontent.com/chrisrzhou/react-globe/main/textures/land_ocean_ice_cloud_2048.jpg)`,
+                    backgroundImage: `url(/textures/earth-blue-marble.jpg)`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     opacity: 0.1,
