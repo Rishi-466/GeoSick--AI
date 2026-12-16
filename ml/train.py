@@ -33,7 +33,7 @@ GRID = [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3]
 
 def fit(X, y, C):
     sc = StandardScaler().fit(X)
-    clf = LogisticRegression(C=C, max_iter=5000, class_weight="balanced").fit(sc.transform(X), y)
+    clf = LogisticRegression(alpha=1 / C, max_iter=5000, class_weight="balanced").fit(sc.transform(X), y)
     W = clf.coef_ / sc.scale_
     b = clf.intercept_ - W @ sc.mean_
     return W, b
