@@ -22,3 +22,18 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets and local settings
+.env
+.env.*
+
+# Machine learning working files (raw data is re-downloadable, see DATASET.md)
+ml/.venv
+ml/data
+ml/reports/*.cache.json
+__pycache__/
+*.pyc
+
+# Generated at install/build time
+public/tesseract/
+.archify/
