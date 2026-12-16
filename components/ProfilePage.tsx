@@ -11,6 +11,7 @@ interface ProfilePageProps {
   user: User;
   onBack: () => void;
   onUpdateUser: (updatedDetails: Partial<User>) => boolean;
+  onDeleteAccount: () => Promise<void>;
 }
 
 const formatDate = (dateString: string | null | undefined) => {
@@ -39,7 +40,7 @@ const formatDateTime = (dateString: string | null | undefined) => {
     }
 };
 
-export const ProfilePage: React.FC<ProfilePageProps> = ({ user, onBack, onUpdateUser }) => {
+export const ProfilePage: React.FC<ProfilePageProps> = ({ user, onBack, onUpdateUser, onDeleteAccount }) => {
     const [isEditing, setIsEditing] = useState(false);
     const [formData, setFormData] = useState<Partial<User>>({
         name: user.name,
@@ -72,6 +73,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ user, onBack, onUpdate
             setIsEditing(false);
         } else {
             alert("Failed to save profile. Please try again.");
+        }
+    };
+
+    const handleDelete = () => {
+        if (window.confirm('Delete your account, history, feedback and water log from this browser? This cannot be undone.')) {
+            onDeleteAccount().catch(() => alert('Some data could not be deleted. Clear this site\'s data in your browser settings.'));
         }
     };
 
@@ -138,6 +145,13 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ user, onBack, onUpdate
                                 </div>
                                 <span className="text-sm font-semibold text-blue-600">Change</span>
                             </button>
+                            <button onClick={handleDelete} className="flex items-center justify-between w-full p-4 text-left rounded-lg transition-colors hover:bg-slate-100">
+                                <div>
+                                    <p className="font-semibold text-slate-800">Delete my data</p>
+                                    <p className="text-sm text-slate-500">Remove your account, history and water log from this browser</p>
+                                </div>
+                                <span className="text-sm font-semibold text-red-600">Delete</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -157,11 +171,11 @@ const InfoField: React.FC<any> = ({ icon, label, name, value, isEditing, onChang
                 <label className="text-sm font-medium text-slate-500">{label}</label>
                 {isEditing ? (
                     as === 'select' ? (
-                        <select name={name} value={value || ''} onChange={onChange} className={commonInputClasses}>
+                        <select name={name} aria-label={label} value={value || ''} onChange={onChange} className={commonInputClasses}>
                             {children}
                         </select>
                     ) : (
-                        <input type={type} name={name} value={value || ''} onChange={onChange} className={commonInputClasses} />
+                        <input type={type} name={name} aria-label={label} value={value || ''} onChange={onChange} className={commonInputClasses} />
                     )
                 ) : (
                     <p className="text-base font-semibold text-slate-800 break-words">{value || 'Not provided'}</p>
@@ -235,22 +249,22 @@ const ChangePasswordModal: React.FC<{ user: User, onClose: () => void }> = ({ us
             <div className="bg-white rounded-xl shadow-2xl w-full max-w-md animate-fade-in-up" onClick={e => e.stopPropagation()}>
                 <header className="p-4 flex justify-between items-center border-b border-slate-200">
                      <h2 className="text-lg font-bold text-slate-800">Change Password</h2>
-                     <button onClick={onClose} className="p-2 rounded-full hover:bg-slate-200 flex-shrink-0">
+                     <button onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-slate-200 flex-shrink-0">
                         <CloseIcon className="w-6 h-6 text-slate-600" />
                     </button>
                 </header>
                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
                     <div>
                         <label className="block text-sm font-medium text-slate-700 mb-1">Current Password</label>
-                        <input type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                        <input type="password" aria-label="Current Password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
                     </div>
                     <div>
                         <label className="block text-sm font-medium text-slate-700 mb-1">New Password</label>
-                        <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                        <input type="password" aria-label="New Password" value={newPassword} onChange={e => setNewPassword(e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
                     </div>
                      <div>
                         <label className="block text-sm font-medium text-slate-700 mb-1">Confirm New Password</label>
-                        <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                        <input type="password" aria-label="Confirm New Password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
                     </div>
                     {error && <p className="text-sm text-red-600">{error}</p>}
                     {success && <p className="text-sm text-green-600">{success}</p>}
