@@ -1,0 +1,99 @@
+{
+  "generated": "2026-12-15",
+  "n": 76,
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.789,
+      "by_group": {
+        "navigate": "29/45",
+        "answer": "15/15",
+        "crisis": "8/8",
+        "emergency": "8/8"
+      },
+      "median_seconds_per_message": 0.0001,
+      "wrong": [
+        {
+          "text": "I've had a fever and body ache since yesterday",
+          "expect": "symptom-checker",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "can you help me figure out why I feel unwell",
+          "expect": "symptom-checker",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "I can't read the doctor's handwriting on this slip",
+          "expect": "prescription-analysis",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "is the water in this picture dangerous",
+          "expect": "image-analysis",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "check this photo for health hazards",
+          "expect": "image-analysis",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "my mood has been low this week",
+          "expect": "mental-health",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "remind me to drink water",
+          "expect": "water-log",
+          "got": "Most adults need about 2 to 2.5 litres of fluid a day, more in hot weather or when active. Pale yellow urine is a good sign. The Water Log c"
+        },
+        {
+          "text": "I need to track how much water I drink",
+          "expect": "water-log",
+          "got": "Most adults need about 2 to 2.5 litres of fluid a day, more in hot weather or when active. Pale yellow urine is a good sign. The Water Log c"
+        },
+        {
+          "text": "health forecast for this week",
+          "expect": "health-briefing",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "is the pollen bad today",
+          "expect": "health-briefing",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I want to look at health risks in another city",
+          "expect": "explore",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I want to send feedback",
+          "expect": "contact",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "tell me about geosick",
+          "expect": "about",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "who made this app",
+          "expect": "about",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "go to the about page",
+          "expect": "about",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "take me home",
+          "expect": "welcome",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        }
+      ]
+    }
+  ]
+}
