@@ -73,8 +73,7 @@ export async function searchPlace(query: string): Promise<{ lat: number; lng: nu
 
 export const OVERPASS_SERVERS = [
   'https://overpass-api.de/api/interpreter',
-  'https://overpass.private.coffee/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter', // overpass.kumi.systems is the same machine
 ];
 export const FACILITIES_BUSY = "The free map servers that list nearby hospitals, clinics and pharmacies aren't answering right now. Please try again in a few minutes.";
 
@@ -82,7 +81,7 @@ type OverpassEl = { lat?: number; lon?: number; center?: { lat: number; lon: num
 
 export function overpassQuery(lat: number, lng: number, radiusM: number) {
   const a = `(around:${radiusM},${lat.toFixed(3)},${lng.toFixed(3)})`;
-  return `[out:json][timeout:15];(nwr["amenity"~"^(hospital|clinic|doctors|pharmacy)$"]${a};nwr["healthcare"~"^(hospital|clinic|pharmacy)$"]${a};);out center 60;`;
+  return `[out:json][timeout:9];(nwr["amenity"~"^(hospital|clinic|doctors|pharmacy)$"]${a};nwr["healthcare"~"^(hospital|clinic|pharmacy)$"]${a};);out center 60;`;
 }
 
 /** Overpass elements -> named facilities. Unnamed places are left out rather than given made-up names. */
@@ -108,26 +107,43 @@ const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: num
   return 12742 * Math.asin(Math.sqrt(h));
 };
 
-/** Up to 15 named facilities within 5 km (OpenStreetMap). Empty list = OpenStreetMap lists none. Throws when no server answers. */
+type NominatimHit = { name?: string; lat: string; lon: string; category?: string; type?: string };
+
+/** The same OpenStreetMap places through Nominatim's search, for when every Overpass server is down. Three searches, one a second. */
+async function facilitiesFromSearch({ lat, lng }: { lat: number; lng: number }): Promise<OverpassEl[]> {
+  const dLat = 5 / 111, dLng = dLat / Math.max(0.1, Math.cos(lat * Math.PI / 180));
+  const box = [lng - dLng, lat + dLat, lng + dLng, lat - dLat].map(n => n.toFixed(3)).join(',');
+  const found: OverpassEl[] = [];
+  for (const kind of ['hospital', 'clinic', 'pharmacy']) {
+    const hits = await nominatim<NominatimHit[]>(`search?format=jsonv2&accept-language=en&limit=40&bounded=1&viewbox=${box}&q=${kind}`);
+    for (const h of hits) {
+      if (h.type === kind && h.name) found.push({ lat: +h.lat, lon: +h.lon, tags: { amenity: kind, name: h.name } });
+    }
+  }
+  return found;
+}
+
+/** Up to 15 named facilities within about 5 km (OpenStreetMap). Empty list = OpenStreetMap lists none. Throws when no server answers. */
 export async function nearbyFacilities(coords: { lat: number; lng: number }): Promise<Omit<Facility, 'distance'>[]> {
   const key = `gs_fac_${coords.lat.toFixed(3)}_${coords.lng.toFixed(3)}`;
   const hit = cache.get<Omit<Facility, 'distance'>[]>(key);
   if (hit) return hit;
   const body = new URLSearchParams({ data: overpassQuery(coords.lat, coords.lng, 5000) });
-  let lastError: unknown = new NetworkError(FACILITIES_BUSY);
-  for (const server of OVERPASS_SERVERS) {
+  const overpass = (server: string) => async () => {
+    const r = await getJSON<{ elements?: OverpassEl[]; remark?: string }>(server, { method: 'POST', body }, 10000, FACILITIES_BUSY, 1);
+    if (r.remark && !r.elements?.length) throw new NetworkError(FACILITIES_BUSY);
+    return r.elements ?? [];
+  };
+  for (const ask of [...OVERPASS_SERVERS.map(overpass), () => facilitiesFromSearch(coords)]) {
     try {
-      const r = await getJSON<{ elements?: OverpassEl[]; remark?: string }>(server, { method: 'POST', body }, 20000, FACILITIES_BUSY);
-      if (r.remark && !r.elements?.length) throw new NetworkError(FACILITIES_BUSY);
-      const list = toFacilities(r.elements ?? [])
+      const list = toFacilities(await ask())
         .sort((a, b) => haversineKm(coords, a) - haversineKm(coords, b))
         .slice(0, 15);
       cache.set(key, list, 60 * 24 * 7);
       return list;
-    } catch (e) {
-      lastError = e;
-      if (isOffline()) break;
+    } catch {
+      if (isOffline()) throw new NetworkError();
     }
   }
-  throw lastError;
+  throw new NetworkError(FACILITIES_BUSY);
 }
