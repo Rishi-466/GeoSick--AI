@@ -229,6 +229,7 @@ export const WelcomePage: React.FC<{
                                 </div>
                                 <button 
                                     onClick={onWaterLog}
+                                    aria-label="Open the Water Log"
                                     className="p-3 bg-cyan-50 text-cyan-600 rounded-2xl hover:bg-cyan-600 hover:text-white transition-all active:scale-90"
                                 >
                                     <GlassWaterIcon className="w-6 h-6" />
@@ -274,7 +275,7 @@ export const WelcomePage: React.FC<{
                         {/* Activity History Quick Look */}
                         <div className="bg-white rounded-[2.5rem] p-6 border border-slate-200 shadow-sm">
                             <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-6 px-2">Analysis Activity</h3>
-                            <ActivityHistoryMini />
+                            <ActivityHistoryMini phone={user.phone} />
                         </div>
 
                     </div>
@@ -284,12 +285,12 @@ export const WelcomePage: React.FC<{
     );
 };
 
-const ActivityHistoryMini: React.FC = () => {
+const ActivityHistoryMini: React.FC<{ phone: string }> = ({ phone }) => {
     const [history, setHistory] = useState<ActivityLogItem[]>([]);
 
     useEffect(() => {
         const stored = localStorage.getItem(ACTIVITY_HISTORY_KEY);
-        if (stored) setHistory(JSON.parse(stored).slice(0, 3));
+        if (stored) setHistory(JSON.parse(stored).filter((a: ActivityLogItem) => a.userPhone === phone).slice(0, 3));
     }, []);
 
     if (history.length === 0) return <p className="text-xs text-slate-400 italic px-2">No recent checks yet.</p>;
