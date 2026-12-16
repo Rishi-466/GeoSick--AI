@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { getHealthForecast } from '../services/geminiService';
+import { getHealthForecast } from '../services/geoSickService';
 import type { HealthForecast as HealthForecastData, RiskFactor } from '../types';
 import { HealthForecastSkeleton } from './HealthForecastSkeleton';
 import { NewspaperIcon, PrecautionIcon, HazardIcon, SunIcon, WindIcon, SummaryIcon } from './icons';
@@ -62,7 +62,7 @@ export const HealthForecast: React.FC<HealthForecastProps> = ({ onBack }) => {
                     setStatus('success');
                 } catch (err) {
                     console.error(err);
-                    setError("Failed to generate your health briefing. The AI model might be busy. Please try again later.");
+                    setError(err instanceof Error && err.message ? err.message : "Couldn't load your health briefing. Please try again in a moment.");
                     setStatus('error');
                 }
             },
