@@ -1,8 +1,8 @@
 {
- "note": "Run 2. Run 1 (ml/reports/prescription_eval_run1.json) was the single held-out test score: precision 0.995, recall 0.941. Looking at its misses showed a bug in building the medicine list (salts such as 'dihydrochloride' were not stripped, so 'levocetirizine' was missing; names like 'omeprazole and' were left over). The list was fixed and the test photos scored again, so run 2 is no longer a held-out number. The remaining misses are mostly OCR errors and names the list does not have (for example the brand Flomax).",
- "date": "2026-12-15",
+ "note": "'fresh_test' is the held-out score: 200 photos drawn after the last change to the medicine list and scored once. 'test' is not held out any more: the first run on it (ml/reports/prescription_eval_run1.json: precision 0.995, recall 0.941) exposed mistakes in the list that were then fixed.",
+ "date": "2026-12-16",
  "ocr": "tesseract.js 7 (LSTM), English 4.0.0_best_int, in Node on CPU (same files the app ships)",
- "data": "Synthetic photos drawn by ml/make_prescriptions.py: 150 typed, 150 handwriting-style fonts, phone-photo damage. Not real handwriting.",
+ "data": "Synthetic photos drawn by ml/make_prescriptions.py: half typed, half handwriting-style fonts, phone-photo damage. Not real handwriting.",
  "chosen_on_val": {
   "minLength": 4,
   "oneEditFrom": 5,
@@ -40,15 +40,50 @@
    "f1": 0.982
   }
  ],
+ "fresh_test": {
+  "all": {
+   "names": 599,
+   "found": 575,
+   "missed": 24,
+   "wrong_extra": 1,
+   "precision": 0.998,
+   "recall": 0.96,
+   "f1": 0.979,
+   "unknown_brands": 105,
+   "unknown_brands_matched_to_something": 0
+  },
+  "typed": {
+   "names": 295,
+   "found": 288,
+   "missed": 7,
+   "wrong_extra": 0,
+   "precision": 1,
+   "recall": 0.976,
+   "f1": 0.988,
+   "unknown_brands": 57,
+   "unknown_brands_matched_to_something": 0
+  },
+  "handwriting-style": {
+   "names": 304,
+   "found": 287,
+   "missed": 17,
+   "wrong_extra": 1,
+   "precision": 0.997,
+   "recall": 0.944,
+   "f1": 0.97,
+   "unknown_brands": 48,
+   "unknown_brands_matched_to_something": 0
+  }
+ },
  "test": {
   "all": {
    "names": 630,
    "found": 601,
    "missed": 29,
-   "wrong_extra": 2,
-   "precision": 0.997,
+   "wrong_extra": 1,
+   "precision": 0.998,
    "recall": 0.954,
-   "f1": 0.975,
+   "f1": 0.976,
    "unknown_brands": 83,
    "unknown_brands_matched_to_something": 0
   },
@@ -67,10 +102,10 @@
    "names": 332,
    "found": 315,
    "missed": 17,
-   "wrong_extra": 2,
-   "precision": 0.994,
+   "wrong_extra": 1,
+   "precision": 0.997,
    "recall": 0.949,
-   "f1": 0.971,
+   "f1": 0.972,
    "unknown_brands": 37,
    "unknown_brands_matched_to_something": 0
   }
