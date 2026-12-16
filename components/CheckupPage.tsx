@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { geocodeLocation, findFacilitiesByCoordinates } from '../services/geminiService';
+import { geocodeLocation, findFacilitiesByCoordinates } from '../services/geoSickService';
 import { HeartPulseIcon, BuildingOfficeIcon, UserIcon, SendIcon, DirectionsIcon, MagnifyingGlassIcon, CrosshairsIcon, CheckCircleIcon } from './icons';
 import { LoadingSpinner } from './LoadingSpinner';
 import type { Facility } from '../types';
@@ -36,7 +36,7 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
     
     const [paidFormStatus, setPaidFormStatus] = useState<PaidFormStatus>('idle');
     const [formState, setFormState] = useState({ name: '', address: '', phone: '', date: '', email: '' });
-    const [mapQuery, setMapQuery] = useState<string | null>(null);
+    const [mapQuery, setMapQuery] = useState<{ lat: number; lng: number } | null>(null);
     
     // State for address verification
     const [geocodingStatus, setGeocodingStatus] = useState<GeocodingStatus>('idle');
@@ -73,7 +73,7 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
             setLocationStatus('success');
         } catch (error) {
             console.error("Facility finding error:", error);
-            setLocationError("Could not find facilities. The AI model might be busy or unavailable.");
+            setLocationError(error instanceof Error && error.message ? error.message : "Couldn't load nearby facilities. Please try again in a few minutes.");
             setLocationStatus('error');
         }
     };
@@ -132,9 +132,8 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
     const handlePaidSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         setPaidFormStatus('sending');
-        // Simulate API call
+        // GeoSick has no booking service: the request is only shown back to you so you can pass it to a clinic.
         setTimeout(() => {
-            console.log('Appointment request submitted:', formState);
             setPaidFormStatus('sent');
         }, 1500);
     };
@@ -164,9 +163,9 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
         setMapQuery(null);
 
         try {
-            const { foundLocationName } = await geocodeLocation(formState.address);
+            const { foundLocationName, lat, lng } = await geocodeLocation(formState.address);
             setVerifiedAddress(foundLocationName);
-            setMapQuery(foundLocationName); // Use the verified name for the map query
+            setMapQuery({ lat, lng }); // OpenStreetMap shows the verified point
             setGeocodingStatus('success');
         } catch (error) {
             console.error("Geocoding error:", error);
@@ -265,7 +264,7 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
                             ) : (
                                 <div className="p-4 mt-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 animate-fade-in text-center" role="alert">
                                     <p className="font-bold">No Facilities Found</p>
-                                    <p className="text-sm">Our AI couldn't find any health facilities within a 5km radius.</p>
+                                    <p className="text-sm">OpenStreetMap doesn't list any named hospitals, clinics or pharmacies within 5 km of this place.</p>
                                 </div>
                             )
                         )}
@@ -278,15 +277,15 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
                         <UserIcon className="w-10 h-10 text-green-500"/>
                         <div>
                             <h2 className="text-2xl font-bold text-slate-800">Personalized In-Person Visit</h2>
-                            <p className="text-slate-500 text-sm">Paid consultation</p>
+                            <p className="text-slate-500 text-sm">Prepare a request for a clinic</p>
                         </div>
                     </div>
                     {paidFormStatus === 'sent' ? (
                         <div className="flex-grow flex flex-col items-center justify-center text-center p-6 sm:p-8 bg-green-50 rounded-lg mt-4 animate-fade-in border-t-4 border-green-400">
                             <CheckCircleIcon className="w-16 h-16 text-green-500" />
-                            <h3 className="text-2xl font-bold text-green-800 mt-4">Appointment Requested!</h3>
+                            <h3 className="text-2xl font-bold text-green-800 mt-4">Request Ready</h3>
                             <p className="text-green-700 mt-2 max-w-md">
-                                Your request has been successfully submitted. We will send a confirmation email to <strong>{formState.email}</strong> shortly.
+                                GeoSick doesn't book appointments, so nothing has been sent. Share these details with a clinic near you to arrange your visit; they can confirm by email at <strong>{formState.email}</strong>.
                             </p>
                             <div className="mt-6 text-left w-full max-w-sm bg-white p-4 rounded-lg border border-green-200">
                                 <p className="text-sm font-semibold text-slate-700">Booking Summary:</p>
@@ -311,7 +310,7 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
                         </div>
                     ) : (
                         <form onSubmit={handlePaidSubmit} className="mt-4 border-t border-slate-200 pt-4 space-y-4">
-                            <p className="text-sm text-slate-600">Fill out the form to request a health professional visit. We'll confirm your appointment via email.</p>
+                            <p className="text-sm text-slate-600">Fill in your details to prepare a visit request you can share with a clinic. GeoSick doesn't book appointments or send anything.</p>
                             <div>
                                 <label htmlFor="name" className="block text-sm font-medium text-slate-700">Full Name</label>
                                 <input type="text" name="name" id="name" required value={formState.name} onChange={handleInputChange} className="mt-1 block w-full px-3 py-2 bg-white border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Your Full Name"/>
@@ -361,7 +360,8 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
                                             loading="lazy"
                                             allowFullScreen
                                             referrerPolicy="no-referrer-when-downgrade"
-                                            src={`https://www.google.com/maps/embed/v1/place?key=${process.env.API_KEY}&q=${encodeURIComponent(mapQuery)}`}
+                                            title="Map of the verified address (OpenStreetMap)"
+                                            src={`https://www.openstreetmap.org/export/embed.html?bbox=${mapQuery.lng - 0.01},${mapQuery.lat - 0.006},${mapQuery.lng + 0.01},${mapQuery.lat + 0.006}&layer=mapnik&marker=${mapQuery.lat},${mapQuery.lng}`}
                                         ></iframe>
                                     </div>
                                 </div>
