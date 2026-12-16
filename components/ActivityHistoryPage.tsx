@@ -38,7 +38,7 @@ const ReportModal: React.FC<{ item: ActivityLogItem, onClose: () => void }> = ({
             <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl animate-fade-in-up flex flex-col max-h-[90vh]">
                 <header className="p-4 flex justify-between items-center border-b border-slate-200">
                      <h2 className="text-lg font-bold text-slate-800">{item.title}</h2>
-                     <button onClick={onClose} className="p-2 rounded-full hover:bg-slate-200 flex-shrink-0">
+                     <button onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-slate-200 flex-shrink-0">
                         <CloseIcon className="w-6 h-6 text-slate-600" />
                     </button>
                 </header>
