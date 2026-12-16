@@ -3,7 +3,7 @@
 //   Weather, UV and rain:   Open-Meteo Forecast API, CC BY 4.0.
 // The levels use published scales: US EPA AQI categories, the WHO UV index scale, the US National Weather Service
 // heat index bands (converted to °C) and the US National Allergy Bureau pollen scale. The mosquito line is an
-// estimate from temperature and rain only and always says so. Nothing is invented: if a value is missing it is left out.
+// estimate from temperature, rain and humidity only and always says so. Nothing is invented: if a value is missing it is left out.
 import * as cache from './cacheService';
 import { getJSON } from './net';
 import type { RiskFactor, Hazard, Disease } from '../types';
@@ -155,7 +155,7 @@ export function findings(c: Conditions): Finding[] {
   if (mosquitoFavourable(c)) {
     out.push({ key: 'mosquito', factor: { name: 'Mosquito Conditions (estimate)', level: 'Moderate',
       description: 'Warm, wet weather helps mosquitoes breed. Estimated from the weather only, not from mosquito or case counts.' },
-      hazard: { hazard: 'Mosquito-friendly weather (estimate)', description: `Average ${c.meanTemp7d}°C with ${c.rain7d ?? 0} mm of rain over the last week favours mosquito breeding. This is not a count of mosquitoes or cases.` },
+      hazard: { hazard: 'Mosquito-friendly weather (estimate)', description: `Average ${c.meanTemp7d}°C over the last week with ${(c.rain7d ?? 0) >= 10 ? `${c.rain7d} mm of rain` : `${c.humidity}% humidity now`} favours mosquitoes. This is not a count of mosquitoes or cases.` },
       disease: { name: 'Mosquito-borne illnesses (such as dengue or malaria, where they occur)', cause: 'Mosquitoes breed in standing water and can spread viruses and parasites. Which illnesses occur depends on where you are; your local health authority knows what is circulating.',
         precautions: ['Empty standing water around the home every week (buckets, pots, tyres, coolers).', 'Use insect repellent and wear long sleeves at dawn and dusk.', 'Sleep under a mosquito net or with screens if mosquitoes get indoors.', 'See a doctor promptly for a high fever, especially after mosquito bites.'] },
       advice: ['Empty standing water around your home and use insect repellent, especially at dawn and dusk.'],
