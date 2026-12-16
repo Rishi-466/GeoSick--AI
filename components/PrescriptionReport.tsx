@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import type { PrescriptionAnalysisResult, Facility } from '../types';
-import { findFacilitiesByCoordinates } from '../services/geminiService';
+import { findFacilitiesByCoordinates } from '../services/geoSickService';
 import { PrecautionIcon, SummaryIcon, BuildingOfficeIcon, DirectionsIcon, CrosshairsIcon, MapIcon } from './icons';
 import { LoadingSpinner } from './LoadingSpinner';
 
@@ -58,7 +58,7 @@ export const PrescriptionReport: React.FC<PrescriptionReportProps> = ({ result, 
             setFindStatus('success');
         } catch (error) {
             console.error("Facility finding error:", error);
-            setFindError("Could not find facilities. The AI model might be busy or unavailable.");
+            setFindError(error instanceof Error && error.message ? error.message : "Couldn't load nearby facilities. Please try again in a few minutes.");
             setFindStatus('error');
         }
       },
@@ -203,7 +203,7 @@ export const PrescriptionReport: React.FC<PrescriptionReportProps> = ({ result, 
                     ) : (
                         <div className="p-4 mt-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 animate-fade-in text-center" role="alert">
                             <p className="font-bold">No Facilities Found</p>
-                            <p className="text-sm">Our AI couldn't find any health facilities within a 5km radius.</p>
+                            <p className="text-sm">OpenStreetMap doesn't list any named hospitals, clinics or pharmacies within 5 km of this place.</p>
                              <button onClick={handleFindFacilities} className="text-sm mt-2 text-yellow-800 font-semibold hover:underline">
                                 Try Search Again
                             </button>
