@@ -33,7 +33,7 @@ export const translations: Translations = {
     'area_scan': { 'en-US': 'Area Scan', 'hi-IN': 'क्षेत्र स्कैन', 'te-IN': 'ఏరియా స్కాన్' },
     'area_scan_desc': { 'en-US': 'Analyze surroundings for risks', 'hi-IN': 'जोखिमों के लिए परिवेश का विश्लेषण करें', 'te-IN': 'ప్రమాదాల కోసం పరిసరాలను విశ్లేషించండి' },
     'symptom_checker': { 'en-US': 'Symptom Checker', 'hi-IN': 'लक्षण परीक्षक', 'te-IN': 'లక్షణాల తనిఖీ' },
-    'symptom_checker_desc': { 'en-US': 'Get AI-driven insights', 'hi-IN': 'एआई-संचालित अंतर्दृष्टि प्राप्त करें', 'te-IN': 'AI-ఆధారిత అంతర్దృష్టులను పొందండి' },
+    'symptom_checker_desc': { 'en-US': 'Get cautious guidance', 'hi-IN': 'सावधानीपूर्ण मार्गदर्शन प्राप्त करें', 'te-IN': 'జాగ్రత్తతో కూడిన మార్గదర్శకత్వం పొందండి' },
     'script_reader': { 'en-US': 'Script Reader', 'hi-IN': 'स्क्रिप्ट रीडर', 'te-IN': 'స్క్రిప్ట్ రీడర్' },
     'script_reader_desc': { 'en-US': 'Interpret prescriptions easily', 'hi-IN': 'नुस्खे की आसानी से व्याख्या करें', 'te-IN': 'ప్రిస్క్రిప్షన్‌లను సులభంగా అర్థం చేసుకోండి' },
     'water_log': { 'en-US': 'Water Log', 'hi-IN': 'पानी का लॉग', 'te-IN': 'వాటర్ లాగ్' },
@@ -56,7 +56,7 @@ export const translations: Translations = {
     'login': { 'en-US': 'Login', 'hi-IN': 'लॉग इन करें', 'te-IN': 'లాగిన్' },
     'explore_globe': { 'en-US': 'Explore the Globe', 'hi-IN': 'ग्लोब का अन्वेषण करें', 'te-IN': 'గ్లోబ్‌ను అన్వేషించండి' },
     'get_started': { 'en-US': 'Get Started', 'hi-IN': 'शुरू करें', 'te-IN': 'ప్రారంభించండి' },
-    'homepage_subtitle': {'en-US': 'Explore the globe, uncover hidden environmental risks, and protect communities with AI-powered health insights.', 'hi-IN': 'ग्लोब का अन्वेषण करें, छिपे हुए पर्यावरणीय जोखिमों को उजागर करें, और एआई-संचालित स्वास्थ्य अंतर्दृष्टि के साथ समुदायों की रक्षा करें।', 'te-IN': 'గ్లోబ్‌ను అన్వేషించండి, దాచిన పర్యావరణ ప్రమాదాలను వెలికితీయండి మరియు AI-ఆధారిత ఆరోగ్య అంతర్దృష్టులతో సంఘాలను రక్షించండి.'},
+    'homepage_subtitle': {'en-US': 'Explore the globe, uncover hidden environmental risks, and protect communities with clear health insights.', 'hi-IN': 'ग्लोब का अन्वेषण करें, छिपे हुए पर्यावरणीय जोखिमों को उजागर करें, और स्पष्ट स्वास्थ्य अंतर्दृष्टि के साथ समुदायों की रक्षा करें।', 'te-IN': 'గ్లోబ్‌ను అన్వేషించండి, దాచిన పర్యావరణ ప్రమాదాలను వెలికితీయండి మరియు స్పష్టమైన ఆరోగ్య అంతర్దృష్టులతో సంఘాలను రక్షించండి.'},
     
     // ChatBot
     'chatbot_welcome': { 'en-US': 'Hello! I am your voice assistant. You can ask me questions or tell me where to go, like "go to the symptom checker".', 'hi-IN': 'नमस्ते! मैं आपका वॉयस असिस्टेंट हूं। आप मुझसे सवाल पूछ सकते हैं या मुझे बता सकते हैं कि कहां जाना है, जैसे "लक्षण परीक्षक पर जाएं"।', 'te-IN': 'నమస్కారం! నేను మీ వాయిస్ అసిస్టెంట్‌ని. మీరు నన్ను ప్రశ్నలు అడగవచ్చు లేదా "లక్షణ తనిఖీకి వెళ్లండి" వంటివి ఎక్కడికి వెళ్లాలో చెప్పవచ్చు.' },
@@ -69,7 +69,7 @@ export const translations: Translations = {
     'chatbot_error': { 'en-US': 'Sorry, I encountered an error. Please try again.', 'hi-IN': 'क्षमा करें, मुझे एक त्रुटि मिली। कृपया पुन: प्रयास करें।', 'te-IN': 'క్షమించండి, నాకు ఒక దోషం ఎదురైంది. దయచేసి మళ్లీ ప్రయత్నించండి.' },
     
     // Symptom Checker Page
-    'symptom_checker_title': { 'en-US': 'AI Symptom Checker', 'hi-IN': 'एआई लक्षण परीक्षक', 'te-IN': 'AI లక్షణాల తనిఖీ' },
+    'symptom_checker_title': { 'en-US': 'Symptom Checker', 'hi-IN': 'लक्षण परीक्षक', 'te-IN': 'లక్షణాల తనిఖీ' },
     'symptom_disclaimer_short': { 'en-US': 'This is not a medical diagnosis. Always consult a healthcare professional for advice.', 'hi-IN': 'यह एक चिकित्सा निदान नहीं है। सलाह के लिए हमेशा एक स्वास्थ्य देखभाल पेशेवर से परामर्श करें।', 'te-IN': 'ఇది వైద్య నిర్ధారణ కాదు. సలహా కోసం ఎల్లప్పుడూ ఆరోగ్య సంరక్షణ నిపుణుడిని సంప్రదించండి.' },
     'symptom_describe_label': { 'en-US': 'Describe your symptoms', 'hi-IN': 'अपने लक्षणों का वर्णन करें', 'te-IN': 'మీ లక్షణాలను వివరించండి' },
     'symptom_describe_detail': { 'en-US': 'Be as detailed as possible. Include when they started and how you feel.', 'hi-IN': 'जितना संभव हो उतना विस्तृत रहें। बताएं कि वे कब शुरू हुए और आप कैसा महसूस करते हैं।', 'te-IN': 'సాధ్యమైనంత వివరంగా ఉండండి. అవి ఎప్పుడు ప్రారంభమయ్యాయో మరియు మీకు ఎలా అనిపిస్తుందో చేర్చండి.' },
