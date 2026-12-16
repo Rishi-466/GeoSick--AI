@@ -67,14 +67,14 @@ const AccordionItem: React.FC<{ title: string; children: React.ReactNode; }> = (
     );
 };
 
-const ContactCard = ({ icon, title, email }: { icon: React.ReactNode, title: string, email: string }) => (
+const ContactCard = ({ icon, title }: { icon: React.ReactNode, title: string }) => (
     <div className="flex items-start gap-4 bg-white/60 backdrop-blur-xl rounded-lg p-4 shadow-lg border border-slate-200/50">
         <div className="flex-shrink-0 w-12 h-12 bg-blue-100 text-blue-500 rounded-lg flex items-center justify-center">
             {icon}
         </div>
         <div>
             <h3 className="text-lg font-semibold text-slate-800">{title}</h3>
-            <a href={`mailto:${email}`} className="text-blue-600 font-medium hover:underline">{email}</a>
+            <a href="https://github.com/nikshith-nooka/GeoSick--AI/issues" target="_blank" rel="noopener noreferrer" className="text-blue-600 font-medium hover:underline">Open an issue on GitHub</a>
         </div>
     </div>
 );
@@ -121,13 +121,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
                                 Connect With Us
                             </h1>
                             <p className="mt-4 text-lg text-slate-700">
-                                Have a question or proposal? Reach out and our team will get back to you.
+                                Have a question or proposal? Open an issue on GitHub. Please don't include health details: issues are public.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <ContactCard icon={<MailIcon className="w-6 h-6" />} title="General Inquiries" email="support@geosick.com" />
-                            <ContactCard icon={<BriefcaseIcon className="w-6 h-6" />} title="Partnerships" email="partners@geosick.com" />
-                            <ContactCard icon={<MegaphoneIcon className="w-6 h-6" />} title="Media & Press" email="press@geosick.com" />
+                            <ContactCard icon={<MailIcon className="w-6 h-6" />} title="General Inquiries" />
+                            <ContactCard icon={<BriefcaseIcon className="w-6 h-6" />} title="Partnerships" />
+                            <ContactCard icon={<MegaphoneIcon className="w-6 h-6" />} title="Media & Press" />
                         </div>
 
                         {/* FAQ Section */}
