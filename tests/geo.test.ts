@@ -10,6 +10,7 @@ describe('geo', () => {
     const f = toFacilities([
       { lat: 1, lon: 2, tags: { amenity: 'hospital', name: 'City Hospital' } },
       { lat: 1, lon: 2, tags: { amenity: 'hospital', name: 'City Hospital' } },
+      { center: { lat: 1.002, lon: 2.001 }, tags: { amenity: 'hospital', name: 'City Hospital' } },
       { center: { lat: 3, lon: 4 }, tags: { healthcare: 'pharmacy', name: 'Corner Pharmacy' } },
       { lat: 5, lon: 6, tags: { amenity: 'clinic' } },
     ]);
