@@ -233,13 +233,13 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
                             >
                                 {isMuted || !isVoiceAvailable ? <SpeakerXMarkIcon className="w-6 h-6" /> : <SpeakerWaveIcon className="w-6 h-6" />}
                             </button>
-                            <button onClick={() => setIsOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setIsOpen(false)} aria-label="Close chat" className="text-slate-400 hover:text-slate-600">
                                 <ChevronDownIcon className="w-6 h-6" />
                             </button>
                         </div>
                     </header>
 
-                    <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50">
+                    <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50" role="log" aria-live="polite">
                         {messages.map((msg) => (
                             <div key={msg.id} className={`flex items-end gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                                 {msg.role === 'bot' && <div className="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center flex-shrink-0"><BotIcon className="w-5 h-5 text-slate-500" /></div>}
@@ -261,6 +261,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
                         <div className="flex items-center bg-slate-100 rounded-lg">
                             <input
                                 type="text"
+                                aria-label={t('chatbot_placeholder_ask')}
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 onKeyPress={(e) => e.key === 'Enter' && handleSend()}
@@ -288,7 +289,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
                                     <MicrophoneIcon className="w-6 h-6" />
                                 </button>
                             )}
-                            <button onClick={handleSend} disabled={isLoading || !input} className="p-2 text-blue-500 disabled:text-slate-400 hover:text-blue-600 transition-colors">
+                            <button onClick={handleSend} aria-label="Send" disabled={isLoading || !input} className="p-2 text-blue-500 disabled:text-slate-400 hover:text-blue-600 transition-colors">
                                 <SendIcon className="w-6 h-6"/>
                             </button>
                         </div>
