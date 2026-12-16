@@ -180,7 +180,7 @@ export function summarise(place: string, f: Finding[]): string {
   const raised = f.filter(elevated);
   if (!f.length) return `GeoSick couldn't get live readings for ${place} right now.`;
   if (!raised.length) return `Conditions in ${place} look calm right now: air quality, sunlight and temperature are all at low-risk levels. Normal precautions apply.`;
-  const names = raised.map(x => x.factor.name.replace(/ \(.*$/, '').toLowerCase());
+  const names = raised.map(x => x.factor.name.replace(/ \(.*$/, '').toLowerCase().replace('uv', 'UV'));
   const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
   return `In ${place} right now, keep an eye on ${list}. The details below explain who is most affected and what helps. Readings come from live weather and air-quality data; the mosquito line, if shown, is an estimate.`;
 }
