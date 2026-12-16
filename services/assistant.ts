@@ -4,7 +4,7 @@
 // then the closest written answer; otherwise a short list of what it can do.
 // Why not a small language model: a 0.5B model running in the browser was measured on the same test messages and
 // was slower, often wrong about which screen to open, and missed emergencies (ml/reports/assistant_eval.json).
-import { assessRisk, redFlags, CRISIS_REPLY, SUPPORT_LINE, EMERGENCY_NUMBERS } from './safety';
+import { assessRisk, cannotRead, redFlags, CRISIS_REPLY, SUPPORT_LINE, EMERGENCY_NUMBERS } from './safety';
 import type { Hint } from './safetyModel';
 import type { BotCommandResponse, Page } from '../types';
 
@@ -78,12 +78,13 @@ export const MIN_ANSWER_SCORE = 0.6;
 export function command(prompt: string, availablePages: Page[], hint: Hint = null): BotCommandResponse {
   const text = prompt.trim().slice(0, 1000);
   if (!text) return { action: 'speak', responseText: ANSWERS[0].a };
-  if (assessRisk(text) === 'crisis' || hint === 'crisis') return { action: 'speak', responseText: CRISIS_REPLY };
-  const flags = redFlags(text);
+  if (assessRisk(prompt) === 'crisis' || hint === 'crisis') return { action: 'speak', responseText: CRISIS_REPLY };
+  const flags = redFlags(prompt);
   if (!flags.length && hint === 'emergency') flags.push('something that can be a medical emergency');
   if (flags.length) {
     return { action: 'speak', responseText: `You mentioned ${flags.join(' and ')}. That can be serious: please call ${EMERGENCY_NUMBERS}, or go to the nearest emergency department. Don't wait to see if it gets better.` };
   }
+  if (cannotRead(text)) return { action: 'speak', responseText: `Sorry, I can only read English, plus a few emergency words in Hindi and Telugu. If someone may be seriously ill, call ${EMERGENCY_NUMBERS}. ${SUPPORT_LINE}` };
   const t = normalise(text);
   const answer = bestAnswer(text);
   const intent = INTENTS.find(i => availablePages.includes(i.page) && i.words.test(t));
