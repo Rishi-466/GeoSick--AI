@@ -3,6 +3,8 @@
 // emergency, crisis and everyday messages through a small trained head (ml/train_safety.py).
 // It can only add a warning, never remove one the patterns raised. If it can't load, the patterns still work alone.
 
+import { cannotRead } from './safety';
+
 export interface SafetyHead { labels: ['emergency', 'crisis', 'safe']; W: number[][]; b: number[]; thresholds: { emergency: number; crisis: number; maybeEmergency: number; maybeCrisis: number }; version: string }
 /** 'maybe-…' = not sure enough to say so outright; the answer adds a clear line on when to get help. */
 export type Hint = 'emergency' | 'crisis' | 'maybe-emergency' | 'maybe-crisis' | null;
@@ -51,12 +53,15 @@ function load() {
   return loaded;
 }
 
-/** What the meaning of the message suggests, or null (nothing serious, or the model is not available). */
-export async function safetyHint(text: string): Promise<Hint> {
-  if (!text.trim()) return null;
+/**
+ * What the meaning of the message suggests, or null (nothing serious, not English, or the model is not available).
+ * Gives up after `waitMs`: the first use downloads about 50 MB, and nobody should wait on that to be told to call for help.
+ */
+export async function safetyHint(text: string, waitMs = 20_000): Promise<Hint> {
+  if (!text.trim() || cannotRead(text)) return null; // the model only knows English: it called a Hindi headache a crisis
   try {
-    const { embed, head } = await load();
-    return judge(head, await embed(pieces(text)));
+    const late = new Promise<never>((_, no) => setTimeout(() => no(new Error(`no answer in ${waitMs} ms`)), waitMs));
+    return await Promise.race([load().then(async ({ embed, head }) => judge(head, await embed(pieces(text)))), late]);
   } catch (e) {
     console.warn('Safety model not available; using the written patterns only.', e);
     return null;
