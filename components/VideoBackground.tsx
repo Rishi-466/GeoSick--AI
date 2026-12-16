@@ -2,7 +2,7 @@ import React from 'react';
 
 export const VideoBackground: React.FC = () => {
   // High-quality medical image matching the nurse/patient theme
-  const imageUrl = "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=2070";
+  const imageUrl = "/images/home-hero.jpg";
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden bg-white">
