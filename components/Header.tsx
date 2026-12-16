@@ -11,7 +11,7 @@ export const Header: React.FC = () => {
                 </h1>
             </div>
             <p className="mt-3 text-base text-slate-600">
-                AI-Powered Environmental Health Analysis. Upload an image to detect risks and protect your community.
+                Environmental health checks for your surroundings. Upload a photo to spot visible risks and protect your community.
             </p>
         </header>
     );
