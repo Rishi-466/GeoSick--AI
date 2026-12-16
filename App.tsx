@@ -38,28 +38,14 @@ function AppContent() {
   const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
 
   useEffect(() => {
-    // Ensure admin user exists on first load
+    // Earlier versions created a built-in admin account with a fixed password on every device. Remove it: the first
+    // account created on a device now manages that device instead (see AuthPage).
     try {
         const allUsers: User[] = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-        const adminEmail = 'nookanikshithllpsdsnr@gmail.com';
-        const adminExists = allUsers.some(u => u.email === adminEmail);
-
-        if (!adminExists) {
-            const adminUser: User = {
-                name: 'Admin',
-                phone: '0000000000',
-                email: adminEmail,
-                password: 'nooka@nikki123',
-                date_of_birth: '2000-01-01',
-                created_at: new Date().toISOString(),
-                isAdmin: true,
-            };
-            allUsers.push(adminUser);
-            localStorage.setItem(USERS_KEY, JSON.stringify(allUsers));
-            console.log("Admin user created.");
-        }
+        const kept = allUsers.filter(u => !(u.isAdmin && u.phone === '0000000000' && u.name === 'Admin'));
+        if (kept.length !== allUsers.length) localStorage.setItem(USERS_KEY, JSON.stringify(kept));
     } catch (error) {
-        console.error("Failed to create admin user:", error);
+        console.error("Failed to check saved accounts:", error);
     }
 
     // Check for a logged-in user in localStorage
