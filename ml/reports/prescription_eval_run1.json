@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-15",
+ "ocr": "tesseract.js 7 (LSTM), English 4.0.0_best_int, in Node on CPU (same files the app ships)",
+ "data": "Synthetic photos drawn by ml/make_prescriptions.py: 150 typed, 150 handwriting-style fonts, phone-photo damage. Not real handwriting.",
+ "chosen_on_val": {
+  "minLength": 4,
+  "oneEditFrom": 5,
+  "twoEditsFrom": 8
+ },
+ "val_top5": [
+  {
+   "minLength": 4,
+   "oneEditFrom": 5,
+   "twoEditsFrom": 8,
+   "f1": 0.977
+  },
+  {
+   "minLength": 4,
+   "oneEditFrom": 5,
+   "twoEditsFrom": 9,
+   "f1": 0.977
+  },
+  {
+   "minLength": 4,
+   "oneEditFrom": 5,
+   "twoEditsFrom": 11,
+   "f1": 0.977
+  },
+  {
+   "minLength": 4,
+   "oneEditFrom": 6,
+   "twoEditsFrom": 8,
+   "f1": 0.977
+  },
+  {
+   "minLength": 4,
+   "oneEditFrom": 6,
+   "twoEditsFrom": 9,
+   "f1": 0.977
+  }
+ ],
+ "test": {
+  "all": {
+   "names": 630,
+   "found": 593,
+   "missed": 37,
+   "wrong_extra": 3,
+   "precision": 0.995,
+   "recall": 0.941,
+   "f1": 0.967,
+   "unknown_brands": 83,
+   "unknown_brands_matched_to_something": 0
+  },
+  "typed": {
+   "names": 298,
+   "found": 280,
+   "missed": 18,
+   "wrong_extra": 1,
+   "precision": 0.996,
+   "recall": 0.94,
+   "f1": 0.967,
+   "unknown_brands": 46,
+   "unknown_brands_matched_to_something": 0
+  },
+  "handwriting-style": {
+   "names": 332,
+   "found": 313,
+   "missed": 19,
+   "wrong_extra": 2,
+   "precision": 0.994,
+   "recall": 0.943,
+   "f1": 0.968,
+   "unknown_brands": 37,
+   "unknown_brands_matched_to_something": 0
+  }
+ },
+ "mean_ocr_confidence": {
+  "typed": 85.5,
+  "handwriting-style": 82.7
+ },
+ "seconds_per_photo_median": 0.19
+}
