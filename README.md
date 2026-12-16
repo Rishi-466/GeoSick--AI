@@ -1,126 +1,101 @@
-# GeoSick: AI-Powered Environmental Health Intelligence
+# GeoSick
 
-**Translating complex environmental data into clear, actionable health intelligence to empower communities and preempt public health threats.**
+GeoSick helps you spot health risks around you: what the air, sun and heat are like right now, what a photo of your surroundings shows, what to do about symptoms, and which medicines are named on a prescription. Photos, symptoms and prescriptions are read on your own device. There are no API keys, no paid services and no server.
 
----
+> **Medical disclaimer.** GeoSick gives general information. It is not a medical device, it does not diagnose, and it does not replace a doctor or pharmacist. It can miss serious problems. If someone may be seriously ill, call your local emergency number (112 in India and Europe, 108 for an ambulance in most Indian states, 911 in the US and Canada, 999 in the UK) without waiting for the app.
 
-## 🌍 Overview
+![How GeoSick works](docs/architecture.svg)
 
-GeoSick is a sophisticated, AI-driven web application designed to bridge the critical gap between environmental factors and public health. By leveraging Google's **Gemini 2.5 Flash** and **Imagen 3/4** models, GeoSick provides users with real-time, location-specific health insights, proactive hazard detection, and personalized wellness tools.
+## What it does
 
-The platform operates on a "Simulated Backend" architecture using local storage, making it a privacy-focused, zero-setup demonstration of how Generative AI can revolutionize preventive healthcare.
+| Screen | What you get | Where it happens | Internet |
+|---|---|---|---|
+| **Globe** | Live air quality, UV, heat, cold, pollen and rain risks for any place, with advice; city snapshots | Open-Meteo data, rated with published EPA, WHO and NWS scales | Needed |
+| **Daily Health Briefing** | The same for where you are | Open-Meteo, OpenStreetMap place names | Needed |
+| **Nearby facilities** | Named hospitals, clinics and pharmacies within 5 km | OpenStreetMap | Needed |
+| **City snapshot alerts** | WHO Disease Outbreak News that names the country | WHO public feed; a dated list is saved for when it can't be reached | Needed for new reports |
+| **Area Scan** | Standing water, rubbish or sewage, flooding, mould or damp, smoke or haze in a photo | On your device | Not needed |
+| **Symptom Checker** | Cautious next steps and when to get help | On your device | Not needed |
+| **Prescription Reader** | Medicine names found in a photo, with the line they came from | On your device | Not needed |
+| **Mind Check** | A short reflection and coping ideas | On your device | Not needed |
+| **Assistant** | Opens screens and answers common questions | On your device | Not needed |
+| **Water Log, history, profile** | Kept in this browser | On your device | Not needed |
 
----
+"Not needed" means once the app and its model files have been loaded in that browser tab; GeoSick is not installed as an offline app. Voice typing uses your browser's own speech feature, which may send audio to the browser's maker. Typing avoids that.
 
-## 🚀 Key Features
+## Measured results
 
-### 1. Interactive 3D Globe Explorer
-*   **Visual Exploration:** A high-fidelity 3D globe (`react-globe.gl`) allowing users to explore any point on Earth.
-*   **City Health Snapshots:** Click on major cities to generate a real-time public health report derived from current web data (using Gemini Search Grounding). Includes disease trends, case estimates, and summaries.
-*   **Location Analysis:** Click any coordinate to generate a localized environmental hazard report and a synthetic satellite visualization of that specific biome using **Imagen 4.0**.
-*   **Geocoding:** Integrated search bar to fly to specific locations instantly.
+| Part | Test | Result |
+|---|---|---|
+| Safety check | 230 blind synthetic messages, scored once | Urgent help for 92.5% of emergencies and 88% of crisis messages; 9% false alarms |
+| Area Scan | 297 photos, scored once | 86.9% right overall; 90.6% when it gives a clear answer (86% of photos); 2 of 130 hazards clearly called "no hazard" |
+| Prescription Reader | 200 fresh synthetic photos, scored once | Precision 0.998, recall 0.960 (neat fonts, not real handwriting) |
+| Assistant | 76 messages, first run | 78.9% right, all emergencies and crises handled; a 0.5B language model got 31.6% |
 
-### 2. AI Analysis Suite
-*   **📸 Area Scan (Image Analysis):** Upload photos of your surroundings. The AI identifies potential health hazards (e.g., stagnant water, pollution) and suggests preventive measures.
-*   **📜 Prescription Reader:** Upload a doctor's prescription. The AI extracts medicine names, dosages, and precautions into a legible summary and helps find nearby pharmacies.
-*   **🩺 Symptom Checker:** Voice-enabled interface allowing users to describe symptoms naturally. The AI provides a cautious triage recommendation, potential conditions, and next steps.
-*   **🧠 Mental Wellness Check-in:** A compassionate, confidential questionnaire that provides a supportive reflection and coping strategies based on user responses.
+Details, including what went wrong on the way: [safety check and assistant](MODEL_CARD_SAFETY.md), [Area Scan](MODEL_CARD_AREA_SCAN.md), [Prescription Reader](MODEL_CARD_PRESCRIPTION.md), [data](DATASET.md). Raw numbers are in `ml/reports/`.
 
-### 3. Real-Time Health Intelligence
-*   **HealthCast:** A daily, location-based health forecast analyzing risk factors like Air Quality, UV Index, Pollen, and Vector activity.
-*   **Live Health Alerts:** Aggregates and displays significant global and local disease outbreaks or environmental threats using Google Search Grounding.
-*   **Facility Finder:** Automatically locates nearby Hospitals, Clinics, and Pharmacies based on the user's GPS coordinates.
+## Run it
 
-### 4. Personal Health Utilities
-*   **💧 Water Log:** A hydration tracker with customizable goals and browser-based push notifications for drink reminders.
-*   **Activity History:** A local log of all AI analyses performed by the user for future reference.
-*   **Profile Management:** Manage personal details and change passwords locally.
+Needs Node.js 22 or newer.
 
-### 5. Advanced UI/UX
-*   **AI Chatbot:** A persistent, voice-capable assistant that can answer health questions and **navigate the app** via voice commands (e.g., "Take me to the symptom checker").
-*   **Admin Dashboard:** A hidden dashboard for viewing all registered users and global activity logs.
-*   **Multilingual Support:** Full UI and AI response support for **15+ languages**, including major Indic languages (Hindi, Telugu, Bengali, Tamil, etc.).
+```bash
+npm install
+npm run dev        # http://localhost:5540
+```
 
----
+```bash
+npm test           # engines and safety check
+npm run typecheck
+npm run build      # static site in dist/
+npm run preview    # http://localhost:5541
+```
 
-## 🛠 Technical Architecture
+`dist/` is a static site and can be hosted anywhere. The first account created in a browser can also see the admin page for that browser.
 
-GeoSick is built with a modern, performance-oriented stack:
+### Retrain the models (optional)
 
-*   **Frontend Framework:** React 19 with TypeScript.
-*   **Build Tool:** Vite.
-*   **Styling:** Tailwind CSS with custom animations.
-*   **Artificial Intelligence:**
-    *   **SDK:** `@google/genai`
-    *   **Text & Multimodal:** `gemini-2.5-flash` (Used for analysis, chat, and search grounding).
-    *   **Image Generation:** `imagen-4.0-generate-001` (Used for location visualization).
-    *   **Search Grounding:** Integrated for retrieving real-time world events and health data.
-*   **Visualization:** `react-globe.gl` and `three.js`.
-*   **Data Persistence:** `localStorage` (Acts as a client-side database for User Auth, Activity Logs, and Settings).
-*   **Browser APIs:** Web Speech API (Voice Input/Output), Geolocation API, Notification API.
+```bash
+python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements.txt
+ml/.venv/bin/python ml/download.py            # photos from Wikimedia Commons, about an hour
+ml/.venv/bin/python ml/medicines.py
+ml/.venv/bin/python ml/prepare.py
+node scripts/extract_features.ts
+ml/.venv/bin/python ml/train.py               # add --feedback geosick-scan-feedback.json to include your answers
+npx tsx scripts/embed_safety.ts && ml/.venv/bin/python ml/train_safety.py
+npx tsx scripts/eval_safety.ts
+```
 
----
+After an Area Scan, "Was this right?" saves your answer in the browser (photo features, never the photo). You can download the answers and use them for retraining.
 
-## 📦 Installation & Setup
+## How it is built
 
-Follow these steps to run GeoSick locally.
+- React 19, TypeScript, Vite, Tailwind CSS, react-globe.gl.
+- `services/geoSickService.ts` is the single entry point the screens use. Behind it:
+  - `environment.ts`, `geo.ts`, `alerts.ts`, `net.ts`: live data, published scales, retries and caching.
+  - `safety.ts`, `safetyModel.ts`: the check that runs before every symptom or assistant answer.
+  - `symptoms.ts`, `wellness.ts`, `assistant.ts`: written guidance.
+  - `hazardScan.ts`, `prescription.ts`: photo models.
+  - `passwords.ts`, `feedback.ts`: local storage.
+- `ml/` holds the data, training and evaluation scripts; `tests/` the checks.
 
-### Prerequisites
-*   Node.js (v18 or higher)
-*   npm or yarn
-*   A Google Gemini API Key
+## Privacy
 
-### Steps
+- Accounts, history and check-ins stay in this browser. Passwords are stored as salted PBKDF2 hashes. This keeps casual readers out; it is not a real login, because anyone with the device can read the browser's storage.
+- Photos, symptoms and prescriptions are not uploaded.
+- These services receive your location or search text when you use the live features: Open-Meteo (coordinates rounded to about 1 km), OpenStreetMap Nominatim and Overpass, and the OpenStreetMap map frame. WHO receives a plain request.
 
-1.  **Clone the Repository**
-    ```bash
-    git clone https://github.com/your-username/geosick.git
-    cd geosick
-    ```
+## Limits
 
-2.  **Install Dependencies**
-    ```bash
-    npm install
-    ```
+- The safety check misses some emergencies and works in English only.
+- Answers are in English even when the menus are in another language.
+- There are no case counts for cities. GeoSick shows risks that come with current conditions and real WHO reports, and says so.
+- The mosquito line is an estimate from temperature, humidity and rain.
+- OpenStreetMap doesn't list every clinic, and its free servers are sometimes busy. GeoSick tries three of them, then says so instead of guessing.
+- Area Scan mistakes some ordinary photos for rubbish or sewage.
+- The Prescription Reader knows mostly American brand names and has not been tested on real handwriting.
+- The Mind Check is a reflection, not a screening test such as PHQ-9 or GAD-7.
+- "Request a checkup" and the contact form don't send anything; they prepare text for you.
 
-3.  **Environment Configuration**
-    Create a `.env` file in the root directory and add your API key.
-    ```env
-    API_KEY=your_actual_google_gemini_api_key
-    ```
-    *Note: Ensure your API key has access to Gemini Flash and Imagen models via Google AI Studio.*
+## Licence
 
-4.  **Run Development Server**
-    ```bash
-    npm run dev
-    ```
-    Access the app at `http://localhost:5173`.
-
----
-
-## 🔐 User & Admin Access (Demo Mode)
-
-Since the app uses local storage, you can create any account you like.
-
-**Default Admin Account (Auto-created on first load):**
-*   **Email:** `nookanikshithllpsdsnr@gmail.com`
-*   **Password:** `nooka@nikki123`
-
-*Log in with these credentials to access the **Admin Dashboard** in the sidebar.*
-
----
-
-## ⚠️ Medical Disclaimer
-
-**GeoSick is an informational tool powered by Artificial Intelligence.**
-
-*   It is **NOT** a substitute for professional medical advice, diagnosis, or treatment.
-*   Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
-*   Never disregard professional medical advice or delay in seeking it because of something you have read on this application.
-*   In case of a medical emergency, call your local emergency services immediately.
-
----
-
-## 📄 License
-
-This project is open-source and available under the **MIT License**.
+MIT for the code. Models, data and pictures keep their own licences: see [CREDITS.md](CREDITS.md).
