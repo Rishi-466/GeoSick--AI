@@ -6,8 +6,8 @@ interface IntroAnimationProps {
 
 type AnimationStage = 'initial' | 'chaos' | 'conductor' | 'creation' | 'resonance' | 'legacy' | 'fading';
 
-const earthTextureUrl = "https://raw.githubusercontent.com/turban/web-stuff/master/earth/earth-dark-specular.jpg";
-const cloudTextureUrl = "https://raw.githubusercontent.com/turban/web-stuff/master/earth/clouds.png";
+const earthTextureUrl = "/textures/earth-dark.jpg";
+const cloudTextureUrl = "/textures/clouds.png";
 const starfieldBg = "radial-gradient(ellipse at center, rgba(10, 15, 30, 1) 0%, rgba(5, 8, 15, 1) 100%)";
 
 const ChaosParticle: React.FC<{ style: React.CSSProperties }> = ({ style }) => (
@@ -133,7 +133,7 @@ export const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) =>
                         GeoSick
                     </h1>
                     <p className="text-base md:text-lg text-blue-200 mt-2 tracking-wider">
-                        AI-Powered Environmental Health Intelligence
+                        Environmental Health, Made Simple
                     </p>
                 </div>
             </div>
