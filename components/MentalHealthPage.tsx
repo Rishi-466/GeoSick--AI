@@ -5,6 +5,7 @@ import type { MentalHealthResult, ActivityLogItem } from '../types';
 import { MentalHealthReport } from './MentalHealthReport';
 import { LoadingSpinner } from './LoadingSpinner';
 import { BackButton } from './BackButton';
+import { EmergencyLinks } from './EmergencyLinks';
 import { useI18n } from './I18n';
 
 interface MentalHealthPageProps {
@@ -210,6 +211,7 @@ export const MentalHealthPage: React.FC<MentalHealthPageProps> = ({ onBack, onAn
             <main className="w-full max-w-2xl mx-auto mt-8 flex-grow flex items-center justify-center">
                {renderContent()}
             </main>
+            <p className="w-full max-w-2xl mx-auto mt-6 mb-16 md:mb-0 text-center text-sm text-slate-600 relative z-10"><EmergencyLinks /></p>
         </div>
     );
 };
