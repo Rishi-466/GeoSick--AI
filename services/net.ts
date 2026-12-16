@@ -20,11 +20,11 @@ export const isOffline = () => typeof navigator !== 'undefined' && navigator.onL
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const ORIGIN_ONLY: RequestInit = { referrerPolicy: 'strict-origin-when-cross-origin' };
 
-/** GET (or POST when `init.body` is set) a JSON answer, with a time limit and one retry on timeouts, 429 and 5xx. */
-export async function getJSON<T>(url: string, init: RequestInit = {}, timeoutMs = 10000, busyMessage?: string): Promise<T> {
+/** GET (or POST when `init.body` is set) a JSON answer, with a time limit and (unless `tries` is 1) one retry on timeouts, 429 and 5xx. */
+export async function getJSON<T>(url: string, init: RequestInit = {}, timeoutMs = 10000, busyMessage?: string, tries = 2): Promise<T> {
   if (isOffline()) throw new NetworkError();
   let lastError: unknown;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < tries; attempt++) {
     if (attempt) await sleep(800 + Math.random() * 400);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
