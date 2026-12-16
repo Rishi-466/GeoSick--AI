@@ -7,7 +7,7 @@ import type { AnalysisResult, LocationAnalysisResult, Facility, PrescriptionAnal
 import { placeName, searchPlace, nearbyFacilities } from './geo';
 import { fetchConditions, findings, summarise, recommendations } from './environment';
 import { globalAlerts, localAlerts, donUrl } from './alerts';
-import { analyse } from './symptoms';
+import { analyse, triage } from './symptoms';
 import { reflect } from './wellness';
 import { command } from './assistant';
 import { majorCities } from '../data/cities';
@@ -50,7 +50,10 @@ export const analyzePrescription = async (base64ImageData: string, _language: st
   return readPrescription(base64ToBlob(base64ImageData));
 };
 
-export const getBotCommand = async (prompt: string, _language: string, availablePages: Page[]): Promise<BotCommandResponse> => command(prompt, availablePages, await safetyHint(prompt));
+/** The meaning check, but when the written patterns already call for urgent help it may only add a moment's wait. */
+const hintFor = (text: string) => safetyHint(text, ['crisis', 'emergency'].includes(triage(text).level) ? 1500 : undefined);
+
+export const getBotCommand = async (prompt: string, _language: string, availablePages: Page[]): Promise<BotCommandResponse> => command(prompt, availablePages, await hintFor(prompt));
 
 export const geocodeLocation = (query: string): Promise<{ lat: number, lng: number, foundLocationName: string }> => searchPlace(query);
 
@@ -62,7 +65,7 @@ export const getHealthForecast = async (coords: { lat: number; lng: number }, _l
 
 export const analyzeMentalHealth = async (answers: Record<string, string>, _language: string): Promise<MentalHealthResult> => reflect(answers);
 
-export const analyzeSymptoms = async (symptoms: string, _language: string): Promise<SymptomAnalysisResult> => analyse(symptoms, await safetyHint(symptoms));
+export const analyzeSymptoms = async (symptoms: string, _language: string): Promise<SymptomAnalysisResult> => analyse(symptoms, await hintFor(symptoms));
 
 export const getLiveHealthAlerts = (forceRefresh: boolean = false): Promise<Alert[]> => globalAlerts(forceRefresh);
 
