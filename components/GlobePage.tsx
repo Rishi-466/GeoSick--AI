@@ -209,7 +209,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <div className="h-full flex flex-col">
             <div className="flex-shrink-0 p-4 border-b border-slate-200 flex justify-between items-center">
                 <h2 className="text-lg font-bold text-slate-800 truncate pr-2">{panelTitle}</h2>
-                <button onClick={closePanel} className="p-2 rounded-full hover:bg-slate-200">
+                <button onClick={closePanel} aria-label="Close" className="p-2 rounded-full hover:bg-slate-200">
                     <CloseIcon className="w-6 h-6 text-slate-600" />
                 </button>
             </div>
