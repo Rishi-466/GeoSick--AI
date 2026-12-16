@@ -14,7 +14,7 @@ import {
   GlobeAltIcon,
   ClockIcon
 } from './icons';
-import { getHealthForecast } from '../services/geminiService';
+import { getHealthForecast } from '../services/geoSickService';
 import { HealthForecast } from './HealthForecast';
 import { useI18n } from './I18n';
 
@@ -114,12 +114,12 @@ export const WelcomePage: React.FC<{
                     <div className="space-y-2">
                         <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-[10px] font-black uppercase tracking-widest">
                             <SparklesIcon className="w-3.5 h-3.5" />
-                            <span>System Status: Optimal</span>
+                            <span>Your Daily Overview</span>
                         </div>
                         <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-none">
                             {t('welcome_user', { name: user.name.split(' ')[0] })}
                         </h1>
-                        <p className="text-lg text-slate-500 font-medium">Ready for your daily clinical briefing?</p>
+                        <p className="text-lg text-slate-500 font-medium">Ready for your daily health briefing?</p>
                     </div>
                     
                     <div className="flex gap-4">
@@ -155,7 +155,7 @@ export const WelcomePage: React.FC<{
                                         <h2 className="text-2xl font-bold tracking-tight">Environmental HealthCast</h2>
                                     </div>
                                     <p className="text-slate-400 font-medium leading-relaxed">
-                                        {forecast?.summary || "Analyzing local atmospheric and epidemiological data for your coordinates..."}
+                                        {forecast?.summary || "Checking live weather and air quality for your location..."}
                                     </p>
                                     <button 
                                         onClick={() => setView('briefing')}
@@ -182,30 +182,30 @@ export const WelcomePage: React.FC<{
                         {/* Analysis Grid */}
                         <div className="space-y-4">
                             <div className="flex items-center justify-between px-2">
-                                <h2 className="text-2xl font-black text-slate-800 tracking-tight">Clinical Diagnostic Suite</h2>
+                                <h2 className="text-2xl font-black text-slate-800 tracking-tight">Health Check Tools</h2>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <FeatureCard 
                                     title="Area Scan" 
-                                    desc="Analyze high-res imagery for hidden environmental hazards." 
+                                    desc="Check a photo of your surroundings for visible health hazards." 
                                     icon={<ScanIcon className="w-6 h-6" />}
-                                    imageUrl="https://images.unsplash.com/photo-1532187863486-abf9fb3a3ec2?q=80&w=600&auto=format&fit=crop"
+                                    imageUrl="/images/scan-card.jpg"
                                     colorClass="from-blue-500 to-cyan-500"
                                     onClick={onAnalyze}
                                 />
                                 <FeatureCard 
                                     title="Symptom Check" 
-                                    desc="AI-guided triage based on professional clinical data." 
+                                    desc="Describe how you feel and get cautious guidance on next steps." 
                                     icon={<StethoscopeIcon className="w-6 h-6" />}
-                                    imageUrl="https://images.unsplash.com/photo-1505751172107-573225a91200?q=80&w=600&auto=format&fit=crop"
+                                    imageUrl="/images/symptom-card.jpg"
                                     colorClass="from-teal-500 to-emerald-500"
                                     onClick={onCheckSymptoms}
                                 />
                                 <FeatureCard 
                                     title="Script Reader" 
-                                    desc="Extract dosages and precautions from prescriptions." 
+                                    desc="Read the medicine names on a prescription photo." 
                                     icon={<DocumentChartBarIcon className="w-6 h-6" />}
-                                    imageUrl="https://images.unsplash.com/photo-1587854692152-cbe660dbbb88?q=80&w=600&auto=format&fit=crop"
+                                    imageUrl="/images/script-card.jpg"
                                     colorClass="from-orange-500 to-rose-500"
                                     onClick={onAnalyzePrescription}
                                 />
@@ -263,7 +263,7 @@ export const WelcomePage: React.FC<{
                                 <SparklesIcon className="w-32 h-32" />
                             </div>
                             <h3 className="text-xl font-black mb-1">Mind Check</h3>
-                            <p className="text-indigo-100 text-sm font-medium mb-4">Reflect on your emotional well-being with AI.</p>
+                            <p className="text-indigo-100 text-sm font-medium mb-4">Take a few minutes to reflect on how you are doing.</p>
                             <span className="text-[10px] font-black uppercase bg-white/20 px-3 py-1 rounded-full">New Assessment Available</span>
                         </button>
 
@@ -288,7 +288,7 @@ const ActivityHistoryMini: React.FC = () => {
         if (stored) setHistory(JSON.parse(stored).slice(0, 3));
     }, []);
 
-    if (history.length === 0) return <p className="text-xs text-slate-400 italic px-2">No recent clinical records found.</p>;
+    if (history.length === 0) return <p className="text-xs text-slate-400 italic px-2">No recent checks yet.</p>;
 
     return (
         <div className="space-y-4">
