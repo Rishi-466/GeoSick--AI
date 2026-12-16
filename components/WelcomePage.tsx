@@ -80,6 +80,7 @@ export const WelcomePage: React.FC<{
 }> = ({ user, onAnalyze, onAnalyzePrescription, onAnalyzeMentalHealth, onCheckSymptoms, onWaterLog }) => {
     const [view, setView] = useState<'actions' | 'briefing'>('actions');
     const [forecast, setForecast] = useState<HealthForecastData | null>(null);
+    const [forecastNote, setForecastNote] = useState('Checking live weather and air quality for your location...');
     const [waterLog, setWaterLog] = useState<WaterLogEntry[]>([]);
     const { t, language } = useI18n();
 
@@ -87,10 +88,13 @@ export const WelcomePage: React.FC<{
     useEffect(() => {
         navigator.geolocation.getCurrentPosition(
             async (pos) => {
-                const res = await getHealthForecast({ lat: pos.coords.latitude, lng: pos.coords.longitude }, language);
-                setForecast(res);
+                try {
+                    setForecast(await getHealthForecast({ lat: pos.coords.latitude, lng: pos.coords.longitude }, language));
+                } catch (e) {
+                    setForecastNote(e instanceof Error ? e.message : 'Live conditions are not available right now.');
+                }
             },
-            () => {}
+            () => setForecastNote('Allow location access to see live weather and air quality where you are.')
         );
 
         const storedWater = localStorage.getItem(WATER_LOG_TODAY_KEY);
@@ -155,7 +159,7 @@ export const WelcomePage: React.FC<{
                                         <h2 className="text-2xl font-bold tracking-tight">Environmental HealthCast</h2>
                                     </div>
                                     <p className="text-slate-400 font-medium leading-relaxed">
-                                        {forecast?.summary || "Checking live weather and air quality for your location..."}
+                                        {forecast?.summary || forecastNote}
                                     </p>
                                     <button 
                                         onClick={() => setView('briefing')}
