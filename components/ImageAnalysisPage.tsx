@@ -3,7 +3,8 @@ import { Header } from './Header';
 import { ImageUploader } from './ImageUploader';
 import { AnalysisReport } from './AnalysisReport';
 import { ReportSkeleton } from './ReportSkeleton';
-import { analyzeImage } from '../services/geminiService';
+import { ScanFeedback } from './ScanFeedback';
+import { analyzeImage } from '../services/geoSickService';
 import type { AnalysisResult, ActivityLogItem } from '../types';
 import { HeartPulseIcon, ScanIcon, CloseIcon } from './icons';
 import { BackButton } from './BackButton';
@@ -56,7 +57,7 @@ export const ImageAnalysisPage: React.FC<ImageAnalysisPageProps> = ({ onBack, on
       onAnalysisComplete({ type: 'image-analysis', title: 'Environmental Image Analysis', data: result, language });
     } catch (err) {
       console.error(err);
-      setError('Failed to analyze the image. The AI model may be unavailable or the content was blocked. Please try another image.');
+      setError("GeoSick couldn't analyse this image. Please try another photo (JPEG or PNG).");
     } finally {
       setIsLoading(false);
     }
@@ -128,6 +129,7 @@ export const ImageAnalysisPage: React.FC<ImageAnalysisPageProps> = ({ onBack, on
                         </div>
                         <div className="p-6">
                             <AnalysisReport result={analysis} imageUrl={imagePreview} />
+                            <ScanFeedback />
                         </div>
                     </div>
                 ) : (
