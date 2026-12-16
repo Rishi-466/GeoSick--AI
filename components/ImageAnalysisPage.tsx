@@ -86,7 +86,7 @@ export const ImageAnalysisPage: React.FC<ImageAnalysisPageProps> = ({ onBack, on
                             <div className="w-full h-full">
                                 <img src={imagePreview} alt="Selected preview" className="w-full h-full object-contain rounded-md" />
                                 {!isLoading && (
-                                     <button onClick={clearImage} className="absolute top-2 right-2 bg-black/50 hover:bg-black/70 text-white rounded-full p-1.5 transition-colors">
+                                     <button onClick={clearImage} aria-label="Remove photo" className="absolute top-2 right-2 bg-black/50 hover:bg-black/70 text-white rounded-full p-1.5 transition-colors">
                                         <CloseIcon className="w-5 h-5" />
                                      </button>
                                 )}
