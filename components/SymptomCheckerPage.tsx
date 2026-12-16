@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { StethoscopeIcon, SendIcon, HazardIcon, MicrophoneIcon } from './icons';
 import { analyzeSymptoms } from '../services/geoSickService';
+import { tooShort } from '../services/symptoms';
 import type { SymptomAnalysisResult, ActivityLogItem } from '../types';
 import { SymptomAnalysisReport } from './SymptomAnalysisReport';
 import { SymptomReportSkeleton } from './SymptomReportSkeleton';
 import { BackButton } from './BackButton';
+import { EmergencyLinks } from './EmergencyLinks';
 import { useI18n } from './I18n';
 import { supportedLanguages } from '../data/translations';
 
@@ -99,7 +101,7 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (symptoms.trim().length < 10) {
+        if (tooShort(symptoms)) {
             setError(t('symptom_error_short_input'));
             return;
         }
@@ -146,6 +148,7 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
                         <div>
                             <p className="font-bold">For Informational Purposes Only</p>
                             <p className="text-sm">{t('symptom_disclaimer_short')}</p>
+                            <p className="text-sm mt-1"><EmergencyLinks /></p>
                         </div>
                     </div>
                 </div>
@@ -197,7 +200,7 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
                          {error && status === 'idle' && <p className="text-sm text-red-600 mt-2">{error}</p>}
                         <button
                             type="submit"
-                            disabled={status === 'loading' || symptoms.trim().length < 10}
+                            disabled={status === 'loading' || tooShort(symptoms)}
                             className="w-full mt-4 bg-teal-500 hover:bg-teal-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl"
                         >
                             <SendIcon className="w-5 h-5 mr-2" />
