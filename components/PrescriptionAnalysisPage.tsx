@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ImageUploader } from './ImageUploader';
 import { ReportSkeleton } from './ReportSkeleton';
-import { analyzePrescription } from '../services/geminiService';
+import { analyzePrescription } from '../services/geoSickService';
 import type { PrescriptionAnalysisResult, ActivityLogItem } from '../types';
 import { ClipboardListIcon, ScanIcon, CloseIcon } from './icons';
 import { PrescriptionReport } from './PrescriptionReport';
@@ -55,7 +55,7 @@ export const PrescriptionAnalysisPage: React.FC<PrescriptionAnalysisPageProps> =
       onAnalysisComplete({ type: 'prescription-analysis', title: 'Prescription Analysis', data: result, language });
     } catch (err) {
       console.error(err);
-      setError('Failed to analyze the prescription. The AI model may be unavailable, the content was blocked, or the image was unreadable. Please try another image.');
+      setError("GeoSick couldn't read this image. Please try a sharper, well-lit photo of the prescription.");
     } finally {
       setIsLoading(false);
     }
@@ -81,7 +81,7 @@ export const PrescriptionAnalysisPage: React.FC<PrescriptionAnalysisPageProps> =
                 </h1>
             </div>
             <p className="mt-3 text-base text-slate-600">
-                Upload a doctor's prescription to get a clear, easy-to-understand summary and find nearby pharmacies.
+                Upload a photo of a prescription to see the medicine names GeoSick can read, and find nearby pharmacies. The photo is read on your device; always confirm with your pharmacist.
             </p>
         </header>
 
