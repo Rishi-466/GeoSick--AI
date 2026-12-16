@@ -8,7 +8,8 @@ scores on them are an upper bound for real handwriting.
 
 Each image lists 2-5 medicines: common generic names and US brand names that are in the medicine list, plus Indian
 brand names that are NOT in it (to measure what happens with names the list does not know).
-Split: images 0-99 val (settings chosen here), 100-299 test (scored once).
+Split: images 0-99 val (settings chosen here), 100-299 test (its misses led to medicine-list fixes), 300-499 fresh
+(drawn after the last list change and scored once).
 Output: ml/data/prescriptions/<id>.jpg and ml/data/prescriptions/truth.json
 Usage: ml/.venv/bin/python ml/make_prescriptions.py
 """
@@ -85,13 +86,13 @@ def render(i: int, rng: random.Random):
         v = rng.randint(-40, 40)
         r, g, b = px[x, yy]
         px[x, yy] = (max(0, min(255, r + v)), max(0, min(255, g + v)), max(0, min(255, b + v)))
-    return img, {"id": i, "split": "val" if i < 100 else "test", "style": style, "font": Path(font_path).stem, "medicines": meds}
+    return img, {"id": i, "split": "val" if i < 100 else "test" if i < 300 else "fresh", "style": style, "font": Path(font_path).stem, "medicines": meds}
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     truth = []
-    for i in range(300):
+    for i in range(500):
         rng = random.Random(1000 + i)
         img, t = render(i, rng)
         img.save(OUT / f"{i:03d}.jpg", quality=rng.randint(45, 85))
