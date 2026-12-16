@@ -86,19 +86,19 @@ export function overpassQuery(lat: number, lng: number, radiusM: number) {
 
 /** Overpass elements -> named facilities. Unnamed places are left out rather than given made-up names. */
 export function toFacilities(elements: OverpassEl[]): Omit<Facility, 'distance'>[] {
-  const seen = new Set<string>();
-  return elements.flatMap(e => {
+  const out: Omit<Facility, 'distance'>[] = [];
+  for (const e of elements) {
     const p = e.center ?? (e.lat != null && e.lon != null ? { lat: e.lat, lon: e.lon } : null);
     const t = e.tags ?? {};
     const name = t['name:en'] || t.name;
-    if (!p || !name) return [];
+    if (!p || !name) continue;
     const kind = t.amenity || t.healthcare;
     const type: Facility['type'] = kind === 'hospital' ? 'Hospital' : kind === 'pharmacy' ? 'Pharmacy' : 'Clinic';
-    const id = `${name}|${p.lat.toFixed(4)}|${p.lon.toFixed(4)}`;
-    if (seen.has(id)) return [];
-    seen.add(id);
-    return [{ name, type, lat: p.lat, lng: p.lon }];
-  });
+    const place = { name, type, lat: p.lat, lng: p.lon };
+    // One hospital is often mapped twice, as a point and as a building outline.
+    if (!out.some(o => o.name === name && o.type === type && haversineKm(o, place) < 0.5)) out.push(place);
+  }
+  return out;
 }
 
 const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
