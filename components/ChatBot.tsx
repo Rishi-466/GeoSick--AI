@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
-import { getBotCommand } from '../services/geminiService';
+import { getBotCommand } from '../services/geoSickService';
 import type { ChatMessage, Page } from '../types';
 import { BotIcon, SendIcon, CloseIcon, ChevronDownIcon, MicrophoneIcon, SpeakerWaveIcon, SpeakerXMarkIcon, SparklesIcon } from './icons';
 import { useI18n } from './I18n';
@@ -167,7 +167,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
         setMessages(prev => [...prev, { id: botMessageId, role: 'bot', text: '...' }]);
 
         try {
-            const availablePages: Page[] = ['welcome', 'image-analysis', 'prescription-analysis', 'mental-health', 'symptom-checker', 'activity-history', 'profile', 'about', 'contact', 'explore'];
+            const availablePages: Page[] = ['welcome', 'image-analysis', 'prescription-analysis', 'mental-health', 'symptom-checker', 'water-log', 'health-briefing', 'activity-history', 'profile', 'about', 'contact', 'explore'];
             const languageName = supportedLanguages.find(l => l.code === selectedLanguage)?.name || 'English';
             
             const commandResponse = await getBotCommand(userMessageText, languageName, availablePages);
