@@ -2,6 +2,7 @@
 // No account, key or paid service is involved:
 //   on the device:  symptom checker, mind check, assistant, Area Scan (photo model), Prescription Reader (text reader)
 //   free public data (needs internet): weather, air quality, place names, nearby facilities, WHO outbreak news
+import { safetyHint } from './safetyModel';
 import type { AnalysisResult, LocationAnalysisResult, Facility, PrescriptionAnalysisResult, HealthForecast, MentalHealthResult, SymptomAnalysisResult, Page, BotCommandResponse, Alert, CityHealthSnapshot, DiseaseReport } from '../types';
 import { placeName, searchPlace, nearbyFacilities } from './geo';
 import { fetchConditions, findings, summarise, recommendations } from './environment';
@@ -49,7 +50,7 @@ export const analyzePrescription = async (base64ImageData: string, _language: st
   return readPrescription(base64ToBlob(base64ImageData));
 };
 
-export const getBotCommand = async (prompt: string, _language: string, availablePages: Page[]): Promise<BotCommandResponse> => command(prompt, availablePages);
+export const getBotCommand = async (prompt: string, _language: string, availablePages: Page[]): Promise<BotCommandResponse> => command(prompt, availablePages, await safetyHint(prompt));
 
 export const geocodeLocation = (query: string): Promise<{ lat: number, lng: number, foundLocationName: string }> => searchPlace(query);
 
@@ -61,7 +62,7 @@ export const getHealthForecast = async (coords: { lat: number; lng: number }, _l
 
 export const analyzeMentalHealth = async (answers: Record<string, string>, _language: string): Promise<MentalHealthResult> => reflect(answers);
 
-export const analyzeSymptoms = async (symptoms: string, _language: string): Promise<SymptomAnalysisResult> => analyse(symptoms);
+export const analyzeSymptoms = async (symptoms: string, _language: string): Promise<SymptomAnalysisResult> => analyse(symptoms, await safetyHint(symptoms));
 
 export const getLiveHealthAlerts = (forceRefresh: boolean = false): Promise<Alert[]> => globalAlerts(forceRefresh);
 
