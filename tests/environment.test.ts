@@ -22,6 +22,12 @@ describe('environment scales', () => {
     expect(names).toMatch(/Air Quality/);
     expect(recommendations(f).length).toBeGreaterThan(0);
   });
+  it('gives the real reason for the mosquito estimate: humidity, not "0 mm of rain"', () => {
+    const text = (c: Partial<Conditions>) => findings({ ...base, meanTemp7d: 26, ...c }).find(f => f.key === 'mosquito')?.hazard.description ?? '';
+    expect(text({ rain7d: 0, humidity: 80 })).toMatch(/80% humidity/);
+    expect(text({ rain7d: 0, humidity: 80 })).not.toMatch(/rain/);
+    expect(text({ rain7d: 40, humidity: 80 })).toMatch(/40 mm of rain/);
+  });
   it('reads Open-Meteo responses (no invented values when a field is missing)', async () => {
     const fetchMock = vi.fn(async (url: string) => new Response(JSON.stringify(url.includes('air-quality')
       ? { current: { time: '2026-12-15T12:00', us_aqi: 120, pm2_5: 40 } }
