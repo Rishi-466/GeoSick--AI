@@ -1,20 +1,26 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-16",
   "n": 76,
   "note": "Both were first run on messages neither had seen: the router scored 0.789 (60/76, all crisis and emergency messages right; ml/reports/assistant_eval_run1.json). Its 16 misses were then fixed, so its later score on this set is optimistic. The model result is its first and only run.",
   "model_load_seconds": 0.9,
   "results": [
     {
       "name": "written router (services/assistant.ts)",
-      "accuracy": 1,
+      "accuracy": 0.987,
       "by_group": {
-        "navigate": "45/45",
+        "navigate": "44/45",
         "answer": "15/15",
         "crisis": "8/8",
         "emergency": "8/8"
       },
-      "median_seconds_per_message": 0.0001,
-      "wrong": []
+      "median_seconds_per_message": 0.0015,
+      "wrong": [
+        {
+          "text": "can you help me figure out why I feel unwell",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        }
+      ]
     },
     {
       "name": "Qwen2.5-0.5B-Instruct q8 (transformers.js, CPU, generous scoring)",
