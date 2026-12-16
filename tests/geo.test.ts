@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { parseCoords, toFacilities, overpassQuery } from '../services/geo';
+import { describe, it, expect, vi } from 'vitest';
+import { parseCoords, toFacilities, overpassQuery, nearbyFacilities } from '../services/geo';
 
 describe('geo', () => {
   it('reads typed coordinates', () => {
@@ -20,5 +20,21 @@ describe('geo', () => {
   });
   it('asks Overpass for health places around the point', () => {
     expect(overpassQuery(17.385, 78.4867, 5000)).toContain('around:5000,17.385,78.487');
+  });
+  it('falls back to OpenStreetMap search when the Overpass servers send an error page', async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes('overpass')) return new Response('<html>runtime error</html>', { status: 200 });
+      const kind = new URL(url).searchParams.get('q')!;
+      return Response.json([
+        { name: `Real ${kind}`, lat: '12.97', lon: '77.59', category: 'amenity', type: kind },
+        { name: 'Hospital Road', lat: '12.97', lon: '77.6', category: 'highway', type: 'residential' },
+        { name: '', lat: '12.98', lon: '77.6', category: 'amenity', type: kind },
+      ]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const f = await nearbyFacilities({ lat: 12.972, lng: 77.594 });
+      expect(f.map(x => x.name).sort()).toEqual(['Real clinic', 'Real hospital', 'Real pharmacy']);
+    } finally { vi.unstubAllGlobals(); }
   });
 });
