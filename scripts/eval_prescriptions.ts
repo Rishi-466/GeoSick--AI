@@ -1,7 +1,7 @@
 // Measures the Prescription Reader on the synthetic prescription photos (ml/make_prescriptions.py).
 // Step 1 reads every photo once with the same tesseract.js version and English data the app ships, and caches the
 // text (ml/data/prescriptions/ocr.json). Step 2 chooses the matching tolerance on the val photos only (best F1).
-// Step 3 scores the test photos once with that setting. Writes ml/reports/prescription_eval.json.
+// Step 3 scores the test and fresh photos with that setting. Writes ml/reports/prescription_eval.json.
 // A reported name counts as correct if it is the written name, or a brand whose ingredient list contains it.
 // Usage: node scripts/eval_prescriptions.ts
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -12,7 +12,7 @@ import { buildIndex, findMedicines, DEFAULT_TOLERANCE, type Tolerance, type Medi
 const root = resolve(import.meta.dirname, '..');
 const dir = resolve(root, 'ml/data/prescriptions');
 type Med = { name: string; in_list: boolean };
-type Truth = { id: number; split: 'val' | 'test'; style: string; font: string; medicines: Med[] };
+type Truth = { id: number; split: 'val' | 'test' | 'fresh'; style: string; font: string; medicines: Med[] };
 const truth: Truth[] = JSON.parse(readFileSync(resolve(dir, 'truth.json'), 'utf8'));
 const index = buildIndex(JSON.parse(readFileSync(resolve(root, 'public/data/medicines.json'), 'utf8')) as MedicineList);
 
@@ -49,7 +49,7 @@ function score(rows: Truth[], tol: Tolerance) {
     f1: +(2 * precision * recall / Math.max(1e-9, precision + recall)).toFixed(3), unknown_brands: outTotal, unknown_brands_matched_to_something: outFound };
 }
 
-const val = truth.filter(t => t.split === 'val'), test = truth.filter(t => t.split === 'test');
+const val = truth.filter(t => t.split === 'val'), test = truth.filter(t => t.split === 'test'), fresh = truth.filter(t => t.split === 'fresh');
 const grid: Tolerance[] = [];
 for (const minLength of [4, 5]) for (const oneEditFrom of [5, 6, 7, 99]) for (const twoEditsFrom of [8, 9, 11, 99])
   if (twoEditsFrom >= oneEditFrom) grid.push({ minLength, oneEditFrom, twoEditsFrom });
@@ -61,15 +61,17 @@ const byStyle = (rows: Truth[]) => Object.fromEntries(['typed', 'handwriting-sty
 const conf = (rows: Truth[]) => +(rows.reduce((a, t) => a + ocr[t.id].confidence, 0) / rows.length).toFixed(1);
 const ms = test.map(t => ocr[t.id].ms).sort((a, b) => a - b);
 const report = {
+  note: "'fresh_test' is the held-out score: 200 photos drawn after the last change to the medicine list and scored once. 'test' is not held out any more: the first run on it (ml/reports/prescription_eval_run1.json: precision 0.995, recall 0.941) exposed mistakes in the list that were then fixed.",
   date: new Date().toISOString().slice(0, 10),
   ocr: 'tesseract.js 7 (LSTM), English 4.0.0_best_int, in Node on CPU (same files the app ships)',
-  data: 'Synthetic photos drawn by ml/make_prescriptions.py: 150 typed, 150 handwriting-style fonts, phone-photo damage. Not real handwriting.',
+  data: 'Synthetic photos drawn by ml/make_prescriptions.py: half typed, half handwriting-style fonts, phone-photo damage. Not real handwriting.',
   chosen_on_val: chosen,
   val_top5: trials.slice(0, 5).map(t => ({ ...t.tol, f1: t.val.f1 })),
+  fresh_test: { all: score(fresh, chosen), ...byStyle(fresh) },
   test: { all: score(test, chosen), ...byStyle(test) },
   mean_ocr_confidence: { typed: conf(test.filter(t => t.style === 'typed')), 'handwriting-style': conf(test.filter(t => t.style !== 'typed')) },
   seconds_per_photo_median: +(ms[Math.floor(ms.length / 2)] / 1000).toFixed(2),
 };
 mkdirSync(resolve(root, 'ml/reports'), { recursive: true });
 writeFileSync(resolve(root, 'ml/reports/prescription_eval.json'), JSON.stringify(report, null, 1) + '\n');
-console.log(JSON.stringify(report.test, null, 1));
+console.log(JSON.stringify({ fresh: report.fresh_test, test: report.test }, null, 1));
