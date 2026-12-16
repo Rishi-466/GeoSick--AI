@@ -67,10 +67,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBack }) => {
                                 Analyze any point on Earth to uncover environmental hazards and potential disease risks in real-time.
                            </FeatureCard>
                            <FeatureCard icon={<ScanIcon className="w-6 h-6 text-green-500" />} title="Area Scan">
-                                Upload an image of your surroundings for an instant AI-driven report on visible health threats.
+                                Upload a photo of your surroundings for a quick report on visible health hazards, checked on your device.
                            </FeatureCard>
                            <FeatureCard icon={<StethoscopeIcon className="w-6 h-6 text-teal-500" />} title="Symptom Checker">
-                                Describe your symptoms to receive a cautious, AI-generated analysis of potential conditions.
+                                Describe your symptoms to get cautious, general guidance on what to do next. It's not a diagnosis.
                            </FeatureCard>
                            <FeatureCard icon={<BrainCircuitIcon className="w-6 h-6 text-indigo-500" />} title="Mind Check">
                                 A confidential questionnaire to receive a supportive reflection on your mental well-being.
