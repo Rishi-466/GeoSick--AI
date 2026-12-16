@@ -1,8 +1,8 @@
 """Prepare the Area Scan photo set: hand-checked labels, groups, train/val/test splits and resized copies.
 
 Labels come from the Wikimedia Commons category a photo was found in (see ml/download.py). Categories are noisy
-(paintings, close-ups, unrelated photos), so every photo was looked at on contact sheets; titles listed in
-ml/commons_review.json "drop" are left out.
+(paintings, close-ups, unrelated photos), so every photo was looked at on contact sheets: titles in
+ml/commons_review.json "drop" are left out, titles in "relabel" are ordinary scenes moved to no_hazard.
 
 Groups: the Commons uploader, because one person often uploads near-copies of the same scene. A whole group goes to
 one split. Splits: StratifiedGroupKFold(5, seed 42), stratified by label -> fold 0 test, fold 1 val, folds 2-4 train.
@@ -26,11 +26,12 @@ OUT = ROOT / "ml" / "data" / "images"
 
 def main():
     manifest = json.loads((ROOT / "ml" / "data_manifest.json").read_text())
-    drop = json.loads((ROOT / "ml" / "commons_review.json").read_text())["drop"]
+    review = json.loads((ROOT / "ml" / "commons_review.json").read_text())
     rows = []
     for label, items in manifest["photos"]["files"].items():
-        dropped = set(drop.get(label, []))
-        rows += [{"label": label, "group": f["user"], "raw": RAW / f["file"]} for f in items if f["title"] not in dropped]
+        dropped, moved = set(review["drop"].get(label, [])), set(review["relabel"].get(label, []))
+        rows += [{"label": "no_hazard" if f["title"] in moved else label, "group": f["user"], "raw": RAW / f["file"]}
+                 for f in items if f["title"] not in dropped]
     y = np.array([r["label"] for r in rows])
     groups = np.array([r["group"] for r in rows])
     split = np.empty(len(rows), dtype=object)
