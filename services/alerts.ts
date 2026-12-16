@@ -35,7 +35,7 @@ export function reportToAlert(r: SavedReport, fetchedAt: number, saved: boolean)
   return {
     id: r.id, fetchedAt, title: r.title, location: place, country: place === 'Global' ? 'Worldwide' : place,
     category: categorise(r.title),
-    detailedInfo: r.summary,
+    detailedInfo: r.summary || 'Open the full report on the WHO website.',
     threatAnalysis: saved
       ? `Saved copy: GeoSick couldn't reach WHO just now, so this is from the list saved on ${niceDate(SAVED_ON)} and newer reports may exist. Published by WHO on ${niceDate(r.published)}. Open the full report for WHO's own risk assessment and advice.`
       : `Published by WHO on ${niceDate(r.published)}. Open the full report for WHO's own risk assessment and advice.`,
