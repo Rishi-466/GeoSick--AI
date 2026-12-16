@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CloseIcon, HeartPulseIcon, ShieldCheckIcon } from './icons';
 import type { User } from '../types';
+import { hashPassword, verifyPassword, isHashed } from '../services/passwords';
 
 interface AuthPageProps {
   onClose: () => void;
@@ -38,27 +39,33 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
               u.phone === id || (u.email && u.email.toLowerCase() === id)
             );
             
-            if (foundUser && foundUser.password === formData.password) {
+            if (foundUser && await verifyPassword(formData.password, foundUser.password)) {
+                if (!isHashed(foundUser.password)) { // older account saved with a plain password: store a hash instead
+                    foundUser.password = await hashPassword(formData.password);
+                    localStorage.setItem(USERS_KEY, JSON.stringify(allUsers));
+                }
                 onAuthSuccess(foundUser);
             } else {
-                throw new Error('Identity verification failed. Please check your credentials.');
+                throw new Error("That mobile number or email and password don't match an account on this device.");
             }
         } else {
             if (!formData.name || !formData.phone || !formData.email) {
-              throw new Error('All identity fields are mandatory.');
+              throw new Error('Please fill in your name, mobile number and email.');
             }
             if (formData.password !== formData.confirm) {
-              throw new Error('Security keys do not match.');
+              throw new Error("The two passwords don't match.");
             }
             if (allUsers.some(u => u.phone === formData.phone || (u.email && u.email === formData.email))) {
-              throw new Error('This profile is already registered.');
+              throw new Error('An account with this mobile number or email already exists on this device.');
             }
             
             const newUser: User = { 
                 phone: formData.phone.trim(), 
                 name: formData.name.trim(), 
                 email: formData.email.trim().toLowerCase(), 
-                password: formData.password, 
+                password: await hashPassword(formData.password),
+                // The first account created on this device manages it (Admin Dashboard). Accounts never leave the device.
+                isAdmin: allUsers.length === 0,
                 created_at: new Date().toISOString(),
                 last_login_at: new Date().toISOString()
             };
@@ -81,7 +88,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
         <div className="relative w-full md:w-[45%] h-64 md:h-auto overflow-hidden">
             {/* Background Medical Imagery */}
             <img 
-                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1480&auto=format&fit=crop" 
+                src="/images/auth-team.jpg" 
                 alt="Medical Team" 
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-10000 hover:scale-110"
             />
@@ -93,18 +100,18 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
                 <div className="w-12 h-12 flex items-center justify-center bg-white/20 rounded-full backdrop-blur-md border border-white/30 shadow-lg">
                     <HeartPulseIcon className="w-6 h-6 text-white" />
                 </div>
-                <span className="text-3xl font-black text-white tracking-tighter">Medicare</span>
+                <span className="text-3xl font-black text-white tracking-tighter">GeoSick</span>
             </div>
 
             {/* Bottom Panel Info */}
             <div className="absolute bottom-10 left-10 z-10 space-y-1">
                 <div className="flex items-center gap-2 mb-2">
                     <div className="w-8 h-[2px] bg-white/40"></div>
-                    <span className="text-white/60 text-[10px] font-black uppercase tracking-[0.3em]">Established 2024</span>
+                    <span className="text-white/60 text-[10px] font-black uppercase tracking-[0.3em]">Private by design</span>
                 </div>
-                <h3 className="text-white text-xl font-bold tracking-tight">GeoSick Clinical Network</h3>
+                <h3 className="text-white text-xl font-bold tracking-tight">Your health, your device</h3>
                 <p className="text-white/50 text-[11px] font-medium max-w-[220px] leading-relaxed">
-                    Securing public health through advanced environmental intelligence.
+                    Your account and your checks are stored only in this browser.
                 </p>
             </div>
         </div>
@@ -130,12 +137,12 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
 
                 <header className="mb-10">
                     <h1 className="text-3xl font-black text-[#1e293b] tracking-tight leading-none mb-3">
-                        {viewMode === 'login' ? "Clinical Authorization" : "Register Profile"}
+                        {viewMode === 'login' ? "Welcome Back" : "Register Profile"}
                     </h1>
                     <p className="text-slate-500 text-sm font-medium leading-relaxed">
                         {viewMode === 'login' 
-                            ? "Access your secure health data portal with your clinical credentials." 
-                            : "Join our global network of clinical specialists."}
+                            ? "Sign in to your GeoSick account on this device." 
+                            : "Create an account to keep your checks and history on this device."}
                     </p>
                 </header>
 
@@ -147,7 +154,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
                                 <input 
                                     type="text" required 
                                     className="w-full px-5 py-4 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 focus:bg-white transition-all font-medium" 
-                                    placeholder="user@clinical.id" 
+                                    placeholder="you@example.com" 
                                     value={formData.identifier} 
                                     onChange={e => setFormData({...formData, identifier: e.target.value})} 
                                     disabled={isLoading}
@@ -155,7 +162,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
                             </div>
                             <div className="space-y-1.5">
                                 <div className="flex justify-between items-center mb-0.5 px-1">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Security Passkey</label>
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Password</label>
                                     <button type="button" className="text-[10px] font-black text-[#6366f1] hover:underline uppercase tracking-wider">Reset?</button>
                                 </div>
                                 <input 
@@ -171,7 +178,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onClose, onAuthSuccess }) =>
                     ) : (
                         <div className="space-y-4 animate-fade-in overflow-y-auto max-h-[300px] pr-2">
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Clinical Name</label>
+                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
                                 <input 
                                     type="text" required className="w-full px-5 py-3.5 bg-[#f8fafc] border border-slate-100 rounded-2xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 transition-all" 
                                     placeholder="Dr. Sarah Jenkins" 
