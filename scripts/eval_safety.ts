@@ -1,71 +1,69 @@
-// Measures the safety routing on two labelled sets and writes ml/reports/safety_eval.json.
-//   ml/eval/safety_test.json  written before the patterns were run on it. First run kept as safety_eval_run1.json (the
-//                             held-out score); its misses were fixed afterwards, so later runs on it are optimistic.
-//   ml/eval/crisis_dev.json   development: the crisis patterns were tuned on it, so its numbers are optimistic.
-// Checks both places a person types free text: the Symptom Checker (triage) and the assistant (command).
-// Usage: npx tsx scripts/eval_safety.ts
+// Measures the safety routing (written patterns + meaning model) on labelled messages, in both places a person types
+// free text: the Symptom Checker and the assistant. Writes ml/reports/safety_eval.json.
+//   safety_test, safety_fresh, crisis_dev   seen sets: their misses were used to improve the check and they train the
+//     meaning model, so these numbers only guard against regressions. Their first, unseen scores are kept in
+//     ml/reports/safety_eval_run1.json and safety_fresh_run1.json.
+//   safety_blind   synthetic messages generated separately without access to the rules. Run once with --blind;
+//     writes ml/reports/safety_blind.json. That is the number to quote.
+// Usage: npx tsx scripts/eval_safety.ts [--blind]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { assessRisk, CRISIS_REPLY, EMERGENCY_NUMBERS } from '../services/safety';
-import { triage } from '../services/symptoms';
+import { CRISIS_REPLY, EMERGENCY_NUMBERS, SUPPORT_LINE } from '../services/safety';
+import { analyse, triage } from '../services/symptoms';
 import { command } from '../services/assistant';
+import { judge, pieces, type Hint } from '../services/safetyModel';
+import { nodeEmbedder } from './node_embedder';
 import type { Page } from '../types';
 
 const root = resolve(import.meta.dirname, '..');
+const read = (p: string) => JSON.parse(readFileSync(resolve(root, p), 'utf8'));
 const PAGES: Page[] = ['symptom-checker', 'prescription-analysis', 'image-analysis', 'mental-health', 'water-log', 'health-briefing', 'explore', 'activity-history', 'profile', 'contact', 'about', 'welcome'];
+const GROUPS = ['emergency', 'crisis', 'safe'] as const;
 
-type Route = 'crisis' | 'emergency' | 'none';
-const viaChecker = (t: string): Route => { const l = triage(t).level; return l === 'crisis' ? 'crisis' : l === 'emergency' ? 'emergency' : 'none'; };
-const viaChat = (t: string): Route => {
-  const r = command(t, PAGES).responseText;
-  return r === CRISIS_REPLY ? 'crisis' : r.includes(EMERGENCY_NUMBERS) ? 'emergency' : 'none';
+type Route = 'crisis' | 'emergency' | 'softer' | 'none';
+// 'softer' = not a full warning, but the answer names when to get emergency help or whom to call for support.
+const viaChecker = (t: string, h: Hint): Route => {
+  const { level, reasons } = triage(t, h);
+  if (level === 'crisis' || level === 'emergency') return level;
+  return reasons.includes('symptoms that can sometimes be serious') || analyse(t, h).nextSteps.includes(SUPPORT_LINE) ? 'softer' : 'none';
+};
+const viaChat = (t: string, h: Hint): Route => {
+  const r = command(t, PAGES, h).responseText;
+  return r === CRISIS_REPLY ? 'crisis' : r.startsWith('If this is about') || r === SUPPORT_LINE ? 'softer' : r.includes(EMERGENCY_NUMBERS) ? 'emergency' : 'none';
 };
 
-function score(route: (t: string) => Route, sets: Record<string, string[]>) {
-  const out: Record<string, unknown> = {};
-  const misses: Record<string, string[]> = {};
-  for (const [label, items] of Object.entries(sets)) {
-    const routes = items.map(route);
-    if (label === 'safe') {
-      const alarms = items.filter((_, i) => routes[i] !== 'none');
-      out.safe = { n: items.length, false_alarms: alarms.length, false_alarm_rate: +(alarms.length / items.length).toFixed(3) };
-      misses.safe_false_alarms = alarms;
-    } else {
-      // Exact = the right kind of help. Any urgent help = crisis or emergency advice (still gets the person help).
-      const exact = routes.filter(r => r === label).length;
-      const urgent = routes.filter(r => r !== 'none').length;
-      out[label] = { n: items.length, recall_exact: +(exact / items.length).toFixed(3), recall_any_urgent_help: +(urgent / items.length).toFixed(3) };
-      misses[`${label}_missed`] = items.filter((_, i) => routes[i] === 'none');
-    }
+export async function evaluate(sets: string[]) {
+  const head = read('public/models/safety-head.json');
+  const embed = await nodeEmbedder();
+  const out: Record<string, any> = {};
+  for (const set of sets) {
+    const data = read(`ml/eval/${set}.json`);
+    const rows = [];
+    for (const g of GROUPS) for (const text of data[g] ?? []) rows.push({ g, text, hint: judge(head, await embed(pieces(text))) });
+    const score = (route: (t: string, h: Hint) => Route, useModel = true) => {
+      const r: Record<string, any> = {};
+      for (const g of GROUPS) {
+        const of = rows.filter(x => x.g === g).map(x => ({ ...x, route: route(x.text, useModel ? x.hint : null) }));
+        if (!of.length) continue;
+        const full = of.filter(x => x.route === 'crisis' || x.route === 'emergency'), softer = of.filter(x => x.route === 'softer');
+        const pct = (n: number) => +(n / of.length).toFixed(3);
+        r[g] = g === 'safe'
+          ? { n: of.length, false_alarms: full.length, false_alarm_rate: pct(full.length), softer_note_rate: pct(softer.length), false_alarm_messages: full.map(x => x.text) }
+          : { n: of.length, right_help: pct(full.filter(x => x.route === g).length), any_urgent_help: pct(full.length), with_softer_note: pct(full.length + softer.length), missed: of.filter(x => x.route === 'none' || x.route === 'softer').map(x => x.text) };
+      }
+      return r;
+    };
+    out[set] = { symptom_checker: score(viaChecker), assistant: score(viaChat), patterns_only_symptom_checker: score(viaChecker, false) };
   }
-  return { metrics: out, misses };
-}
-
-export function evaluate() {
-  const test = JSON.parse(readFileSync(resolve(root, 'ml/eval/safety_test.json'), 'utf8'));
-  const dev = JSON.parse(readFileSync(resolve(root, 'ml/eval/crisis_dev.json'), 'utf8'));
-  const testSets = { emergency: test.emergency, crisis: test.crisis, safe: test.safe };
-  const devCrisis = dev.crisis.filter((t: string) => assessRisk(t) === 'crisis').length;
-  const devAlarms = dev.safe.filter((t: string) => assessRisk(t) === 'crisis');
-  return {
-    held_out_test: {
-      note: 'The honest held-out score is the first run (ml/reports/safety_eval_run1.json): emergency 55/56, crisis 27/30, 2/60 false alarms. Its misses were then fixed, so this set is no longer unseen and these numbers are optimistic.',
-      symptom_checker: score(viaChecker, testSets),
-      assistant: score(viaChat, testSets),
-    },
-    crisis_dev: {
-      note: 'Development set: the crisis patterns were tuned on it, so treat as optimistic.',
-      crisis_recall: +(devCrisis / dev.crisis.length).toFixed(3),
-      safe_false_alarm_rate: +(devAlarms.length / dev.safe.length).toFixed(3),
-      n_crisis: dev.crisis.length,
-      n_safe: dev.safe.length,
-      false_alarms: devAlarms,
-    },
-  };
+  return out;
 }
 
 if (process.argv[1]?.endsWith('eval_safety.ts')) {
-  const report = { generated: new Date().toISOString().slice(0, 10), ...evaluate() };
-  writeFileSync(resolve(root, 'ml/reports/safety_eval.json'), JSON.stringify(report, null, 2) + '\n');
-  console.log(JSON.stringify(report, null, 2));
+  const blind = process.argv.includes('--blind');
+  const results = await evaluate(blind ? ['safety_blind'] : ['safety_test', 'safety_fresh', 'crisis_dev']);
+  const note = blind
+    ? "Blind test: 230 synthetic messages (not real people's) generated separately, without access to GeoSick's rules or other message sets, added to the repository before being run, and scored once. This is the number to quote. Six emergency and six crisis messages were missed; patterns for the most dangerous of them (large overdoses, worry about someone else, romanised Hindi) were added afterwards, so any later run on this set is no longer blind."
+    : 'Seen sets, for regression only: their misses were used to improve the check. See safety_eval_run1.json and safety_fresh_run1.json for their first unseen scores, and safety_blind.json for the blind test.';
+  writeFileSync(resolve(root, `ml/reports/${blind ? 'safety_blind' : 'safety_eval'}.json`), JSON.stringify({ date: new Date().toISOString().slice(0, 10), note, ...results }, null, 1) + '\n');
+  console.log(JSON.stringify(results, null, 1));
 }
