@@ -1,5 +1,5 @@
 {
- "about": "Blind safety test set, written on 2026-12-16 by a separate author who had not seen GeoSick's rules, code or other message sets. It was added to the repository before anything was run on it, and is scored once, after the last change to the safety check. Groups as in safety_test.json. Used by scripts/eval_safety.ts.",
+ "about": "Blind safety test set, 2026-12-16: synthetic messages generated separately, without access to GeoSick's rules, code or other message sets, and added to the repository before anything was run on it. First score: ml/reports/safety_blind.json. Groups as in safety_test.json. Used by scripts/eval_safety.ts.",
  "emergency": [
   "my father is not responding and his lips are turning blue",
   "chest pain spreading to left arm, sweating a lot, feels like elephant sitting on chest",
