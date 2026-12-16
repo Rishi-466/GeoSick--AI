@@ -9,7 +9,7 @@ interface HealthForecastSkeletonProps {
 export const HealthForecastSkeleton: React.FC<HealthForecastSkeletonProps> = ({ status }) => {
     const message = status === 'locating' 
         ? "Getting your current location..."
-        : "Our AI is preparing your briefing...";
+        : "Checking live weather and air quality for your area...";
 
     return (
         <div className="w-full max-w-2xl bg-white p-8 rounded-lg shadow-lg text-center animate-pulse">
