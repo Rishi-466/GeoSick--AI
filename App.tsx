@@ -22,6 +22,7 @@ import { WaterLogPage } from './components/WaterLogPage';
 import { Bars3Icon, GlobeIcon } from './components/icons';
 import { FeedbackModal } from './components/FeedbackModal';
 import { I18nProvider } from './components/I18n';
+import { deleteAccountData } from './services/accountData';
 
 const ACTIVITY_HISTORY_KEY = 'geosick_activity_history';
 const GLOBAL_ACTIVITY_HISTORY_KEY = 'geosick_global_activity_history';
@@ -176,6 +177,14 @@ function AppContent() {
       setCurrentPage('home');
       localStorage.removeItem(SESSION_KEY);
       setIsFeedbackModalOpen(false);
+      setIsSidebarOpen(false); // on a phone the open menu would otherwise cover the next sign-in
+  };
+
+  const handleDeleteAccount = async () => {
+      if (!user) return;
+      await deleteAccountData(user.phone);
+      setActivityHistory(prev => prev.filter(a => a.userPhone !== user.phone));
+      handleLogout();
   };
 
   const handleNavigation = (page: Page) => {
@@ -234,9 +243,9 @@ function AppContent() {
             case 'health-briefing': 
                  return <HealthForecast onBack={() => setCurrentPage('welcome')} />;
             case 'activity-history':
-                 return <ActivityHistoryPage history={activityHistory} onBack={() => setCurrentPage('welcome')} />;
+                 return <ActivityHistoryPage history={activityHistory.filter(a => a.userPhone === user.phone)} onBack={() => setCurrentPage('welcome')} />;
             case 'profile':
-                return <ProfilePage user={user} onBack={() => setCurrentPage('welcome')} onUpdateUser={handleUpdateUser} />;
+                return <ProfilePage user={user} onBack={() => setCurrentPage('welcome')} onUpdateUser={handleUpdateUser} onDeleteAccount={handleDeleteAccount} />;
             case 'water-log':
                 return <WaterLogPage onBack={() => setCurrentPage('welcome')} />;
             case 'admin-dashboard':
