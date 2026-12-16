@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import type { User } from '../types';
 import { UserIcon, AtSymbolIcon, PhoneIcon, GlobeIcon, CalendarIcon, IdentificationIcon, LockClosedIcon, CloseIcon, ClockIcon } from './icons';
 import { BackButton } from './BackButton';
+import { hashPassword, verifyPassword } from '../services/passwords';
 
 const USERS_KEY = 'geosick_users';
 
@@ -203,16 +204,16 @@ const ChangePasswordModal: React.FC<{ user: User, onClose: () => void }> = ({ us
         }
 
         setIsLoading(true);
-        setTimeout(() => {
+        setTimeout(async () => {
             try {
                 const allUsers: any[] = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
                 const userIndex = allUsers.findIndex(u => u.phone === user.phone);
 
-                if (userIndex === -1 || allUsers[userIndex].password !== currentPassword) {
+                if (userIndex === -1 || !(await verifyPassword(currentPassword, allUsers[userIndex].password))) {
                     throw new Error("Your current password is not correct.");
                 }
 
-                allUsers[userIndex].password = newPassword;
+                allUsers[userIndex].password = await hashPassword(newPassword);
                 localStorage.setItem(USERS_KEY, JSON.stringify(allUsers));
                 
                 setSuccess("Password changed successfully!");
