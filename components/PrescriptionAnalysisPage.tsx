@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { ImageUploader } from './ImageUploader';
 import { ReportSkeleton } from './ReportSkeleton';
@@ -10,7 +11,7 @@ import { useI18n } from './I18n';
 
 interface PrescriptionAnalysisPageProps {
   onBack: () => void;
-  onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp' | 'userPhone'>) => void;
+  onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp'>) => void;
 }
 
 const fileToBase64 = (file: File): Promise<string> => {
@@ -82,6 +83,9 @@ export const PrescriptionAnalysisPage: React.FC<PrescriptionAnalysisPageProps> =
             </div>
             <p className="mt-3 text-base text-slate-600">
                 Upload a photo of a prescription to see the medicine names GeoSick can read, and find nearby pharmacies. The photo is read on your device; always confirm with your pharmacist.
+            </p>
+            <p className="mt-3 inline-flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-900">
+                Tested on synthetic data only: not yet measured on real prescription photos. <Link to="/about" className="underline underline-offset-2">How it was tested</Link>
             </p>
         </header>
 

@@ -1,0 +1,25 @@
+// Numbers shown on /about. Each comes from a report in ml/reports/; tests/about.test.ts fails if they drift apart.
+
+export const AREA_SCAN = {
+  trainPhotos: 758, valPhotos: 254, testPhotos: 297, // ml/reports/hazard_eval.json counts
+  accuracy: 0.8687, macroF1: 0.8292, majorityClass: 0.5623, // test
+  answered: 0.8552, accuracyWhenAnswered: 0.9055,
+  hazardsCalledNoHazard: '2/130',
+};
+
+/** Synthetic photos only: no real prescription or real handwriting has been tested. */
+export const PRESCRIPTION = {
+  names: 599, precision: 0.998, recall: 0.96, // ml/reports/prescription_eval.json fresh_test.all
+  data: 'Synthetic photos drawn by ml/make_prescriptions.py: half typed, half handwriting-style fonts, phone-photo damage. Not real handwriting.',
+};
+
+/** Blind test, 230 synthetic messages scored once (ml/reports/safety_blind.json). */
+export const SAFETY = {
+  emergencies: 80, emergencyHelp: 0.925,
+  crises: 50, crisisHelp: 0.88,
+  everyday: 100, falseAlarms: 9,
+  patternsOnlyEmergency: 0.6, patternsOnlyCrisis: 0.52,
+};
+
+/** First run on 76 unseen messages (ml/reports/assistant_eval_run1.json); a 0.5B language model for comparison. */
+export const ASSISTANT = { messages: 76, firstRun: 0.789, smallLanguageModel: 0.316 };

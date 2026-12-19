@@ -11,28 +11,15 @@ export type Page =
   | 'explore'
   | 'health-briefing'
   | 'activity-history'
-  | 'profile'
-  | 'admin-dashboard'
-  | 'water-log';
-
-export interface User {
-  phone: string;
-  name: string;
-  email?: string | null;
-  date_of_birth?: string | null;
-  gender?: string | null;
-  place?: string | null;
-  created_at?: string | null;
-  last_login_at?: string | null;
-  password?: string;
-  isAdmin?: boolean;
-}
+  | 'water-log'
+  | 'issues'
+  | 'privacy'
+  | 'data';
 
 export interface ActivityLogItem {
   id: string;
   timestamp: number;
-  userPhone: string;
-  type: 'image-analysis' | 'prescription-analysis' | 'mental-health' | 'symptom-checker' | 'login';
+  type: 'image-analysis' | 'prescription-analysis' | 'mental-health' | 'symptom-checker';
   title: string;
   data: any;
   language?: string;
@@ -194,7 +181,6 @@ export interface WaterLogSettings {
 export interface FeedbackItem {
   id: string;
   timestamp: number;
-  userPhone: string;
   rating: number; // 1-5
   comment: string;
 }

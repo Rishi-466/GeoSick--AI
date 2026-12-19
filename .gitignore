@@ -38,3 +38,5 @@ __pycache__/
 public/tesseract/
 .archify/
 .cloudflare/
+test-results/
+playwright-report/

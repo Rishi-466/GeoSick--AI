@@ -1,89 +1,113 @@
 import React from 'react';
-import { GlobeIcon, ScanIcon, StethoscopeIcon, BrainCircuitIcon, SparklesIcon } from './icons';
-import { BackButton } from './BackButton';
+import { Link } from 'react-router-dom';
+import { AREA_SCAN, ASSISTANT, PRESCRIPTION, SAFETY } from '../data/about';
 
-interface AboutPageProps {
-  onBack: () => void;
-}
+const pct = (x: number) => `${(x * 100).toFixed(1)} %`;
+const REPO = 'https://github.com/nikshith-nooka/GeoSick--AI';
 
-// Fixed: Made children optional in the prop type definition to resolve errors where TypeScript incorrectly identifies it as missing even when provided via JSX nested content
-const FeatureCard = ({ icon, title, children }: { icon: React.ReactNode; title: string; children?: React.ReactNode }) => (
-    <div className="bg-white p-6 rounded-xl shadow-md border border-slate-200/60 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 h-full">
-        <div className="flex items-center gap-4 mb-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">{icon}</div>
-            <h3 className="text-xl font-bold text-slate-800">{title}</h3>
-        </div>
-        <p className="text-slate-600 text-sm">{children}</p>
-    </div>
+const Section: React.FC<{ title: string; source: string; children: React.ReactNode }> = ({ title, source, children }) => (
+  <section className="rounded-lg border border-slate-200 bg-white p-5 sm:p-6">
+    <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+    <p className="mt-1 text-sm font-semibold text-slate-700">Source: {source}</p>
+    <div className="mt-3 space-y-3 text-slate-600">{children}</div>
+  </section>
 );
 
-export const AboutPage: React.FC<AboutPageProps> = ({ onBack }) => {
-  return (
-    <div className="w-full min-h-screen flex flex-col p-4 sm:p-6 lg:p-8 animate-fade-in bg-gradient-to-br from-slate-50 to-blue-50">
-        <header className="w-full max-w-5xl mx-auto py-4 flex justify-start items-center">
-            <BackButton onClick={onBack} />
-        </header>
-        
-        <main className="flex-grow flex flex-col items-center px-4 py-8">
-            <div className="w-full max-w-4xl mx-auto text-center">
-                <div className="flex items-center justify-center gap-4 mb-4 animate-fade-in-up">
-                    <SparklesIcon className="w-12 h-12 text-blue-500" />
-                    <h1 className="text-4xl md:text-5xl font-bold text-slate-800 tracking-tight">
-                        About GeoSick
-                    </h1>
-                </div>
-                <p className="max-w-3xl mx-auto text-lg text-slate-600 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
-                    Translating complex environmental data into clear, actionable health intelligence to empower communities and preempt public health threats.
-                </p>
-                
-                <div className="text-left space-y-12 mt-16">
-                    {/* Mission & Vision */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-slate-200/60 transition-all duration-300 hover:scale-[1.02] animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-                            <h2 className="text-2xl font-bold text-slate-800 mb-3 flex items-center gap-3">
-                               <GlobeIcon className="w-8 h-8 text-blue-500" />
-                               Our Mission
-                            </h2>
-                            <p className="text-slate-600">
-                                To democratize environmental health intelligence. We provide predictive, location-specific insights to help public health agencies and communities transition from reactive treatment to proactive prevention.
-                            </p>
-                        </div>
-                        <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-slate-200/60 transition-all duration-300 hover:scale-[1.02] animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-                            <h2 className="text-2xl font-bold text-slate-800 mb-3 flex items-center gap-3">
-                               <SparklesIcon className="w-8 h-8 text-purple-500" />
-                               Our Vision
-                            </h2>
-                            <p className="text-slate-600">
-                                We envision a world where every community is equipped with the foresight to mitigate health crises before they begin, creating a healthier, more resilient future for everyone on the planet.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    {/* Core Features */}
-                     <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-                        <h2 className="text-3xl font-bold text-center text-slate-800 mb-8">Core Features</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                           <FeatureCard icon={<GlobeIcon className="w-6 h-6 text-blue-500" />} title="Globe Explorer">
-                                Analyze any point on Earth to uncover environmental hazards and potential disease risks in real-time.
-                           </FeatureCard>
-                           <FeatureCard icon={<ScanIcon className="w-6 h-6 text-green-500" />} title="Area Scan">
-                                Upload a photo of your surroundings for a quick report on visible health hazards, checked on your device.
-                           </FeatureCard>
-                           <FeatureCard icon={<StethoscopeIcon className="w-6 h-6 text-teal-500" />} title="Symptom Checker">
-                                Describe your symptoms to get cautious, general guidance on what to do next. It's not a diagnosis.
-                           </FeatureCard>
-                           <FeatureCard icon={<BrainCircuitIcon className="w-6 h-6 text-indigo-500" />} title="Mind Check">
-                                A confidential questionnaire to receive a supportive reflection on your mental well-being.
-                           </FeatureCard>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-        
-        <footer className="w-full text-center p-8 text-slate-500 text-sm">
-            GeoSick &copy; {new Date().getFullYear()} - Intelligence for a Healthier Planet.
-        </footer>
+const Stat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
+  <div className="rounded-md bg-slate-100 p-3 text-center">
+    <dt className="text-xs text-slate-600">{label}</dt>
+    <dd className="mt-1 font-mono text-xl font-semibold text-slate-900">{value}</dd>
+  </div>
+);
+
+/** Where every answer comes from, what was trained here and how well it does. */
+export const AboutPage: React.FC = () => (
+  <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">How GeoSick works</h1>
+    <p className="mt-3 text-lg text-slate-600">
+      What answers each screen, what was trained here, and how well it does. Photos, symptoms and prescriptions are read
+      in your browser and never uploaded. There are no accounts: what GeoSick keeps stays in this browser.
+    </p>
+
+    <div className="mt-8 space-y-5">
+      <Section title="Area Scan" source="a classifier trained here">
+        <p>
+          DINOv2-small (a pretrained image model, frozen) turns the photo into 768 numbers. A small layer trained here on{' '}
+          {AREA_SCAN.trainPhotos} hand-checked Wikimedia Commons photos picks one of six answers: standing water, rubbish or
+          sewage, flooding, mould or damp, smoke or haze, or no obvious hazard. Below 70 % confidence it says it couldn't tell.
+        </p>
+        <p>Tested once on {AREA_SCAN.testPhotos} photos it never saw:</p>
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Stat label="Accuracy" value={pct(AREA_SCAN.accuracy)} />
+          <Stat label="Macro-F1" value={AREA_SCAN.macroF1.toFixed(3)} />
+          <Stat label='Always "no hazard"' value={pct(AREA_SCAN.majorityClass)} />
+          <Stat label="Right when sure" value={pct(AREA_SCAN.accuracyWhenAnswered)} />
+        </dl>
+        <p className="text-sm">
+          It gave a clear answer for {pct(AREA_SCAN.answered)} of photos, and clearly called {AREA_SCAN.hazardsCalledNoHazard} hazard
+          photos "no hazard". It sees only what a camera sees: it can't tell whether water is safe to drink or air safe to breathe.
+        </p>
+      </Section>
+
+      <Section title="Prescription Reader" source="text reading (Tesseract) and a list of medicine names">
+        <p className="inline-flex rounded-md bg-amber-100 px-2 py-1 text-sm font-semibold text-amber-900">Tested on synthetic data only</p>
+        <p>
+          On {PRESCRIPTION.names} medicine names in computer-drawn prescription photos (half typed, half handwriting-style fonts, with
+          blur and noise), it found {pct(PRESCRIPTION.recall)} of names, and {pct(PRESCRIPTION.precision)} of the names it gave were right.
+        </p>
+        <p className="text-sm">
+          No real prescription or real handwriting has been tested. Real photos will do worse, by an amount nobody has measured yet.
+          Always check names with a pharmacist.
+        </p>
+      </Section>
+
+      <Section title="Safety check" source="written patterns, then a small trained meaning model">
+        <p>
+          Every message to the Symptom Checker, Mind Check and Assistant is checked for emergencies and crises first. In one blind
+          test of 230 synthetic messages, scored once:
+        </p>
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <Stat label={`Emergencies sent to urgent help (of ${SAFETY.emergencies})`} value={pct(SAFETY.emergencyHelp)} />
+          <Stat label={`Crisis messages given helplines (of ${SAFETY.crises})`} value={pct(SAFETY.crisisHelp)} />
+          <Stat label={`Everyday messages with a false alarm (of ${SAFETY.everyday})`} value={String(SAFETY.falseAlarms)} />
+        </dl>
+        <p className="text-sm">
+          Written patterns alone caught {pct(SAFETY.patternsOnlyEmergency)} of the emergencies and {pct(SAFETY.patternsOnlyCrisis)} of
+          the crisis messages. It still misses some: if someone may be seriously ill, call 112.
+        </p>
+      </Section>
+
+      <Section title="Symptom Checker, Mind Check and Assistant" source="written rules">
+        <p>
+          Advice follows fixed, cautious rules written for GeoSick; no clinician has reviewed them. The Assistant opens screens and
+          answers common questions. On its first run on {ASSISTANT.messages} unseen messages it was right {pct(ASSISTANT.firstRun)} of
+          the time; a small (0.5B) language model got {pct(ASSISTANT.smallLanguageModel)}.
+        </p>
+      </Section>
+
+      <Section title="Globe, briefing, facilities and alerts" source="live public data">
+        <p>
+          Air quality, weather, UV and pollen from Open-Meteo (CC BY 4.0), rated with published EPA, WHO and NWS scales. Places,
+          hospitals and pharmacies from OpenStreetMap (ODbL). Outbreak news from the WHO. Your rounded location is sent to these
+          services when you use those screens; nothing else about you is.
+        </p>
+      </Section>
+
+      <section className="rounded-lg border border-slate-200 bg-white p-5 sm:p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Data and licences</h2>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-600">
+          <li>Area Scan photos: Wikimedia Commons, each under its own free licence (listed per photo in the repository).</li>
+          <li>Medicine names: US FDA National Drug Code Directory, public domain.</li>
+          <li>Safety test messages: all synthetic; none come from real people.</li>
+          <li>Models: DINOv2-small and all-MiniLM-L6-v2 (Apache-2.0); Tesseract.js (Apache-2.0).</li>
+        </ul>
+        <p className="mt-3 text-sm text-slate-600">GeoSick gives general information. It is not a medical device and does not diagnose.</p>
+      </section>
     </div>
-  );
-};
+
+    <p className="mt-8 text-sm">
+      <a className="font-semibold text-blue-700 underline underline-offset-4" href={REPO} target="_blank" rel="noopener noreferrer">Source code, model cards and test reports on GitHub</a>
+      {' · '}<Link className="font-semibold text-blue-700 underline underline-offset-4" to="/privacy">Privacy</Link>
+    </p>
+  </div>
+);

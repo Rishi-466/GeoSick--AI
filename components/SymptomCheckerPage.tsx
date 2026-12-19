@@ -12,7 +12,7 @@ import { supportedLanguages } from '../data/translations';
 
 interface SymptomCheckerPageProps {
   onBack: () => void;
-  onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp' | 'userPhone'>) => void;
+  onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp'>) => void;
 }
 
 // Manually defining SpeechRecognition for browsers that support it

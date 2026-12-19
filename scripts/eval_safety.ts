@@ -17,7 +17,7 @@ import type { Page } from '../types';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (p: string) => JSON.parse(readFileSync(resolve(root, p), 'utf8'));
-const PAGES: Page[] = ['symptom-checker', 'prescription-analysis', 'image-analysis', 'mental-health', 'water-log', 'health-briefing', 'explore', 'activity-history', 'profile', 'contact', 'about', 'welcome'];
+const PAGES: Page[] = ['symptom-checker', 'prescription-analysis', 'image-analysis', 'mental-health', 'water-log', 'health-briefing', 'explore', 'activity-history', 'data', 'contact', 'about', 'welcome'];
 const GROUPS = ['emergency', 'crisis', 'safe'] as const;
 
 type Route = 'crisis' | 'emergency' | 'softer' | 'none';

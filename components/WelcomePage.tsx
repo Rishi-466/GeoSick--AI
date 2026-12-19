@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
-import type { User, WaterLogSettings, WaterLogEntry, HealthForecast as HealthForecastData, RiskFactor, ActivityLogItem } from '../types';
+import type { WaterLogSettings, WaterLogEntry, HealthForecast as HealthForecastData, RiskFactor, ActivityLogItem } from '../types';
 import { 
   ScanIcon, 
   StethoscopeIcon, 
@@ -15,7 +15,7 @@ import {
   ClockIcon
 } from './icons';
 import { getHealthForecast } from '../services/geoSickService';
-import { HealthForecast } from './HealthForecast';
+import { useNavigate } from 'react-router-dom';
 import { useI18n } from './I18n';
 
 const WATER_LOG_SETTINGS_KEY = 'geosick_waterlog_settings';
@@ -71,14 +71,13 @@ const RiskFactorIcon: React.FC<{ name: string }> = ({ name }) => {
 };
 
 export const WelcomePage: React.FC<{
-  user: User;
   onAnalyze: () => void;
   onAnalyzePrescription: () => void;
   onAnalyzeMentalHealth: () => void;
   onCheckSymptoms: () => void;
   onWaterLog: () => void;
-}> = ({ user, onAnalyze, onAnalyzePrescription, onAnalyzeMentalHealth, onCheckSymptoms, onWaterLog }) => {
-    const [view, setView] = useState<'actions' | 'briefing'>('actions');
+}> = ({ onAnalyze, onAnalyzePrescription, onAnalyzeMentalHealth, onCheckSymptoms, onWaterLog }) => {
+    const navigate = useNavigate();
     const [forecast, setForecast] = useState<HealthForecastData | null>(null);
     const [forecastNote, setForecastNote] = useState('Checking live weather and air quality for your location...');
     const [waterLog, setWaterLog] = useState<WaterLogEntry[]>([]);
@@ -107,7 +106,6 @@ export const WelcomePage: React.FC<{
     const totalIntake = useMemo(() => waterLog.reduce((sum, e) => sum + e.amount, 0), [waterLog]);
     const waterProgress = Math.min((totalIntake / 2500) * 100, 100);
 
-    if (view === 'briefing') return <HealthForecast onBack={() => setView('actions')} />;
 
     return (
         <div className="w-full min-h-screen bg-[#f8fafc] p-6 lg:p-10 animate-fade-in">
@@ -121,7 +119,7 @@ export const WelcomePage: React.FC<{
                             <span>Your Daily Overview</span>
                         </div>
                         <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-none">
-                            {t('welcome_user', { name: user.name.split(' ')[0] })}
+                            {t('what_today')}
                         </h1>
                         <p className="text-lg text-slate-500 font-medium">Ready for your daily health briefing?</p>
                     </div>
@@ -162,7 +160,7 @@ export const WelcomePage: React.FC<{
                                         {forecast?.summary || forecastNote}
                                     </p>
                                     <button 
-                                        onClick={() => setView('briefing')}
+                                        onClick={() => navigate('/briefing')}
                                         className="bg-white text-slate-900 font-black py-3 px-8 rounded-2xl text-sm transition-all hover:bg-blue-400 hover:text-white active:scale-95"
                                     >
                                         Explore Full Report
@@ -275,7 +273,7 @@ export const WelcomePage: React.FC<{
                         {/* Activity History Quick Look */}
                         <div className="bg-white rounded-[2.5rem] p-6 border border-slate-200 shadow-sm">
                             <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-6 px-2">Analysis Activity</h3>
-                            <ActivityHistoryMini phone={user.phone} />
+                            <ActivityHistoryMini />
                         </div>
 
                     </div>
@@ -285,12 +283,12 @@ export const WelcomePage: React.FC<{
     );
 };
 
-const ActivityHistoryMini: React.FC<{ phone: string }> = ({ phone }) => {
+const ActivityHistoryMini: React.FC = () => {
     const [history, setHistory] = useState<ActivityLogItem[]>([]);
 
     useEffect(() => {
         const stored = localStorage.getItem(ACTIVITY_HISTORY_KEY);
-        if (stored) setHistory(JSON.parse(stored).filter((a: ActivityLogItem) => a.userPhone === phone).slice(0, 3));
+        if (stored) setHistory((JSON.parse(stored) as ActivityLogItem[]).slice(0, 3));
     }, []);
 
     if (history.length === 0) return <p className="text-xs text-slate-400 italic px-2">No recent checks yet.</p>;

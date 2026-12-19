@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { Header } from './Header';
 import { ImageUploader } from './ImageUploader';
@@ -13,7 +14,7 @@ import { useI18n } from './I18n';
 interface ImageAnalysisPageProps {
   onBack: () => void;
   onScheduleCheckup: () => void;
-  onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp' | 'userPhone'>) => void;
+  onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp'>) => void;
 }
 
 const fileToBase64 = (file: File): Promise<string> => {
@@ -127,6 +128,12 @@ export const ImageAnalysisPage: React.FC<ImageAnalysisPageProps> = ({ onBack, on
                                 Schedule Checkup
                             </button>
                         </div>
+                        {analysis.hazards.length > 0 && (
+                            <p className="px-6 pt-4 text-sm text-slate-700">
+                                Want to report it?{' '}
+                                <Link to="/issues" state={{ hazard: analysis.hazards[0].hazard }} className="font-semibold text-blue-700 underline underline-offset-4">Add it to your Local Issue Log</Link>
+                            </p>
+                        )}
                         <div className="p-6">
                             <AnalysisReport result={analysis} imageUrl={imagePreview} />
                             <ScanFeedback />

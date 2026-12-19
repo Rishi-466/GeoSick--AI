@@ -22,7 +22,7 @@ export const INTENTS: Intent[] = [
   { page: 'health-briefing', label: 'your Daily Health Briefing', words: /\bbriefing|\bhealth ?cast|\bforecast|\bair quality (today|now|here)|\buv (index )?(today|now)|\bpollen (today|now)|\bweather (today|now)|\b(air|pollen|uv|aqi|weather)\b.{0,20}\b(today|now|here|this week)\b|\bpollen\b/ },
   { page: 'explore', label: 'the Globe', words: /\bglobe|\bexplore|\bworld map|\bmap\b|\bother (city|cities|places?)|\blocation report|\b(another|other|different) (city|cities|place|places|country|countries)/ },
   { page: 'activity-history', label: 'your Activity History', words: /\bhistory|\bpast (reports?|results?|checks?)|\bmy (reports|activity|records)|\bprevious (reports?|results?)/ },
-  { page: 'profile', label: 'your Profile', words: /\bprofile|\bmy (account|details|name|email)|\bedit (my )?(details|account)|\bchange (my )?(name|email|password)/ },
+  { page: 'data', label: 'Your data', words: /\bprofile|\bmy (account|details|data)|\bdelete (my |all )?(data|history|account)|\bprivacy/ },
   { page: 'contact', label: 'the Contact page', words: /\bcontact|\bsupport team|\bfeedback form|\bfaq\b|\breach (you|the team)|\b(send|give|leave) (some |you )?feedback/ },
   { page: 'about', label: 'the About page', words: /\babout (geosick|the app|this app|you)\b|\bwho (made|built) (this|geosick)|\bwhat is geosick|\babout (page|screen|section)/ },
   { page: 'welcome', label: 'the dashboard', words: /\b(dashboard|home ?page|home screen|main (page|screen)|start page)\b|\b(take me|go|back|get me) home\b/ },

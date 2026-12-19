@@ -51,6 +51,8 @@ Other changes:
 
 The assistant opens screens and gives short written answers. It was compared with a small open language model on 76 messages (`ml/reports/assistant_eval.json`).
 
+That run was in November 2026, when GeoSick still had a profile screen. In December 2026 accounts were removed and "profile" requests now open **Your data**. The 3 test messages that expect `profile` are kept as they were, so the figures below are for the router at the time of that run; they have not been re-measured since.
+
 | | Written router (shipped) | Qwen2.5-0.5B-Instruct, 8-bit |
 |---|---|---|
 | Overall, first unseen run | **78.9%** | 31.6% |

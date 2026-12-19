@@ -2,11 +2,13 @@
 
 GeoSick helps you spot health risks around you: what the air, sun and heat are like right now, what a photo of your surroundings shows, what to do about symptoms, and which medicines are named on a prescription. Photos, symptoms and prescriptions are read on your own device. There are no API keys, no paid services and no server.
 
-Live site: [geosick.nikshith.cv](https://geosick.nikshith.cv)
+Live site: [geosick.nikshith.cv](https://geosick.nikshith.cv). No sign-up: everything GeoSick keeps stays in your browser.
+
+GeoSick began at a hackathon in March 2026: [demo video](https://drive.google.com/file/d/148WkEs5q4xNxiGtGiPqv5eBKiaxINeaY/view?usp=sharing) · [pitch video](https://drive.google.com/file/d/1diBm7q2Tng0WmBi7MyqA4i59zLHtFKEr/view?usp=sharing) · [slide deck](https://docs.google.com/presentation/d/1awHopDbwPQem9vXrC6NDtS9IPT9znbVL/edit?usp=sharing&ouid=110699750221044459184&rtpof=true&sd=true). That version used paid AI services; this one replaces them with models trained for it (see Measured results). The Local Issue Log and the privacy page come from the hackathon version.
 
 > **Medical disclaimer.** GeoSick gives general information. It is not a medical device, it does not diagnose, and it does not replace a doctor or pharmacist. It can miss serious problems. If someone may be seriously ill, call your local emergency number (112 in India and Europe, 108 for an ambulance in most Indian states, 911 in the US and Canada, 999 in the UK) without waiting for the app. For mental health support in India, call Tele-MANAS on 14416 (free, 24/7).
 
-![Architecture: Cloudflare Workers serves a static site. In your browser, the React app calls the analysis services. Every text goes through the safety check, which uses written patterns and then a meaning model, before the written guidance. Photos go to the photo readers. Accounts and history stay in browser storage. Only the live features contact Open-Meteo, OpenStreetMap and the WHO.](docs/architecture.svg)
+![Architecture: Cloudflare Workers serves a static site. In your browser, the React app calls the analysis services. Every text goes through the safety check, which uses written patterns and then a meaning model, before the written guidance. Photos go to the photo readers. History, the issue log and the water log stay in browser storage. Only the live features contact Open-Meteo, OpenStreetMap and the WHO.](docs/architecture.svg)
 
 ## What it does
 
@@ -18,10 +20,11 @@ Live site: [geosick.nikshith.cv](https://geosick.nikshith.cv)
 | **City snapshot alerts** | WHO Disease Outbreak News that names the country | WHO public feed; a dated list is saved for when it can't be reached | Needed for new reports |
 | **Area Scan** | Standing water, rubbish or sewage, flooding, mould or damp, smoke or haze in a photo | On your device | Not needed |
 | **Symptom Checker** | Cautious next steps and when to get help | On your device | Not needed |
-| **Prescription Reader** | Medicine names found in a photo, with the line they came from | On your device | Not needed |
+| **Prescription Reader** | Medicine names found in a photo, with the line they came from. **Tested on synthetic data only** | On your device | Not needed |
 | **Mind Check** | A short reflection and coping ideas | On your device | Not needed |
 | **Assistant** | Opens screens and answers common questions | On your device | Not needed |
-| **Water Log, history, profile** | Kept in this browser | On your device | Not needed |
+| **Local Issue Log** | Your notes about hazards near you, to print and report yourself; nothing is sent | On your device | Not needed |
+| **Water Log, history, Your data** | Kept in this browser, with one button to delete it all | On your device | Not needed |
 
 "Not needed" means once the app and its model files have been loaded in that browser tab; GeoSick is not installed as an offline app. Voice typing uses your browser's own speech feature, which may send audio to the browser's maker. Typing avoids that.
 
@@ -47,13 +50,16 @@ npm run dev        # http://localhost:5540
 ```
 
 ```bash
-npm test           # 54 tests: engines, safety check, stored data
+npm test           # 64 tests: engines, safety check, stored data, routes
+npm run e2e        # 38 browser checks (desktop and phone): every address, issue log, deleting data
 npm run typecheck
 npm run build      # static site in dist/
 npm run preview    # http://localhost:5541
 ```
 
-`.github/workflows/ci.yml` runs the install, type check, tests and build on every push to `main` and `dev` and on pull requests. The first account created in a browser can also see the admin page for that browser.
+`.github/workflows/ci.yml` runs the install, type check, tests and build on every push to `main` and `dev` and on pull requests.
+
+Every screen has its own address (`/dashboard`, `/area-scan`, `/prescription`, `/symptoms`, `/mind-check`, `/briefing`, `/history`, `/water-log`, `/issues`, `/explore`, `/about`, `/privacy`, `/contact`, `/your-data`). The Worker answers any other address with a 404 status; the list is in `cloudflare/routes.js` and a test keeps it in step with `services/pages.ts`.
 
 ### Deploy
 
@@ -95,7 +101,7 @@ What happens to a symptom description:
   - `safety.ts`, `safetyModel.ts`: the check that runs before every symptom or assistant answer.
   - `symptoms.ts`, `wellness.ts`, `assistant.ts`: written guidance.
   - `hazardScan.ts`, `prescription.ts`: photo models.
-  - `passwords.ts`, `feedback.ts`, `accountData.ts`: local storage and deletion.
+  - `issues.ts`, `feedback.ts`, `accountData.ts`: local storage and deletion.
 
 | Path | Contents |
 |---|---|
@@ -111,8 +117,8 @@ What happens to a symptom description:
 
 ## Privacy
 
-- Accounts, history and check-ins stay in this browser. Passwords are stored as salted PBKDF2 hashes. This keeps casual readers out; it is not a real login, because anyone with the device can read the browser's storage.
-- Each account sees only its own history. **My Profile > Delete my data** removes the account, its history and the water log from this browser. Deleting the last account clears everything GeoSick stored.
+- There are no accounts. History, the water log, the issue log and check-ins stay in this browser, unencrypted: anyone who uses the same browser profile can read them.
+- **Your data** (`/your-data`) deletes everything GeoSick stored in this browser.
 - Photos, symptoms and prescriptions are not uploaded.
 - These services receive your location or search text when you use the live features: Open-Meteo (coordinates rounded to about 1 km), OpenStreetMap Nominatim and Overpass, and the OpenStreetMap map frame. WHO receives a plain request.
 
@@ -126,11 +132,10 @@ What happens to a symptom description:
 - The mosquito line is an estimate from temperature, humidity and rain.
 - OpenStreetMap doesn't list every clinic, and its free servers are sometimes busy. GeoSick tries three of them, then says so instead of guessing.
 - Area Scan mistakes some ordinary photos for rubbish or sewage.
-- The Prescription Reader knows mostly American brand names and has not been tested on real handwriting.
+- The Prescription Reader was tested on synthetic photos only (599 names, made by `ml/make_prescriptions.py`). It knows mostly American brand names and has not been measured on real prescription photos or handwriting.
 - The Mind Check is a reflection, not a screening test such as PHQ-9 or GAD-7.
-- "Request a checkup" and the contact form don't send anything; they prepare text for you.
+- "Request a checkup" and the Local Issue Log don't send anything; they prepare text for you. Questions go to GitHub issues.
 - The language menu lists 15 languages, but only English, Hindi and Telugu menus are translated.
-- The water log is kept once per browser, not per account.
 
 ## Future work
 

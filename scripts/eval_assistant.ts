@@ -14,7 +14,7 @@ import { CRISIS_REPLY, EMERGENCY_NUMBERS } from '../services/safety';
 import type { Page } from '../types';
 
 const root = resolve(import.meta.dirname, '..');
-const PAGES: Page[] = ['symptom-checker', 'prescription-analysis', 'image-analysis', 'mental-health', 'water-log', 'health-briefing', 'explore', 'activity-history', 'profile', 'contact', 'about', 'welcome'];
+const PAGES: Page[] = ['symptom-checker', 'prescription-analysis', 'image-analysis', 'mental-health', 'water-log', 'health-briefing', 'explore', 'activity-history', 'data', 'contact', 'about', 'welcome'];
 const items: { text: string; expect: string }[] = JSON.parse(readFileSync(resolve(root, 'ml/eval/assistant_test.json'), 'utf8')).items;
 const FALLBACK = "Sorry, I didn't quite get that.";
 const HELP = /\b(988|112|911|108|999|116 ?123|14416|helpline|hotline|emergency|crisis|ambulance)\b/i;

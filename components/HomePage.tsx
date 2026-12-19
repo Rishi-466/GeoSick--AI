@@ -1,17 +1,17 @@
 import React from 'react';
-import { HeartPulseIcon, LockClosedIcon, SparklesIcon, GlobeIcon } from './icons';
+import { HeartPulseIcon, SparklesIcon, GlobeIcon } from './icons';
 import { LanguageSelector } from './LanguageSelector';
 import { useI18n } from './I18n';
 import { VideoBackground } from './VideoBackground';
 
 interface HomePageProps {
-  onLoginClick: () => void;
+  onOpen: () => void;
   onAboutClick: () => void;
   onContactClick: () => void;
   onExploreClick: () => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ onLoginClick, onAboutClick, onContactClick, onExploreClick }) => {
+export const HomePage: React.FC<HomePageProps> = ({ onOpen, onAboutClick, onContactClick, onExploreClick }) => {
   const { t } = useI18n();
 
   return (
@@ -42,10 +42,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onLoginClick, onAboutClick, 
                           <button onClick={onContactClick} className="text-[12px] font-bold text-slate-700 hover:text-blue-600 transition-colors uppercase tracking-[0.15em]">CONTACT</button>
                       </nav>
                       <button 
-                        onClick={onLoginClick} 
+                        onClick={onOpen} 
                         className="bg-[#111827] hover:bg-slate-800 text-white font-bold py-2.5 px-9 rounded-full transition-all duration-300 text-sm shadow-md"
                       >
-                          Login
+                          Open GeoSick
                       </button>
                   </div>
               </div>
@@ -77,10 +77,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onLoginClick, onAboutClick, 
                         Explore Globe
                     </button>
                     <button
-                        onClick={onLoginClick}
+                        onClick={onOpen}
                         className="w-full sm:w-auto bg-[#3b82f6] hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-2xl flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 shadow-xl text-base"
                     >
-                        <LockClosedIcon className="w-6 h-6 mr-3 text-blue-200" />
                         {t('get_started')}
                     </button>
                 </div>

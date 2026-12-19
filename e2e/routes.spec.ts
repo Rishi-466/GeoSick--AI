@@ -1,0 +1,69 @@
+import { test, expect } from '@playwright/test';
+
+// Skip the landing animation: it only plays on "/".
+const screens: [string, RegExp][] = [
+  ['/dashboard', /Dashboard · GeoSick/],
+  ['/area-scan', /Area Scan · GeoSick/],
+  ['/prescription', /Prescription Reader · GeoSick/],
+  ['/symptoms', /Symptom Checker · GeoSick/],
+  ['/mind-check', /Mind Check · GeoSick/],
+  ['/history', /History · GeoSick/],
+  ['/issues', /Local Issue Log · GeoSick/],
+  ['/about', /How GeoSick works · GeoSick/],
+  ['/privacy', /Privacy · GeoSick/],
+  ['/contact', /Contact · GeoSick/],
+  ['/your-data', /Your data · GeoSick/],
+];
+
+for (const [path, title] of screens) {
+  test(`deep link ${path} opens its own screen`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveTitle(title);
+    await expect(page.getByRole('heading', { name: /There's nothing on this page/ })).toHaveCount(0);
+  });
+}
+
+for (const path of ['/admin', '/profile', '/login', '/no-such-page']) {
+  test(`${path} is not a screen`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveTitle('Page not found · GeoSick');
+    await expect(page.getByRole('heading', { name: "There's nothing on this page" })).toBeVisible();
+  });
+}
+
+test('no sign-in anywhere: the landing page opens the app', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open GeoSick' }).first().click({ timeout: 15_000 });
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByText(/log ?in|sign ?in|password/i)).toHaveCount(0);
+});
+
+test('the Prescription Reader says it was tested on synthetic data only', async ({ page }) => {
+  await page.goto('/prescription');
+  await expect(page.getByText('Tested on synthetic data only', { exact: false })).toBeVisible();
+});
+
+test('an issue is saved in this browser and survives a reload', async ({ page }) => {
+  await page.goto('/issues');
+  await page.getByRole('button', { name: 'Save issue' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Say what the issue is and where it is.');
+  await page.getByLabel('What is the issue?').fill('Standing water');
+  await page.getByLabel('Where is it?').fill('Park gate');
+  await page.getByRole('button', { name: 'Save issue' }).click();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Standing water' })).toBeVisible();
+  page.once('dialog', d => d.accept());
+  await page.goto('/your-data');
+  await page.getByRole('button', { name: 'Delete all GeoSick data in this browser' }).click();
+  await expect(page.getByRole('status')).toContainText('Deleted');
+  await page.goto('/issues');
+  await expect(page.getByRole('heading', { name: 'Standing water' })).toHaveCount(0);
+});
+
+test('menu links change the address', async ({ page, isMobile }) => {
+  await page.goto('/dashboard');
+  if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Privacy' }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+});

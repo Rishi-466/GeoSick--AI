@@ -10,7 +10,7 @@ import { useI18n } from './I18n';
 
 interface MentalHealthPageProps {
   onBack: () => void;
-  onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp' | 'userPhone'>) => void;
+  onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp'>) => void;
 }
 
 const QUESTION_BANK = [
