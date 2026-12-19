@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 import React, { useState } from 'react';
 import { geocodeLocation, findFacilitiesByCoordinates } from '../services/geoSickService';
 import { HeartPulseIcon, BuildingOfficeIcon, UserIcon, SendIcon, DirectionsIcon, MagnifyingGlassIcon, CrosshairsIcon, CheckCircleIcon } from './icons';
@@ -230,7 +231,7 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
 
                         {locationStatus === 'error' && (
                             <div className="text-center p-3 bg-red-50 rounded-md">
-                                <p className="text-sm text-red-600">{locationError}</p>
+                                <ErrorText className="text-sm">{locationError}</ErrorText>
                             </div>
                         )}
                         
@@ -335,7 +336,7 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
                                             : <MagnifyingGlassIcon className="w-5 h-5" />}
                                     </button>
                                 </div>
-                                {geocodingStatus === 'error' && <p className="text-red-600 text-sm mt-1">{geocodingError}</p>}
+                                {geocodingStatus === 'error' && <ErrorText className="text-sm mt-1">{geocodingError}</ErrorText>}
                             </div>
 
                             {geocodingStatus === 'loading' && (

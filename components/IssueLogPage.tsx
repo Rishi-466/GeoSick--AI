@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { addIssue, advanceIssue, deleteIssue, listIssues, type Issue, type Priority } from '../services/issues';
@@ -63,7 +64,7 @@ export const IssueLogPage: React.FC = () => {
           <label className="text-sm font-semibold text-slate-800 sm:col-span-2">Details (optional)
             <textarea className={field} rows={3} value={details} onChange={e => setDetails(e.target.value)} />
           </label>
-          {error && <p role="alert" className="text-sm font-medium text-red-700 sm:col-span-2">{error}</p>}
+          {error && <ErrorText className="text-sm font-medium sm:col-span-2">{error}</ErrorText>}
           <div className="sm:col-span-2">
             <button type="submit" className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700">
               <PlusIcon className="h-5 w-5" />Save issue

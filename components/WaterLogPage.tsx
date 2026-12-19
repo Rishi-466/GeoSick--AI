@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import type { WaterLogSettings, WaterLogEntry } from '../types';
 import { BackButton } from './BackButton';
@@ -174,8 +175,8 @@ export const WaterLogPage: React.FC<WaterLogPageProps> = ({ onBack }) => {
             <h2 className="text-xl font-bold text-slate-800 mb-4">Today's Progress</h2>
             <div className="relative w-48 h-48 mx-auto">
               <svg className="w-full h-full" viewBox="0 0 36 36">
-                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" strokeWidth="3" />
-                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#06b6d4" strokeWidth="3" strokeDasharray={`${progress}, 100`} strokeLinecap="round" transform="rotate(-90 18 18)" />
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgb(var(--neutral-200))" strokeWidth="3" />
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgb(var(--accent-600))" strokeWidth="3" strokeDasharray={`${progress}, 100`} strokeLinecap="round" transform="rotate(-90 18 18)" />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <span className="text-3xl font-bold text-slate-800">{totalIntake}</span>
@@ -207,7 +208,7 @@ export const WaterLogPage: React.FC<WaterLogPageProps> = ({ onBack }) => {
                 />
              </div>
              {notificationPermission === 'denied' && (
-                <p className="text-xs text-red-600 mt-2">Notification permission is blocked. Please enable it in your browser settings to use this feature.</p>
+                <ErrorText className="text-xs mt-2">Notification permission is blocked. Please enable it in your browser settings to use this feature.</ErrorText>
              )}
 
              {settings.notifications.enabled && (

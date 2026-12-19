@@ -16,7 +16,7 @@ export const VideoBackground: React.FC = () => {
       />
       
       {/* Subtle left-side white fade to protect text legibility without clouding the image */}
-      <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/40 to-transparent"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/60 lg:via-white/40 lg:to-transparent"></div>
       
       {/* Extremely subtle top overlay for header buttons */}
       <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/30 to-transparent"></div>

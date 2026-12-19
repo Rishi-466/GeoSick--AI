@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { UploadIcon, CameraIcon } from './icons';
@@ -148,11 +149,10 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onFileSelect, disa
                 </div>
             )}
             {mode === 'camera' && (
-                 <div className="h-full flex flex-col items-center justify-center bg-black rounded-lg overflow-hidden">
+                 <div className="light h-full flex flex-col items-center justify-center bg-black rounded-lg overflow-hidden">
                     {cameraError ? (
-                        <div className="text-center p-4 text-red-300">
-                           <p className="font-semibold">Camera Error</p>
-                           <p className="text-sm">{cameraError}</p>
+                        <div className="text-center p-4">
+                           <ErrorText title="Camera not available" className="text-red-300 text-left text-sm">{cameraError}</ErrorText>
                            <button onClick={startCamera} className="mt-4 px-4 py-2 text-white border border-white/50 rounded-lg text-sm hover:bg-white/10">Try Again</button>
                         </div>
                     ) : (

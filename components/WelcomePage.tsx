@@ -108,7 +108,7 @@ export const WelcomePage: React.FC<{
 
 
     return (
-        <div className="w-full min-h-screen bg-[#f8fafc] p-6 lg:p-10 animate-fade-in">
+        <div className="w-full min-h-screen bg-slate-50 p-6 lg:p-10 animate-fade-in">
             <div className="max-w-[1400px] mx-auto space-y-10">
                 
                 {/* Hero Header */}
@@ -143,7 +143,7 @@ export const WelcomePage: React.FC<{
                     <div className="lg:col-span-8 space-y-8">
                         
                         {/* Featured Briefing */}
-                        <div className="bg-[#0f172a] rounded-[2.5rem] p-8 text-white relative overflow-hidden shadow-2xl group">
+                        <div className="bg-white border border-slate-200 rounded-[2.5rem] p-8 text-slate-900 relative overflow-hidden group">
                             <div className="absolute top-0 right-0 p-10 opacity-10 group-hover:rotate-12 transition-transform duration-1000">
                                 <GlobeAltIcon className="w-64 h-64" />
                             </div>
@@ -151,17 +151,17 @@ export const WelcomePage: React.FC<{
                             <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center">
                                 <div className="flex-1 space-y-6">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20">
+                                        <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center border border-blue-100">
                                             <WindIcon className="w-6 h-6 text-blue-400" />
                                         </div>
                                         <h2 className="text-2xl font-bold tracking-tight">Environmental HealthCast</h2>
                                     </div>
-                                    <p className="text-slate-400 font-medium leading-relaxed">
+                                    <p className="text-slate-600 font-medium leading-relaxed">
                                         {forecast?.summary || forecastNote}
                                     </p>
                                     <button 
                                         onClick={() => navigate('/briefing')}
-                                        className="bg-white text-slate-900 font-black py-3 px-8 rounded-2xl text-sm transition-all hover:bg-blue-400 hover:text-white active:scale-95"
+                                        className="bg-blue-600 text-white font-black py-3 px-8 rounded-2xl text-sm transition-all hover:bg-blue-700 active:scale-95"
                                     >
                                         Explore Full Report
                                     </button>
@@ -169,14 +169,14 @@ export const WelcomePage: React.FC<{
                                 
                                 <div className="w-full md:w-64 space-y-3">
                                     {forecast?.riskFactors.slice(0, 3).map(risk => (
-                                        <div key={risk.name} className="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-4 flex items-center gap-4">
+                                        <div key={risk.name} className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center gap-4">
                                             <RiskFactorIcon name={risk.name} />
                                             <div className="min-w-0">
-                                                <p className="text-xs font-black uppercase text-slate-400 truncate">{risk.name}</p>
-                                                <p className="text-sm font-bold text-white">{risk.level}</p>
+                                                <p className="text-xs font-black uppercase text-slate-600 truncate">{risk.name}</p>
+                                                <p className="text-sm font-bold text-slate-900">{risk.level}</p>
                                             </div>
                                         </div>
-                                    )) || Array(3).fill(0).map((_, i) => <div key={i} className="h-16 bg-white/5 animate-pulse rounded-2xl"></div>)}
+                                    )) || Array(3).fill(0).map((_, i) => <div key={i} className="h-16 bg-slate-100 animate-pulse rounded-2xl"></div>)}
                                 </div>
                             </div>
                         </div>
@@ -237,9 +237,9 @@ export const WelcomePage: React.FC<{
                             <div className="flex flex-col items-center">
                                 <div className="relative w-40 h-40 mb-6">
                                     <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                                        <circle cx="50" cy="50" r="45" fill="none" stroke="#f1f5f9" strokeWidth="8" />
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="rgb(var(--neutral-100))" strokeWidth="8" />
                                         <circle 
-                                            cx="50" cy="50" r="45" fill="none" stroke="#06b6d4" 
+                                            cx="50" cy="50" r="45" fill="none" stroke="rgb(var(--accent-600))" 
                                             strokeWidth="8" strokeDasharray="283" 
                                             strokeDashoffset={283 - (283 * waterProgress) / 100}
                                             strokeLinecap="round"

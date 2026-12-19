@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 import React, { useState, useEffect, useMemo } from 'react';
 import { BrainCircuitIcon, SendIcon } from './icons';
 import { analyzeMentalHealth } from '../services/geoSickService';
@@ -180,11 +181,10 @@ export const MentalHealthPage: React.FC<MentalHealthPageProps> = ({ onBack, onAn
                  return result ? <MentalHealthReport result={result} /> : null;
             case 'error':
                  return (
-                     <div className="mt-6 bg-red-50 border-l-4 border-red-400 text-red-700 p-4 rounded-md" role="alert">
-                        <p className="font-bold">Analysis Error</p>
-                        <p>{error}</p>
-                        <button onClick={() => { setStatus('intro'); setCurrentQuestionIndex(0); setAnswers({}); }} className="mt-3 font-semibold hover:underline">Start Over</button>
-                    </div>
+                     <ErrorText title="Analysis error" className="mt-6 bg-red-50 border-l-4 border-red-400 p-4 rounded-md">
+                        {error}
+                        <button onClick={() => { setStatus('intro'); setCurrentQuestionIndex(0); setAnswers({}); }} className="mt-3 block font-semibold hover:underline">Start Over</button>
+                    </ErrorText>
                  );
             default:
                 return null;
@@ -193,7 +193,7 @@ export const MentalHealthPage: React.FC<MentalHealthPageProps> = ({ onBack, onAn
 
 
     return (
-        <div className="w-full min-h-screen p-4 sm:p-6 lg:p-8 flex flex-col items-center animate-fade-in bg-indigo-50">
+        <div className="w-full min-h-screen p-4 sm:p-6 lg:p-8 flex flex-col items-center animate-fade-in bg-slate-50">
              <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
 
             <div className="w-full max-w-2xl mx-auto relative z-10">

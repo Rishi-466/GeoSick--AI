@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 
 import React, { useState } from 'react';
 import type { PrescriptionAnalysisResult, Facility } from '../types';
@@ -152,7 +153,7 @@ export const PrescriptionReport: React.FC<PrescriptionReportProps> = ({ result, 
                 {findStatus === 'loading' && <div className="flex items-center justify-center text-slate-600"><LoadingSpinner /><span className="ml-3">Finding nearby facilities...</span></div>}
                 {findStatus === 'error' && (
                     <div className="text-center p-3 bg-red-50 rounded-md">
-                        <p className="text-sm text-red-600">{findError}</p>
+                        <ErrorText className="text-sm">{findError}</ErrorText>
                         <button onClick={handleFindFacilities} className="text-sm mt-2 text-red-700 font-semibold hover:underline">Try Again</button>
                     </div>
                 )}

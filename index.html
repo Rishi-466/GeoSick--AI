@@ -3,44 +3,18 @@
 <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f7f7f5" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GeoSick - Environmental Health Analysis</title>
     <meta name="description" content="Private environmental health checks: live air quality and weather risks, photo hazard scans, symptom guidance and prescription reading." />
     <meta property="og:title" content="GeoSick - Environmental Health Analysis" />
     <meta property="og:description" content="Private environmental health checks: live air quality and weather risks, photo hazard scans, symptom guidance and prescription reading." />
     <style>
-        :root {
-            --bg-primary: #f8f9fa;
-            --bg-secondary: #ffffff;
-            --border-color: #e2e8f0;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --accent-primary: #3b82f6;
-            --accent-primary-hover: #2563eb;
-            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
-            --card-shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-        }
-        
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+        /* Colours come from the Ledger palette in tailwind.config.js (CSS variables, light and dark). */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgb(var(--neutral-50)); }
+        ::-webkit-scrollbar-thumb { background: rgb(var(--neutral-300)); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgb(var(--neutral-400)); }
 
         @keyframes fadeIn {
             from { opacity: 0; }
@@ -68,10 +42,10 @@
         /* Activity Chart Styles */
         .bar-chart-container { display: flex; justify-content: space-between; align-items: flex-end; height: 120px; padding: 0 8px; }
         .bar-wrapper { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
-        .bar-wrapper .bar { width: 75%; background-color: #dbeafe; border-radius: 4px; transition: background-color 0.2s ease, height 0.5s ease-out; cursor: pointer; }
-        .bar-wrapper:hover .bar { background-color: var(--accent-primary); }
-        .bar-wrapper .bar-label { font-size: 10px; color: var(--text-secondary); margin-top: 4px; }
-        .bar-tooltip { visibility: hidden; opacity: 0; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); background-color: var(--text-primary); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; transition: opacity 0.2s, visibility 0.2s; }
+        .bar-wrapper .bar { width: 75%; background-color: rgb(var(--accent-100)); border-radius: 4px; transition: background-color 0.2s ease, height 0.5s ease-out; cursor: pointer; }
+        .bar-wrapper:hover .bar { background-color: rgb(var(--accent-600)); }
+        .bar-wrapper .bar-label { font-size: 10px; color: rgb(var(--neutral-600)); margin-top: 4px; }
+        .bar-tooltip { visibility: hidden; opacity: 0; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); background-color: rgb(var(--neutral-900)); color: rgb(var(--surface)); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; transition: opacity 0.2s, visibility 0.2s; }
         .bar-wrapper:hover .bar-tooltip { visibility: visible; opacity: 1; }
         
         /* New Gradient Background */
@@ -81,7 +55,7 @@
             100% { background-position: 0% 50%; }
         }
         .animated-gradient-bg {
-            background: linear-gradient(-45deg, #f0f9ff, #e0f2fe, #dbeafe, #eef2ff);
+            background: linear-gradient(-45deg, rgb(var(--neutral-50)), rgb(var(--accent-50)), rgb(var(--neutral-100)), rgb(var(--accent-50)));
             background-size: 400% 400%;
             animation: gradient-animation 20s ease infinite;
         }

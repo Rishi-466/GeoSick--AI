@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { Header } from './Header';
@@ -111,10 +112,7 @@ export const ImageAnalysisPage: React.FC<ImageAnalysisPageProps> = ({ onBack, on
                 {isLoading ? (
                     <ReportSkeleton />
                 ) : error ? (
-                    <div className="bg-red-50 border-l-4 border-red-400 text-red-700 p-4 rounded-md" role="alert">
-                        <p className="font-bold">Analysis Error</p>
-                        <p>{error}</p>
-                    </div>
+                    <ErrorText title="Analysis error" className="bg-red-50 border-l-4 border-red-400 p-4 rounded-md">{error}</ErrorText>
                 ) : analysis ? (
                     <div className="bg-white rounded-lg shadow-sm border border-slate-200/80">
                          <div className="flex justify-between items-center p-4 border-b border-slate-200/80">

@@ -47,6 +47,7 @@ test('an issue is saved in this browser and survives a reload', async ({ page })
   await page.goto('/issues');
   await page.getByRole('button', { name: 'Save issue' }).click();
   await expect(page.getByRole('alert')).toHaveText('Say what the issue is and where it is.');
+  await expect(page.getByRole('alert').locator('svg')).toHaveCount(1); // icon with the words, never colour alone
   await page.getByLabel('What is the issue?').fill('Standing water');
   await page.getByLabel('Where is it?').fill('Park gate');
   await page.getByRole('button', { name: 'Save issue' }).click();

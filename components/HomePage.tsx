@@ -24,11 +24,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpen, onAboutClick, onCont
               <div className="max-w-[1600px] mx-auto py-6 px-6 sm:px-12 flex justify-between items-center">
                   {/* Logo Section */}
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-[#3b82f6] rounded-xl shadow-sm">
+                    <div className="p-2 bg-blue-600 rounded-xl shadow-sm">
                         <HeartPulseIcon className="w-6 h-6 text-white" />
                     </div>
                     <span className="text-2xl font-bold text-slate-900 tracking-tight flex items-baseline">
-                        GeoSick <span className="ml-1.5 font-normal text-[#3b82f6]">Care</span>
+                        GeoSick <span className="ml-1.5 font-normal text-blue-600">Care</span>
                     </span>
                   </div>
                   
@@ -43,7 +43,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpen, onAboutClick, onCont
                       </nav>
                       <button 
                         onClick={onOpen} 
-                        className="bg-[#111827] hover:bg-slate-800 text-white font-bold py-2.5 px-9 rounded-full transition-all duration-300 text-sm shadow-md"
+                        className="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-9 rounded-full transition-all duration-300 text-sm shadow-md"
                       >
                           Open GeoSick
                       </button>
@@ -61,7 +61,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpen, onAboutClick, onCont
 
                 <h1 className="text-6xl sm:text-7xl lg:text-[84px] font-black text-slate-900 tracking-tight leading-[0.95] mb-6">
                     Your private <br/>
-                    <span className="text-[#3b82f6]">Symptom <br/>Checker.</span>
+                    <span className="text-blue-600">Symptom <br/>Checker.</span>
                 </h1>
                 
                 <p className="text-lg sm:text-xl text-slate-600 font-semibold leading-relaxed mb-10 max-w-lg">
@@ -78,7 +78,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpen, onAboutClick, onCont
                     </button>
                     <button
                         onClick={onOpen}
-                        className="w-full sm:w-auto bg-[#3b82f6] hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-2xl flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 shadow-xl text-base"
+                        className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-2xl flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 shadow-xl text-base"
                     >
                         {t('get_started')}
                     </button>
@@ -88,12 +88,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpen, onAboutClick, onCont
           
           {/* Footer Bar */}
           <footer className="w-full p-8 px-6 sm:px-12 flex justify-between items-center">
-              <div className="flex items-center gap-4 text-slate-400 text-[9px] font-bold uppercase tracking-[0.4em]">
+              <div className="flex items-center gap-4 text-slate-600 text-[9px] font-bold uppercase tracking-[0.4em]">
                   <span>Trusted Health Intelligence</span>
                   <div className="w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
                   <span>Rural Clinic Support</span>
               </div>
-              <span className="text-slate-300 text-[10px] font-bold">v3.0.0</span>
+              <span className="text-slate-600 text-[10px] font-bold">v3.0.0</span>
           </footer>
       </div>
     </div>

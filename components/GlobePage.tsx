@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import Globe from 'react-globe.gl';
 import { analyzeLocationByCoordinates, geocodeLocation, getCityHealthSnapshot } from '../services/geoSickService';
@@ -201,7 +202,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               {isSearching ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> : <MagnifyingGlassIcon className="w-5 h-5" />}
             </button>
           </form>
-          {searchError && <p className="text-center text-sm text-red-400 mt-2 bg-black/50 p-2 rounded-md">{searchError}</p>}
+          {searchError && <ErrorText className="text-sm mt-2 bg-white p-2 rounded-md">{searchError}</ErrorText>}
         </div>
       </div>
 
@@ -221,7 +222,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         <p className="text-sm text-slate-500 mt-2">Checking live weather and air-quality data...</p>
                     </div>
                 )}
-                {error && <div className="bg-red-50 text-red-700 p-4 m-4 rounded-lg border-l-4 border-red-500 shadow-sm">{error}</div>}
+                {error && <ErrorText className="bg-red-50 p-4 m-4 rounded-lg border-l-4 border-red-500">{error}</ErrorText>}
                 {locationAnalysis && analysisType === 'location' && clickedCoords && <LocationReport result={locationAnalysis.result} imageUrl={locationAnalysis.imageUrl} coords={clickedCoords} onFacilitiesFound={handleFacilitiesFound} />}
                 {citySnapshot && analysisType === 'city' && <CityHealthReport snapshot={citySnapshot} />}
             </div>

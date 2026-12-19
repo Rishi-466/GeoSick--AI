@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 import React, { useState, useEffect, useRef } from 'react';
 import { StethoscopeIcon, SendIcon, HazardIcon, MicrophoneIcon } from './icons';
 import { analyzeSymptoms } from '../services/geoSickService';
@@ -197,7 +198,7 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
                                 </button>
                             )}
                         </div>
-                         {error && status === 'idle' && <p className="text-sm text-red-600 mt-2">{error}</p>}
+                         {error && status === 'idle' && <ErrorText className="text-sm mt-2">{error}</ErrorText>}
                         <button
                             type="submit"
                             disabled={status === 'loading' || tooShort(symptoms)}
@@ -212,10 +213,7 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
                 <div className="mt-8">
                      {status === 'loading' && <SymptomReportSkeleton />}
                      {status === 'error' && !result && (
-                         <div className="bg-red-50 border-l-4 border-red-400 text-red-700 p-4 rounded-md" role="alert">
-                            <p className="font-bold">Analysis Error</p>
-                            <p>{error}</p>
-                        </div>
+                         <ErrorText title="Analysis error" className="bg-red-50 border-l-4 border-red-400 p-4 rounded-md">{error}</ErrorText>
                      )}
                      {status === 'success' && result && (
                          <div>

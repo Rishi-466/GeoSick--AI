@@ -50,7 +50,7 @@ npm run dev        # http://localhost:5540
 ```
 
 ```bash
-npm test           # 64 tests: engines, safety check, stored data, routes
+npm test           # 67 tests: engines, safety check, stored data, routes, colour contrast
 npm run e2e        # 38 browser checks (desktop and phone): every address, issue log, deleting data
 npm run typecheck
 npm run build      # static site in dist/
@@ -96,6 +96,7 @@ What happens to a symptom description:
 ![Symptom check: the screen sends the full text to the service. The written rules look for red flags first. The meaning model then looks at each sentence; the app waits 1.5 seconds for it if the rules already say urgent, otherwise up to 20 seconds, and the rules decide alone if it is not available. The result names 112 or 108 for an emergency, 14416 for a crisis, or ordinary next steps. It is saved to this browser's history.](docs/symptom-check.svg)
 
 - React 19, TypeScript, Vite, Tailwind CSS, react-globe.gl.
+- Design: the Ledger theme shared by Nikshith's projects, with an olive accent (`#6B6A12` light, `#CBC922` dark), IBM Plex Sans and Plex Mono, light and dark mode (follows the device; the menu has Auto, Light and Dark). The palette lives in `tailwind.config.js`; `tests/contrast.test.ts` checks every text and fill pair the screens use against WCAG AA in both modes (lowest: 4.85:1). Errors always show a warning icon with their words, never colour alone.
 - `services/geoSickService.ts` is the single entry point the screens use. Behind it:
   - `environment.ts`, `geo.ts`, `alerts.ts`, `net.ts`: live data, published scales, retries and caching.
   - `safety.ts`, `safetyModel.ts`: the check that runs before every symptom or assistant answer.

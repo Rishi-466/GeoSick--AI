@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { getLiveHealthAlerts, getLocalHealthAlerts } from '../services/geoSickService';
@@ -136,9 +137,8 @@ export const LiveHealthAlerts: React.FC = () => {
 
         if (error && combinedAlerts.length === 0) {
             return (
-                <div className="flex flex-col items-center justify-center h-48 text-center text-red-600 bg-red-50 rounded-lg p-4">
-                    <p className="font-bold">Error</p>
-                    <p>{error}</p>
+                <div className="flex h-48 items-center justify-center rounded-lg bg-red-50 p-4">
+                    <ErrorText title="Alerts not available">{error}</ErrorText>
                 </div>
             );
         }

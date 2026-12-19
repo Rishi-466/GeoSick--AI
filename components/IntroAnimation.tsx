@@ -47,7 +47,7 @@ export const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) =>
 
     return (
         <div 
-            className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black transition-opacity duration-700 overflow-hidden ${stage === 'fading' ? 'opacity-0' : 'opacity-100'}`}
+            className={`light fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black transition-opacity duration-700 overflow-hidden ${stage === 'fading' ? 'opacity-0' : 'opacity-100'}`}
             style={{ background: starfieldBg }}
         >
             <button

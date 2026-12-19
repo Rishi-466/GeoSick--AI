@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { ImageUploader } from './ImageUploader';
@@ -85,7 +86,7 @@ export const PrescriptionAnalysisPage: React.FC<PrescriptionAnalysisPageProps> =
                 Upload a photo of a prescription to see the medicine names GeoSick can read, and find nearby pharmacies. The photo is read on your device; always confirm with your pharmacist.
             </p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-900">
-                Tested on synthetic data only: not yet measured on real prescription photos. <Link to="/about" className="underline underline-offset-2">How it was tested</Link>
+                Tested on synthetic data only: not yet measured on real prescription photos. <Link to="/about" className="whitespace-nowrap underline underline-offset-2">How it was tested</Link>
             </p>
         </header>
 
@@ -122,10 +123,7 @@ export const PrescriptionAnalysisPage: React.FC<PrescriptionAnalysisPageProps> =
                 {isLoading ? (
                     <ReportSkeleton />
                 ) : error ? (
-                    <div className="bg-red-50 border-l-4 border-red-400 text-red-700 p-4 rounded-md" role="alert">
-                        <p className="font-bold">Analysis Error</p>
-                        <p>{error}</p>
-                    </div>
+                    <ErrorText title="Analysis error" className="bg-red-50 border-l-4 border-red-400 p-4 rounded-md">{error}</ErrorText>
                 ) : analysis ? (
                     <PrescriptionReport result={analysis} imageUrl={imagePreview} />
                 ) : (

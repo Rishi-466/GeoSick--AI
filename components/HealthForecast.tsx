@@ -107,8 +107,8 @@ export const HealthForecast: React.FC<HealthForecastProps> = ({ onBack }) => {
         return (
             <div className="w-full min-h-screen bg-slate-50 flex items-center justify-center p-4">
                 <div className="w-full max-w-2xl text-center bg-white p-8 rounded-lg shadow-lg animate-fade-in">
-                    <h2 className="text-2xl font-bold text-red-600">An Error Occurred</h2>
-                    <p className="text-slate-600 mt-2">{error}</p>
+                    <h2 className="flex items-center justify-center gap-2 text-2xl font-bold text-red-700"><HazardIcon className="h-7 w-7" aria-hidden="true" />The briefing could not load</h2>
+                    <p className="text-slate-600 mt-2" role="alert">{error}</p>
                     <div className="mt-6 flex gap-4 justify-center">
                         <button onClick={onBack} className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 px-4 rounded-lg">Back</button>
                         <button onClick={fetchForecast} className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg">Try Again</button>

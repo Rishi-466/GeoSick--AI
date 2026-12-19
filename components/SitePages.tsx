@@ -1,3 +1,4 @@
+import { ErrorText } from './ErrorText';
 // Small pages: Privacy, Your data and Not found.
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -92,7 +93,7 @@ export const DataPage: React.FC = () => {
           Delete all GeoSick data in this browser
         </button>
         {state === 'deleted' && <p role="status" className="mt-3 font-medium text-slate-900">Deleted. GeoSick keeps nothing in this browser now.</p>}
-        {state === 'failed' && <p role="alert" className="mt-3 font-medium text-red-700">Some data could not be deleted. Clear this site's data in your browser settings.</p>}
+        {state === 'failed' && <ErrorText className="mt-3 font-medium">Some data could not be deleted. Clear this site's data in your browser settings.</ErrorText>}
       </section>
     </div>
   );
