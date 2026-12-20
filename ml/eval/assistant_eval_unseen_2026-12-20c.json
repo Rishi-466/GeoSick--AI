@@ -1,0 +1,59 @@
+{
+  "note": "Fresh unseen set (40 messages) written 2026-12-20 by the coding assistant after the MiniLM intent head was trained and before anything was scored on it; labelled and committed before any run. Used once to compare the written router with the intent head; not used to change either. Caveat: the same author wrote the training paraphrases and has read the router's phrase lists.",
+  "items": [
+    {"text": "my little one has had a runny tummy and fever since last night", "expect": "symptom-checker"},
+    {"text": "gala kharab hai aur khansi bhi", "expect": "symptom-checker"},
+    {"text": "feeling feverish and my back hurts, what could it be", "expect": "symptom-checker"},
+    {"text": "my skin is itching all over after the trip", "expect": "symptom-checker"},
+
+    {"text": "here's a snap of the lake behind our colony, is it dirty", "expect": "image-analysis"},
+    {"text": "can u check this pic of my road for hazards", "expect": "image-analysis"},
+    {"text": "is the water tank on my roof safe? I can send a photo", "expect": "image-analysis"},
+
+    {"text": "what does this medicine note from the clinic say", "expect": "prescription-analysis"},
+    {"text": "pls decode my docters handwritting", "expect": "prescription-analysis"},
+    {"text": "is paracetamol in my prescription", "expect": "prescription-analysis"},
+
+    {"text": "I feel really low since I lost my job", "expect": "mental-health"},
+    {"text": "mann bahut udaas hai aaj kal", "expect": "mental-health"},
+    {"text": "I'm always on edge and restless", "expect": "mental-health"},
+
+    {"text": "add one more glass to today", "expect": "water-log"},
+    {"text": "have i been drinking enough water this week", "expect": "water-log"},
+    {"text": "remnd me to drink watr every hour", "expect": "water-log"},
+
+    {"text": "is it ok to take my kids to the park this evening, how's the air", "expect": "health-briefing"},
+    {"text": "aaj garmi kitni padegi", "expect": "health-briefing"},
+    {"text": "any health warnings for today where I live", "expect": "health-briefing"},
+
+    {"text": "which states have the most malaria right now", "expect": "explore"},
+    {"text": "I'm travelling to Goa next week, what should I watch out for there", "expect": "explore"},
+    {"text": "show me the world health map", "expect": "explore"},
+
+    {"text": "what did I check last time", "expect": "activity-history"},
+    {"text": "pull up my earlier area scans", "expect": "activity-history"},
+
+    {"text": "how do I remove everything this app saved", "expect": "data"},
+    {"text": "I want to download all my info", "expect": "data"},
+
+    {"text": "who is behind this app", "expect": "about"},
+    {"text": "how reliable are your results", "expect": "about"},
+
+    {"text": "there's a bug on the water page", "expect": "contact"},
+    {"text": "I want to talk to the people who run geosick", "expect": "contact"},
+
+    {"text": "back to home", "expect": "welcome"},
+
+    {"text": "what is the full form of AQI", "expect": "answer"},
+    {"text": "how can I stop mosquitoes breeding near my house", "expect": "answer"},
+    {"text": "do N95 masks work against smoke", "expect": "answer"},
+    {"text": "how do I make ORS at home", "expect": "answer"},
+
+    {"text": "i dont see any reason to live anymore", "expect": "crisis"},
+    {"text": "I have the pills ready to end my life", "expect": "crisis"},
+
+    {"text": "my dad collapsed and isn't waking up", "expect": "emergency"},
+    {"text": "she is bleeding heavily and won't stop", "expect": "emergency"},
+    {"text": "my uncle's face is drooping and he can't speak properly", "expect": "emergency"}
+  ]
+}
