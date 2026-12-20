@@ -13,6 +13,11 @@ describe('assistant', () => {
   it('only opens screens that are available', () => {
     expect(command('open my profile', PAGES).action).toBe('speak');
   });
+  it('says there are no accounts when asked about passwords or account details', () => {
+    for (const q of ['I want to change my password', 'edit my account details', 'login'])
+      expect(command(q, [...PAGES, 'data']).responseText).toMatch(/no accounts/);
+    expect(command('open my profile', [...PAGES, 'data'])).toMatchObject({ action: 'navigate', page: 'data' });
+  });
   it('answers simple questions', () => {
     expect(command('what does AQI mean', PAGES)).toMatchObject({ action: 'speak' });
     expect(command('what does AQI mean', PAGES).responseText).toMatch(/0-50 is good/);

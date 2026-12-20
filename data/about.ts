@@ -21,5 +21,6 @@ export const SAFETY = {
   patternsOnlyEmergency: 0.6, patternsOnlyCrisis: 0.52,
 };
 
-/** First run on 76 unseen messages (ml/reports/assistant_eval_run1.json); a 0.5B language model for comparison. */
-export const ASSISTANT = { messages: 76, firstRun: 0.789, smallLanguageModel: 0.316 };
+/** First run on 76 unseen messages (ml/reports/assistant_eval_run1.json); re-run on the current build on 20 Dec 2026
+ *  before and after the no-accounts fix (ml/reports/assistant_eval*.json); a 0.5B language model for comparison. */
+export const ASSISTANT = { messages: 76, firstRun: 0.789, recheckBeforeFix: 0.961, recheckNow: 0.987, smallLanguageModel: 0.316 };

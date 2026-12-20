@@ -36,7 +36,7 @@ GeoSick began at a hackathon in March 2026: [demo video](https://drive.google.co
 | Safety check, after the update | 110 new, harder hand-written messages, scored once | Urgent help for 34 of 40 emergencies and 22 of 30 crisis messages; 1 of 40 everyday messages raised a full warning |
 | Area Scan | 297 photos, scored once | 86.9% right overall; 90.6% when it gives a clear answer (86% of photos); 2 of 130 hazards clearly called "no hazard" |
 | Prescription Reader | 200 fresh synthetic photos, scored once | Precision 0.998, recall 0.960 (neat fonts, not real handwriting) |
-| Assistant | 76 messages, first run | 78.9% right, all emergencies and crises handled; a 0.5B language model got 31.6% |
+| Assistant | 76 messages, first run | 78.9% right, all emergencies and crises handled; a 0.5B language model got 31.6%. Re-run 20 Dec 2026 on the current build: 96.1%, then 98.7% after a fix (not unseen) |
 
 Details, including what went wrong on the way: [safety check and assistant](MODEL_CARD_SAFETY.md), [Area Scan](MODEL_CARD_AREA_SCAN.md), [Prescription Reader](MODEL_CARD_PRESCRIPTION.md), [data](DATASET.md). Raw numbers are in `ml/reports/`.
 
@@ -50,7 +50,7 @@ npm run dev        # http://localhost:5540
 ```
 
 ```bash
-npm test           # 67 tests: engines, safety check, stored data, routes, colour contrast
+npm test           # 68 tests: engines, safety check, stored data, routes, colour contrast
 npm run e2e        # 38 browser checks (desktop and phone): every address, issue log, deleting data
 npm run typecheck
 npm run build      # static site in dist/

@@ -1,0 +1,40 @@
+{
+  "generated": "2026-12-20",
+  "n": 76,
+  "note": "Router only, current build (commit 45109ac) on the test set unchanged since November. 3 of its 4 misses expect the 'profile' screen, which was removed with accounts in December 2026.",
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.947,
+      "by_group": {
+        "navigate": "41/45",
+        "answer": "15/15",
+        "crisis": "8/8",
+        "emergency": "8/8"
+      },
+      "median_seconds_per_message": 0.0014,
+      "wrong": [
+        {
+          "text": "can you help me figure out why I feel unwell",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "open my profile",
+          "expect": "profile",
+          "got": "open data"
+        },
+        {
+          "text": "I want to change my password",
+          "expect": "profile",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "edit my account details",
+          "expect": "profile",
+          "got": "open data"
+        }
+      ]
+    }
+  ]
+}

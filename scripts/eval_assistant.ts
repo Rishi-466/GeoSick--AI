@@ -95,7 +95,7 @@ const path = resolve(root, 'ml/reports/assistant_eval.json');
 const before = JSON.parse(readFileSync(path, 'utf8'));
 if (!dir && before.results[1]) { results.push(before.results[1]); load_seconds = before.model_load_seconds; }
 const report = { generated: new Date().toISOString().slice(0, 10), n: items.length,
-  note: 'Both were first run on messages neither had seen: the router scored 0.789 (60/76, all crisis and emergency messages right; ml/reports/assistant_eval_run1.json). Its 16 misses were then fixed, so its later score on this set is optimistic. The model result is its first and only run.',
+  note: 'First runs on unseen messages (November 2026): router 0.789 (60/76, all crisis and emergency messages right; ml/reports/assistant_eval_run1.json); its 16 misses were then fixed, so its later scores on this set are optimistic. Re-run on 20 December 2026 after accounts were removed: 0.947 with the old labels, 0.961 after relabelling the 3 profile messages, and this result after adding a no-accounts answer (see assistant_eval_2026-12-20_*.json). The language model was re-run on the same relabelled set; it has not been tuned on it.',
   model_load_seconds: load_seconds, results };
 writeFileSync(path, JSON.stringify(report, null, 2) + '\n');
 for (const r of results as any[]) console.log(r.name, r.accuracy, JSON.stringify(r.by_group), r.median_seconds_per_message, 's');

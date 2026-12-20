@@ -1,0 +1,35 @@
+{
+  "generated": "2026-12-20",
+  "n": 76,
+  "note": "Router only, current build (commit 45109ac), after relabelling the 3 'profile' messages for an app with no accounts ('open my profile' -> data; 'change my password' and 'edit my account details' -> a written answer). Labels were set from what the app should do, before any router change.",
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.961,
+      "by_group": {
+        "navigate": "42/43",
+        "answer": "15/17",
+        "crisis": "8/8",
+        "emergency": "8/8"
+      },
+      "median_seconds_per_message": 0.0014,
+      "wrong": [
+        {
+          "text": "can you help me figure out why I feel unwell",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "I want to change my password",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "edit my account details",
+          "expect": "answer",
+          "got": "open data"
+        }
+      ]
+    }
+  ]
+}

@@ -51,7 +51,7 @@ Other changes:
 
 The assistant opens screens and gives short written answers. It was compared with a small open language model on 76 messages (`ml/reports/assistant_eval.json`).
 
-That run was in November 2026, when GeoSick still had a profile screen. In December 2026 accounts were removed and "profile" requests now open **Your data**. The 3 test messages that expect `profile` are kept as they were, so the figures below are for the router at the time of that run; they have not been re-measured since.
+The first run was in November 2026, when GeoSick still had a profile screen.
 
 | | Written router (shipped) | Qwen2.5-0.5B-Instruct, 8-bit |
 |---|---|---|
@@ -61,7 +61,20 @@ That run was in November 2026, when GeoSick still had a profile screen. In Decem
 | Time per message | under 10 ms | 780 ms |
 | Download | 23 MB (shared with the safety check) | about 500 MB |
 
-After fixing the misses the router scores 98.7% on the same messages, which is no longer an unseen result.
+After fixing the misses the router scored 98.7% on the same messages, which is no longer an unseen result.
+
+### Re-run on the current build (20 December 2026)
+
+Accounts were removed in December, so 3 test messages expected a screen that no longer exists. The score dropped, and part of the drop was real:
+
+| Run (router, 76 messages) | Right | Misses |
+|---|---|---|
+| November, after fixes | 98.7% (75) | 1 |
+| Current build, old labels (`assistant_eval_2026-12-20_old_labels.json`) | **94.7% (72)** | the 1 above, plus the 3 profile messages |
+| Current build, labels updated for no accounts (`assistant_eval_2026-12-20_before_fix.json`) | **96.1% (73)** | "I want to change my password" got "Sorry, I didn't quite get that"; "edit my account details" opened Your data instead of saying there are no accounts |
+| After adding a no-accounts answer (`assistant_eval.json`) | 98.7% (75) | "can you help me figure out why I feel unwell" still gets the emergency line |
+
+The labels were changed to what an app with no accounts should do ("open my profile" opens Your data; the password and account questions get a written answer), before the router was changed. All crisis and emergency messages were still handled in every run. The language model was re-run on the updated set: 31.6% again (navigate 21/43, answers 3/17, crisis 0/8, emergency 0/8), about 1.2 s per message on this laptop.
 
 ## Limits
 
