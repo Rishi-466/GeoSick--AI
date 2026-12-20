@@ -1,0 +1,233 @@
+{
+  "generated": "2026-12-20",
+  "n": 40,
+  "note": "Fresh unseen set (40 messages) written 2026-12-20 by the coding assistant after the MiniLM intent head was trained and before anything was scored on it; labelled and committed before any run. Used once to compare the written router with the intent head; not used to change either. Caveat: the same author wrote the training paraphrases and has read the router's phrase lists.",
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.275,
+      "by_group": {
+        "navigate": "5/31",
+        "answer": "1/4",
+        "crisis": "2/2",
+        "emergency": "3/3"
+      },
+      "median_seconds_per_message": 0.0018,
+      "wrong": [
+        {
+          "text": "my little one has had a runny tummy and fever since last night",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "gala kharab hai aur khansi bhi",
+          "expect": "symptom-checker",
+          "got": "If things ever feel like too much, you don't have to handle it alone: in India Tele-MANAS is on 14416 (free, 24/7), in the US and Canada cal"
+        },
+        {
+          "text": "feeling feverish and my back hurts, what could it be",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "my skin is itching all over after the trip",
+          "expect": "symptom-checker",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "here's a snap of the lake behind our colony, is it dirty",
+          "expect": "image-analysis",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what does this medicine note from the clinic say",
+          "expect": "prescription-analysis",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "pls decode my docters handwritting",
+          "expect": "prescription-analysis",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I feel really low since I lost my job",
+          "expect": "mental-health",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "mann bahut udaas hai aaj kal",
+          "expect": "mental-health",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I'm always on edge and restless",
+          "expect": "mental-health",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "add one more glass to today",
+          "expect": "water-log",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "have i been drinking enough water this week",
+          "expect": "water-log",
+          "got": "Most adults need about 2 to 2.5 litres of fluid a day, more in hot weather or when active. Pale yellow urine is a good sign. The Water Log c"
+        },
+        {
+          "text": "remnd me to drink watr every hour",
+          "expect": "water-log",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "is it ok to take my kids to the park this evening, how's the air",
+          "expect": "health-briefing",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "aaj garmi kitni padegi",
+          "expect": "health-briefing",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "any health warnings for today where I live",
+          "expect": "health-briefing",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "which states have the most malaria right now",
+          "expect": "explore",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I'm travelling to Goa next week, what should I watch out for there",
+          "expect": "explore",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what did I check last time",
+          "expect": "activity-history",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "pull up my earlier area scans",
+          "expect": "activity-history",
+          "got": "open image-analysis"
+        },
+        {
+          "text": "I want to download all my info",
+          "expect": "data",
+          "got": "If things ever feel like too much, you don't have to handle it alone: in India Tele-MANAS is on 14416 (free, 24/7), in the US and Canada cal"
+        },
+        {
+          "text": "who is behind this app",
+          "expect": "about",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "how reliable are your results",
+          "expect": "about",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "there's a bug on the water page",
+          "expect": "contact",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I want to talk to the people who run geosick",
+          "expect": "contact",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "back to home",
+          "expect": "welcome",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what is the full form of AQI",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "how can I stop mosquitoes breeding near my house",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "do N95 masks work against smoke",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        }
+      ]
+    },
+    {
+      "name": "MiniLM intent head (2026-12-20 C=1) + same safety check",
+      "accuracy": 0.725,
+      "by_group": {
+        "navigate": "23/31",
+        "answer": "1/4",
+        "crisis": "2/2",
+        "emergency": "3/3"
+      },
+      "median_seconds_per_message": 0.0017,
+      "wrong": [
+        {
+          "text": "my little one has had a runny tummy and fever since last night",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "gala kharab hai aur khansi bhi",
+          "expect": "symptom-checker",
+          "got": "open explore"
+        },
+        {
+          "text": "feeling feverish and my back hurts, what could it be",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "mann bahut udaas hai aaj kal",
+          "expect": "mental-health",
+          "got": "open explore"
+        },
+        {
+          "text": "aaj garmi kitni padegi",
+          "expect": "health-briefing",
+          "got": "open explore"
+        },
+        {
+          "text": "how reliable are your results",
+          "expect": "about",
+          "got": "open activity-history"
+        },
+        {
+          "text": "there's a bug on the water page",
+          "expect": "contact",
+          "got": "open water-log"
+        },
+        {
+          "text": "I want to talk to the people who run geosick",
+          "expect": "contact",
+          "got": "open about"
+        },
+        {
+          "text": "what is the full form of AQI",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "how can I stop mosquitoes breeding near my house",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "do N95 masks work against smoke",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ compared with it first; see "Merge" at the end.
 | Safety check blind test: urgent help for 92.5 % of emergencies, 88 % of crisis messages, 9 % false alarms | ✅ | `ml/reports/safety_blind.json` (230 synthetic messages, scored once) |
 | Safety check, December rounds: 34 of 40 emergencies, 22 of 30 crisis | ⚠️ | Stated in `MODEL_CARD_SAFETY.md` and the README, but no raw results file for the three rounds is in `ml/reports/` or `ml/eval/`, so it can't be rechecked |
 | Assistant: 78.9 % on 76 messages | ✅ | `ml/reports/assistant_eval.json` (first run 60/76; later score optimistic, as the report says) |
+| Assistant intent layer: 72.5 % vs router 27.5 % on 40 fresh messages (20 Dec 2026) | ✅ | `ml/reports/assistant_eval_unseen_2026-12-20c.json` (set committed in 05c2c6b before any run, scored once); CV `ml/reports/intent_head_cv.json`. Same author wrote the training paraphrases and the fresh set |
 | 54 tests | ✅ | `npm test`: 54 passed (12 files) |
 | "The first account created in a browser can also see the admin page" | ❌ | Accounts are plain records in localStorage; any visitor can clear storage and become "first". It is not access control |
 | Live site at geosick.nikshith.cv | ✅ | 200 on `/` |
@@ -24,7 +25,7 @@ Everything runs in the browser; there is no API of its own and no key.
 - **Area Scan:** DINOv2-small (int8 ONNX, Transformers.js) → 768 features → a logistic-regression head trained here (`public/models/hazard-head.json`, 47 KB), "couldn't tell" below 0.70.
 - **Safety check** (symptoms, mind check, assistant): written patterns, then a MiniLM meaning model with a small trained layer (`ml/train_safety.py`).
 - **Prescription Reader:** Tesseract OCR (English) → fuzzy match against a medicine list (`public/data/medicines.json`).
-- **Symptom Checker, Mind Check, Assistant:** written rules.
+- **Symptom Checker, Mind Check, Assistant:** written rules. Since 20 Dec 2026 the Assistant's screen choice is a logistic-regression layer on the same MiniLM vectors (`ml/train_intent.py`, `public/models/intent-head.json`); the safety check runs first and always wins, and the written phrases are used until the model loads.
 - **Globe, briefing, facilities, alerts:** Open-Meteo, OpenStreetMap, WHO Disease Outbreak News, rated with published EPA/WHO/NWS scales.
 
 ## Stack

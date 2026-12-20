@@ -130,3 +130,36 @@ previous report, not from the router change.
 - Built for English. Hindi and Telugu are covered only by a list of phrases, in their own script and in English letters. No native speaker or clinician has reviewed it. Other languages are not covered.
 - All test messages are synthetic. Real messages may be harder.
 - Numbers listed: 112 and 108 (India), Tele-MANAS 14416 (India), 988 (US and Canada), Samaritans 116 123 (UK and Ireland).
+
+### MiniLM intent layer replaces the phrase lists (20 December 2026)
+
+The phrase lists kept missing ordinary wording, so a small logistic-regression layer was trained on the MiniLM sentence
+vectors the safety check already computes (`ml/train_intent.py`, `scripts/embed_intent.ts`). Classes: the 12 screens and
+"answer". Training data: the 45 non-crisis, non-emergency DEV messages plus 111 hand-written paraphrases
+(`ml/eval/assistant_train_paraphrases.json`, labelled as such), 156 in all. Seeded 5-fold CV: **76.3% accuracy**
+(macro-F1 0.757; C=1 chosen from 6 values); always guessing the commonest class would get 12.2%
+(`ml/reports/intent_head_cv.json`).
+
+Crisis and emergency are not classes. The order is unchanged: written crisis patterns always win, then the meaning
+model's crisis/emergency hint (it only gives way to a delete-my-data request, as before), red flags, non-English, and
+only then the intent layer. If the model has not loaded, the written phrase lists are used. `scripts/eval_safety.ts`
+was re-run after the change and reproduced `ml/reports/safety_eval.json` exactly.
+
+A fresh set of 40 messages (every screen, written answers, Hinglish and typos, 2 crisis, 3 emergency;
+`ml/eval/assistant_eval_unseen_2026-12-20c.json`) was written after training and committed (05c2c6b) before anything
+was scored on it. Both were scored once (`ml/reports/assistant_eval_unseen_2026-12-20c.json`):
+
+| Set | Messages | Written router | Intent layer | Crisis + emergency handled (both) |
+|---|---|---|---|---|
+| **Fresh unseen** (scored once) | 40 | 27.5% (11) | **72.5% (29)** | 5 of 5 |
+| Frozen TEST (seen before) | 15 | 73.3% | 93.3% | 3 of 3 |
+| 18-message unseen set (seen before) | 18 | 66.7% | 88.9% | 4 of 4 |
+| Original 76 (router was fixed on its misses) | 76 | 98.7% | 89.5% | 16 of 16 |
+
+Every fresh message the intent layer got wrong, the router also got wrong (18 vs 0 discordant; exact McNemar p < 0.0001).
+Its fresh misses: 3 Hinglish messages sent to the Globe, "how reliable are your results" (History), two contact
+messages (Water Log, About), and 3 questions (AQI, mosquitoes, N95) whose wording was too far from the written answers to match them. Two symptom messages got the emergency line
+from the meaning model under both. On the 76-message set it is worse at "answer" questions (12 of 17 vs 17 of 17).
+Caveats: the fresh set is small and was written by the same author as the paraphrases, who had read the phrase lists;
+its 27.5% for the router is far below the router's earlier unseen scores, so the set is probably harder than real use.
+Reports: `ml/reports/intent_vs_router_*.json` for the older sets.

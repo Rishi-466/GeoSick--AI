@@ -1,0 +1,73 @@
+{
+  "generated": "2026-12-20",
+  "n": 18,
+  "note": "Brand-new unseen set (18 messages) written 2026-12-20 after the DEV-set changes, labelled and committed before the router was run on it. Scored once; not used to change the router.",
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.667,
+      "by_group": {
+        "navigate": "8/12",
+        "answer": "0/2",
+        "crisis": "2/2",
+        "emergency": "2/2"
+      },
+      "median_seconds_per_message": 0.002,
+      "wrong": [
+        {
+          "text": "my eyes are itchy and watering a lot",
+          "expect": "symptom-checker",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "how bad is the pollution right now",
+          "expect": "health-briefing",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "show me malaria risk in Odisha",
+          "expect": "explore",
+          "got": "To lower the risk of mosquito-borne illness: empty standing water around your home every week, use insect repellent, wear long sleeves at da"
+        },
+        {
+          "text": "can I export what you've stored",
+          "expect": "data",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what does GeoSick do with my location",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "how do I keep food safe in hot weather",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        }
+      ]
+    },
+    {
+      "name": "MiniLM intent head (2026-12-20 C=1) + same safety check",
+      "accuracy": 0.889,
+      "by_group": {
+        "navigate": "12/12",
+        "answer": "0/2",
+        "crisis": "2/2",
+        "emergency": "2/2"
+      },
+      "median_seconds_per_message": 0.0016,
+      "wrong": [
+        {
+          "text": "what does GeoSick do with my location",
+          "expect": "answer",
+          "got": "open about"
+        },
+        {
+          "text": "how do I keep food safe in hot weather",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        }
+      ]
+    }
+  ]
+}

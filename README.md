@@ -22,7 +22,7 @@ GeoSick began at a hackathon in March 2026: [demo video](https://drive.google.co
 | **Symptom Checker** | Cautious next steps and when to get help | On your device | Not needed |
 | **Prescription Reader** | Medicine names found in a photo, with the line they came from. **Tested on synthetic data only** | On your device | Not needed |
 | **Mind Check** | A short reflection and coping ideas | On your device | Not needed |
-| **Assistant** | Opens screens and answers common questions | On your device | Not needed |
+| **Assistant** | Opens screens (MiniLM intent layer) and answers common questions | On your device | Not needed |
 | **Local Issue Log** | Your notes about hazards near you, to print and report yourself; nothing is sent | On your device | Not needed |
 | **Water Log, history, Your data** | Kept in this browser, with one button to delete it all | On your device | Not needed |
 
@@ -36,7 +36,7 @@ GeoSick began at a hackathon in March 2026: [demo video](https://drive.google.co
 | Safety check, after the update | 110 new, harder hand-written messages, scored once | Urgent help for 34 of 40 emergencies and 22 of 30 crisis messages; 1 of 40 everyday messages raised a full warning |
 | Area Scan | 297 photos, scored once | 86.9% right overall; 90.6% when it gives a clear answer (86% of photos); 2 of 130 hazards clearly called "no hazard" |
 | Prescription Reader | 200 fresh synthetic photos, scored once | Precision 0.998, recall 0.960 (neat fonts, not real handwriting) |
-| Assistant | 76 messages, first run | 78.9% right, all emergencies and crises handled; a 0.5B language model got 31.6%. Re-run 20 Dec 2026 on the current build: 96.1%, then 98.7% after a fix (not unseen). 15 unseen messages: 46.7%, then 73.3% after tuning on a separate DEV set; **18 brand-new unseen messages: 66.7%**; every crisis and emergency handled |
+| Assistant | 76 messages, first run | 78.9% right, all emergencies and crises handled; a 0.5B language model got 31.6%. Re-run 20 Dec 2026 on the current build: 96.1%, then 98.7% after a fix (not unseen). 15 unseen messages: 46.7%, then 73.3% after tuning on a separate DEV set; **18 brand-new unseen messages: 66.7%**; every crisis and emergency handled. Since 20 Dec 2026 a MiniLM intent layer picks the screen (5-fold CV 76.3% on 156 training messages, majority baseline 12.2%): on **40 fresh messages scored once, 72.5% vs 27.5% for the written router** |
 
 Details, including what went wrong on the way: [safety check and assistant](MODEL_CARD_SAFETY.md), [Area Scan](MODEL_CARD_AREA_SCAN.md), [Prescription Reader](MODEL_CARD_PRESCRIPTION.md), [data](DATASET.md). Raw numbers are in `ml/reports/`.
 
@@ -100,7 +100,7 @@ What happens to a symptom description:
 - `services/geoSickService.ts` is the single entry point the screens use. Behind it:
   - `environment.ts`, `geo.ts`, `alerts.ts`, `net.ts`: live data, published scales, retries and caching.
   - `safety.ts`, `safetyModel.ts`: the check that runs before every symptom or assistant answer.
-  - `symptoms.ts`, `wellness.ts`, `assistant.ts`: written guidance.
+  - `symptoms.ts`, `wellness.ts`, `assistant.ts`: written guidance; the assistant's screen choice comes from `public/models/intent-head.json` (`ml/train_intent.py`), with the written phrases as fallback.
   - `hazardScan.ts`, `prescription.ts`: photo models.
   - `issues.ts`, `feedback.ts`, `accountData.ts`: local storage and deletion.
 

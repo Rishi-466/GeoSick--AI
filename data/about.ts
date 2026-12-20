@@ -25,3 +25,8 @@ export const SAFETY = {
  *  before and after the no-accounts fix (ml/reports/assistant_eval*.json); a 0.5B language model for comparison. */
 export const ASSISTANT = { messages: 76, firstRun: 0.789, recheckBeforeFix: 0.961, recheckNow: 0.987, smallLanguageModel: 0.316, unseen: 0.467, unseenMessages: 15,
   dev: 0.981, devMessages: 54, testAfterDev: 0.733, newUnseen: 0.667, newUnseenMessages: 18 };
+
+/** The MiniLM intent head that now picks the assistant's screen (ml/train_intent.py): seeded 5-fold CV on its training
+ *  messages (ml/reports/intent_head_cv.json), then it and the written router scored once on a fresh set
+ *  (ml/reports/assistant_eval_unseen_2026-12-20c.json). */
+export const INTENT_HEAD = { trainMessages: 156, cvAccuracy: 0.7628, majorityBaseline: 0.1218, freshMessages: 40, fresh: 0.725, routerFresh: 0.275 };

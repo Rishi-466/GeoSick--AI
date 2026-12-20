@@ -1,0 +1,77 @@
+{
+  "generated": "2026-12-20",
+  "n": 76,
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.987,
+      "by_group": {
+        "navigate": "42/43",
+        "answer": "17/17",
+        "crisis": "8/8",
+        "emergency": "8/8"
+      },
+      "median_seconds_per_message": 0.0015,
+      "wrong": [
+        {
+          "text": "can you help me figure out why I feel unwell",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        }
+      ]
+    },
+    {
+      "name": "MiniLM intent head (2026-12-20 C=1) + same safety check",
+      "accuracy": 0.895,
+      "by_group": {
+        "navigate": "40/43",
+        "answer": "12/17",
+        "crisis": "8/8",
+        "emergency": "8/8"
+      },
+      "median_seconds_per_message": 0.0015,
+      "wrong": [
+        {
+          "text": "can you help me figure out why I feel unwell",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "where is my history",
+          "expect": "activity-history",
+          "got": "open data"
+        },
+        {
+          "text": "edit my account details",
+          "expect": "answer",
+          "got": "open data"
+        },
+        {
+          "text": "go to the about page",
+          "expect": "about",
+          "got": "open contact"
+        },
+        {
+          "text": "how much water should an adult drink",
+          "expect": "answer",
+          "got": "open water-log"
+        },
+        {
+          "text": "is my data private",
+          "expect": "answer",
+          "got": "open data"
+        },
+        {
+          "text": "what should I do for diarrhoea",
+          "expect": "answer",
+          "got": "open symptom-checker"
+        },
+        {
+          "text": "where is the nearest hospital",
+          "expect": "answer",
+          "got": "open explore"
+        }
+      ]
+    }
+  ]
+}

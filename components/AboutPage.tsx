@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { AREA_SCAN, ASSISTANT, PRESCRIPTION, SAFETY } from '../data/about';
+import { AREA_SCAN, ASSISTANT, INTENT_HEAD, PRESCRIPTION, SAFETY } from '../data/about';
 
 const pct = (x: number) => `${(x * 100).toFixed(1)} %`;
 const REPO = 'https://github.com/nikshith-nooka/GeoSick--AI';
@@ -77,7 +77,7 @@ export const AboutPage: React.FC = () => (
         </p>
       </Section>
 
-      <Section title="Symptom Checker, Mind Check and Assistant" source="written rules">
+      <Section title="Symptom Checker, Mind Check and Assistant" source="written rules; the Assistant's screen choice uses a small trained layer on MiniLM">
         <p>
           Advice follows fixed, cautious rules written for GeoSick; no clinician has reviewed them. The Assistant opens screens and
           answers common questions. On its first run on {ASSISTANT.messages} unseen messages it was right {pct(ASSISTANT.firstRun)} of
@@ -89,6 +89,14 @@ export const AboutPage: React.FC = () => (
           those {ASSISTANT.unseenMessages} to {pct(ASSISTANT.testAfterDev)}. On {ASSISTANT.newUnseenMessages} brand-new messages
           written after that, it was right <strong>{pct(ASSISTANT.newUnseen)}</strong> of the time. Every crisis and emergency
           message in every set was handled.
+        </p>
+        <p>
+          Since 20 December 2026 the screen is chosen by a small trained layer on the same on-device MiniLM model the safety
+          check uses, trained on {INTENT_HEAD.trainMessages} written examples ({pct(INTENT_HEAD.cvAccuracy)} in
+          cross-validation; always guessing the commonest kind would get {pct(INTENT_HEAD.majorityBaseline)}). The safety
+          check still runs first and always wins. On {INTENT_HEAD.freshMessages} fresh messages scored once, it was right{' '}
+          <strong>{pct(INTENT_HEAD.fresh)}</strong> of the time; the written phrase lists got {pct(INTENT_HEAD.routerFresh)}.
+          Until the model has downloaded, the written phrase lists are used.
         </p>
       </Section>
 

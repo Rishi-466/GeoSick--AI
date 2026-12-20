@@ -1,7 +1,7 @@
 // The numbers on /about must be the ones in the evaluation reports.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { AREA_SCAN, PRESCRIPTION, SAFETY, ASSISTANT } from '../data/about';
+import { AREA_SCAN, PRESCRIPTION, SAFETY, ASSISTANT, INTENT_HEAD } from '../data/about';
 
 const report = (name: string) => JSON.parse(readFileSync(new URL(`../ml/reports/${name}`, import.meta.url), 'utf8'));
 const total = (counts: Record<string, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
@@ -42,5 +42,11 @@ describe('/about numbers match ml/reports', () => {
     expect(ASSISTANT.testAfterDev).toBe(report('assistant_eval_test_after_dev.json').results[0].accuracy);
     expect([ASSISTANT.newUnseen, ASSISTANT.newUnseenMessages]).toEqual(acc('assistant_eval_unseen_2026-12-20b.json'));
     expect(ASSISTANT.smallLanguageModel).toBe(later.results.find((r: { name: string }) => r.name.startsWith('Qwen')).accuracy);
+  });
+  it('assistant intent head', () => {
+    const cv = report('intent_head_cv.json');
+    expect([INTENT_HEAD.trainMessages, INTENT_HEAD.cvAccuracy, INTENT_HEAD.majorityBaseline]).toEqual([cv.n, cv.cv_accuracy, cv.majority_baseline.accuracy]);
+    const fresh = report('assistant_eval_unseen_2026-12-20c.json');
+    expect([INTENT_HEAD.routerFresh, INTENT_HEAD.fresh, INTENT_HEAD.freshMessages]).toEqual([fresh.results[0].accuracy, fresh.results[1].accuracy, fresh.n]);
   });
 });

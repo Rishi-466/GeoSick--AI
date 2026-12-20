@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-20",
+ "messages": {
+  "symptom-checker": 16,
+  "image-analysis": 13,
+  "prescription-analysis": 12,
+  "mental-health": 13,
+  "water-log": 11,
+  "health-briefing": 13,
+  "explore": 12,
+  "activity-history": 10,
+  "data": 14,
+  "about": 8,
+  "contact": 8,
+  "welcome": 7,
+  "answer": 19
+ },
+ "n": 156,
+ "seed": 42,
+ "cv_accuracy_by_C": {
+  "0.3": 0.7436,
+  "1": 0.7628,
+  "3": 0.75,
+  "10": 0.7244,
+  "30": 0.7308,
+  "100": 0.7244
+ },
+ "chosen_C": 1,
+ "cv_accuracy": 0.7628,
+ "cv_macro_f1": 0.7569,
+ "majority_baseline": {
+  "label": "answer",
+  "accuracy": 0.1218
+ }
+}

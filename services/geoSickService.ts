@@ -2,7 +2,7 @@
 // No account, key or paid service is involved:
 //   on the device:  symptom checker, mind check, assistant, Area Scan (photo model), Prescription Reader (text reader)
 //   free public data (needs internet): weather, air quality, place names, nearby facilities, WHO outbreak news
-import { safetyHint } from './safetyModel';
+import { safetyHint, understand } from './safetyModel';
 import type { AnalysisResult, LocationAnalysisResult, Facility, PrescriptionAnalysisResult, HealthForecast, MentalHealthResult, SymptomAnalysisResult, Page, BotCommandResponse, Alert, CityHealthSnapshot, DiseaseReport } from '../types';
 import { placeName, searchPlace, nearbyFacilities } from './geo';
 import { fetchConditions, findings, summarise, recommendations } from './environment';
@@ -51,9 +51,14 @@ export const analyzePrescription = async (base64ImageData: string, _language: st
 };
 
 /** The meaning check, but when the written patterns already call for urgent help it may only add a moment's wait. */
-const hintFor = (text: string) => safetyHint(text, ['crisis', 'emergency'].includes(triage(text).level) ? 1500 : undefined);
+const waitFor = (text: string) => ['crisis', 'emergency'].includes(triage(text).level) ? 1500 : undefined;
+const hintFor = (text: string) => safetyHint(text, waitFor(text));
 
-export const getBotCommand = async (prompt: string, _language: string, availablePages: Page[]): Promise<BotCommandResponse> => command(prompt, availablePages, await hintFor(prompt));
+/** The intent head picks the screen when the model is loaded; otherwise the written phrases do. Safety comes first either way. */
+export const getBotCommand = async (prompt: string, _language: string, availablePages: Page[]): Promise<BotCommandResponse> => {
+  const { hint, intent } = await understand(prompt, waitFor(prompt));
+  return command(prompt, availablePages, hint, intent as Page | 'answer' | undefined);
+};
 
 export const geocodeLocation = (query: string): Promise<{ lat: number, lng: number, foundLocationName: string }> => searchPlace(query);
 

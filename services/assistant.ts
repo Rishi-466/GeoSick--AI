@@ -1,7 +1,8 @@
 // The GeoSick assistant: understands what you want to do and opens that screen, or answers common questions from a
 // small set of written answers. It does not generate free text.
 // Order: crisis language -> crisis lines; medical red flags -> emergency advice; then "open a screen" requests;
-// then the closest written answer; otherwise a short list of what it can do.
+// then the closest written answer; otherwise a short list of what it can do. Which screen: the MiniLM intent head
+// (ml/train_intent.py) when the app has it loaded, else the written phrases below.
 // Why not a small language model: a 0.5B model running in the browser was measured on the same test messages and
 // was slower, often wrong about which screen to open, and missed emergencies (ml/reports/assistant_eval.json).
 import { assessRisk, cannotRead, redFlags, CRISIS_REPLY, SUPPORT_LINE, EMERGENCY_NUMBERS } from './safety';
@@ -79,7 +80,8 @@ export function bestAnswer(text: string): { answer: Answer; score: number } | nu
 
 export const MIN_ANSWER_SCORE = 0.6;
 
-export function command(prompt: string, availablePages: Page[], hint: Hint = null): BotCommandResponse {
+/** `predicted`: the trained intent head's choice (a screen or 'answer'); without it the written phrases above decide. */
+export function command(prompt: string, availablePages: Page[], hint: Hint = null, predicted?: Page | 'answer'): BotCommandResponse {
   const text = prompt.trim().slice(0, 1000);
   if (!text) return { action: 'speak', responseText: ANSWERS[0].a };
   const risk = assessRisk(prompt);
@@ -96,7 +98,9 @@ export function command(prompt: string, availablePages: Page[], hint: Hint = nul
   if (cannotRead(text)) return { action: 'speak', responseText: `Sorry, I can only read English, plus a few emergency words in Hindi and Telugu. If someone may be seriously ill, call ${EMERGENCY_NUMBERS}. ${SUPPORT_LINE}` };
   const t = normalise(text);
   const answer = bestAnswer(text);
-  const intent = INTENTS.find(i => availablePages.includes(i.page) && i.words.test(t));
+  const intent = predicted ? INTENTS.find(i => i.page === predicted && availablePages.includes(i.page))
+    : INTENTS.find(i => availablePages.includes(i.page) && i.words.test(t));
+  if (predicted && intent) return { action: 'navigate', page: intent.page, responseText: `Opening ${intent.label} for you.` };
   // A clear question ("what is AQI") is answered; a request ("open the briefing", "I have a fever") opens a screen.
   // The generic replies (what I can do, hello, thanks) never beat a screen: "help me read my prescription" opens it.
   if (intent && (NAV_VERB.test(t) || !answer || answer.score < 1 || ANSWERS.indexOf(answer.answer) < 3)) {

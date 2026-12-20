@@ -29,6 +29,14 @@ describe('assistant', () => {
     expect(command('what does AQI mean', PAGES)).toMatchObject({ action: 'speak' });
     expect(command('what does AQI mean', PAGES).responseText).toMatch(/0-50 is good/);
   });
+  it('follows the intent head when given, but never ahead of safety', () => {
+    expect(command('mann bahut acha hai', PAGES, null, 'water-log')).toMatchObject({ action: 'navigate', page: 'water-log' });
+    expect(command('what does AQI mean', PAGES, null, 'answer').responseText).toMatch(/0-50 is good/);
+    expect(command('open my profile', PAGES, null, 'data').action).toBe('speak');
+    expect(command('open the globe, I want to die', PAGES, null, 'explore').responseText).toBe(CRISIS_REPLY);
+    expect(command('take me home', PAGES, 'crisis', 'welcome').responseText).toBe(CRISIS_REPLY);
+    expect(command('my son cannot breathe', PAGES, null, 'symptom-checker').responseText).toContain(EMERGENCY_NUMBERS);
+  });
   it('puts crisis and emergencies first', () => {
     expect(command('open the globe, I want to die', PAGES).responseText).toBe(CRISIS_REPLY);
     expect(command('my son cannot breathe', PAGES).responseText).toContain(EMERGENCY_NUMBERS);

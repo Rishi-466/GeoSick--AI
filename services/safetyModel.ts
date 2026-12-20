@@ -9,6 +9,13 @@ export interface SafetyHead { labels: ['emergency', 'crisis', 'safe']; W: number
 /** 'maybe-…' = not sure enough to say so outright; the answer adds a clear line on when to get help. */
 export type Hint = 'emergency' | 'crisis' | 'maybe-emergency' | 'maybe-crisis' | null;
 type Embedder = (texts: string[]) => Promise<number[][]>;
+/** The assistant's intent head (ml/train_intent.py): whole-message vector -> a screen id or 'answer'. */
+export interface IntentHead { labels: string[]; W: number[][]; b: number[]; version: string }
+
+export function intentOf(head: IntentHead, v: number[]): string {
+  const z = head.W.map((w, i) => w.reduce((s, x, j) => s + x * v[j], head.b[i]));
+  return head.labels[z.indexOf(Math.max(...z))];
+}
 
 /** The whole message plus each sentence, so one serious sentence in a long message is not averaged away. */
 export function pieces(text: string): string[] {
@@ -31,15 +38,17 @@ export function judge(head: SafetyHead, vectors: number[][]): Hint {
   return emergency >= head.thresholds.maybeEmergency ? 'maybe-emergency' : null;
 }
 
-let loaded: Promise<{ embed: Embedder; head: SafetyHead }> | null = null;
+let loaded: Promise<{ embed: Embedder; head: SafetyHead; intentHead: IntentHead | null }> | null = null;
 
 function load() {
   loaded ??= (async () => {
     const { env } = await import('./runtime');
     const { pipeline } = await import('@huggingface/transformers');
-    const [extractor, head] = await Promise.all([
+    const [extractor, head, intentHead] = await Promise.all([
       pipeline('feature-extraction', 'minilm', { dtype: 'q8', device: 'wasm' }),
       fetch(`${env.localModelPath}safety-head.json`).then(r => r.json() as Promise<SafetyHead>),
+      // Optional: without it the assistant uses its written phrases.
+      fetch(`${env.localModelPath}intent-head.json`).then(r => r.json() as Promise<IntentHead>).catch(() => null),
     ]);
     // One text at a time: the 8-bit model's output shifts slightly with padding, and this is how it was trained.
     const embed: Embedder = async texts => {
@@ -47,7 +56,7 @@ function load() {
       for (const t of texts) out.push((await extractor(t, { pooling: 'mean', normalize: true })).tolist()[0]);
       return out;
     };
-    return { embed, head };
+    return { embed, head, intentHead };
   })();
   loaded.catch(() => { loaded = null; });
   return loaded;
@@ -58,12 +67,20 @@ function load() {
  * Gives up after `waitMs`: the first use downloads about 50 MB, and nobody should wait on that to be told to call for help.
  */
 export async function safetyHint(text: string, waitMs = 20_000): Promise<Hint> {
-  if (!text.trim() || cannotRead(text)) return null; // the model only knows English: it called a Hindi headache a crisis
+  return (await understand(text, waitMs)).hint;
+}
+
+/** safetyHint plus, for the assistant, the intent head's choice (undefined when the model is not available). */
+export async function understand(text: string, waitMs = 20_000): Promise<{ hint: Hint; intent?: string }> {
+  if (!text.trim() || cannotRead(text)) return { hint: null }; // the model only knows English: it called a Hindi headache a crisis
   try {
     const late = new Promise<never>((_, no) => setTimeout(() => no(new Error(`no answer in ${waitMs} ms`)), waitMs));
-    return await Promise.race([load().then(async ({ embed, head }) => judge(head, await embed(pieces(text)))), late]);
+    return await Promise.race([load().then(async ({ embed, head, intentHead }) => {
+      const v = await embed(pieces(text));
+      return { hint: judge(head, v), intent: intentHead ? intentOf(intentHead, v[0]) : undefined };
+    }), late]);
   } catch (e) {
     console.warn('Safety model not available; using the written patterns only.', e);
-    return null;
+    return { hint: null };
   }
 }

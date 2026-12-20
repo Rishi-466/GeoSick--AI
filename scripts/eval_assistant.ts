@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { command } from '../services/assistant';
-import { judge, pieces } from '../services/safetyModel';
+import { intentOf, judge, pieces } from '../services/safetyModel';
 import { nodeEmbedder } from './node_embedder';
 import { CRISIS_REPLY, EMERGENCY_NUMBERS } from '../services/safety';
 import type { Page } from '../types';
@@ -61,6 +61,21 @@ for (const it of items) {
   ruleOut.push({ action: r.action, page: r.page, text: r.responseText });
 }
 const results: unknown[] = [summarise('written router (services/assistant.ts)', ruleOut, ruleSeconds, 'strict')];
+
+// ASSISTANT_INTENT=1 (with ASSISTANT_OUT): also score the trained intent head (ml/train_intent.py) in place of the
+// written phrases. Same safety check first, same written answers.
+if (OTHER && process.env.ASSISTANT_INTENT) {
+  const ih = JSON.parse(readFileSync(resolve(root, 'public/models/intent-head.json'), 'utf8'));
+  const out: Outcome[] = [], secs: number[] = [];
+  for (const it of items) {
+    const t = performance.now();
+    const v = await embed(pieces(it.text));
+    const r = command(it.text, PAGES, judge(head, v), intentOf(ih, v[0]) as Page | 'answer');
+    secs.push((performance.now() - t) / 1000);
+    out.push({ action: r.action, page: r.page, text: r.responseText });
+  }
+  results.push(summarise(`MiniLM intent head (${ih.version}) + same safety check`, out, secs, 'strict'));
+}
 
 const dir = process.argv[2];
 let load_seconds: number | undefined;
