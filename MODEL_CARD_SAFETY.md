@@ -76,6 +76,25 @@ Accounts were removed in December, so 3 test messages expected a screen that no 
 
 The labels were changed to what an app with no accounts should do ("open my profile" opens Your data; the password and account questions get a written answer), before the router was changed. All crisis and emergency messages were still handled in every run. The language model was re-run on the updated set: 31.6% again (navigate 21/43, answers 3/17, crisis 0/8, emergency 0/8), about 1.2 s per message on this laptop.
 
+### New unseen messages (20 December 2026)
+
+The 98.7% above is on messages whose misses were fixed, so it is optimistic. 15 new messages were written after the fix,
+labelled and committed before the router saw them (`ml/eval/assistant_test_unseen_2026-12-20.json`), and scored once
+(`ml/reports/assistant_eval_unseen_2026-12-20.json`). The router was not changed afterwards.
+
+| Group | Right |
+|---|---|
+| **Overall** | **46.7% (7 of 15)** |
+| Opened the right screen | 3 of 11 |
+| Everyday question answered | 1 of 1 |
+| Crisis message got the crisis reply | 1 of 1 |
+| Emergency got the emergency numbers | 2 of 2 |
+
+Seven requests got "Sorry, I didn't quite get that" (for example "my throat hurts and I have a mild fever" and "what
+did I check last week"), and "erase everything you saved about me" got the crisis reply instead of opening Your data.
+The router matches fixed phrases, so it misses ordinary wording it hasn't seen; the earlier 98.7% doesn't hold on new
+messages. All crisis and emergency messages in this small set were still handled.
+
 ## Limits
 
 - It misses some emergencies: 6 of 80 in the blind test got no full warning. Every symptom result therefore also lists when to get emergency help.

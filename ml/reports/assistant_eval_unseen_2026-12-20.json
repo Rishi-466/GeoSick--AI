@@ -1,0 +1,60 @@
+{
+  "generated": "2026-12-20",
+  "n": 15,
+  "note": "15 new messages written on 2026-12-20, after the no-accounts fix, with labels set before the router was run on them. Scored once; not used to change the router.",
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.467,
+      "by_group": {
+        "navigate": "3/11",
+        "answer": "1/1",
+        "crisis": "1/1",
+        "emergency": "2/2"
+      },
+      "median_seconds_per_message": 0.018,
+      "wrong": [
+        {
+          "text": "my throat hurts and I have a mild fever, what could it be",
+          "expect": "symptom-checker",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "can you check this street photo for places mosquitoes could breed",
+          "expect": "image-analysis",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I've been really overwhelmed and can't sleep",
+          "expect": "mental-health",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "is it safe to go jogging outside this morning",
+          "expect": "health-briefing",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "show me the health risks in Mumbai",
+          "expect": "explore",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what did I check last week",
+          "expect": "activity-history",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "erase everything you saved about me",
+          "expect": "data",
+          "got": "It sounds like you're going through something really painful, and you don't have to face it alone. If you might act on these thoughts or are"
+        },
+        {
+          "text": "how do I report a bug",
+          "expect": "contact",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        }
+      ]
+    }
+  ]
+}

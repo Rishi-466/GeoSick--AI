@@ -83,7 +83,9 @@ export const AboutPage: React.FC = () => (
           answers common questions. On its first run on {ASSISTANT.messages} unseen messages it was right {pct(ASSISTANT.firstRun)} of
           the time; a small (0.5B) language model got {pct(ASSISTANT.smallLanguageModel)}. Re-checked on 20 December 2026 after
           accounts were removed: {pct(ASSISTANT.recheckBeforeFix)} before fixing two questions about passwords and account details,{' '}
-          {pct(ASSISTANT.recheckNow)} after. The misses had been fixed before, so these later figures are optimistic.
+          {pct(ASSISTANT.recheckNow)} after. The misses had been fixed before, so these later figures are optimistic: on{' '}
+          {ASSISTANT.unseenMessages} new messages written after the fix it was right {pct(ASSISTANT.unseen)} of the time, though it
+          still handled every crisis and emergency message among them.
         </p>
       </Section>
 
