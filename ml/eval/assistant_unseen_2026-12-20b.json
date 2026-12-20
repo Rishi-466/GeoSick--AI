@@ -1,0 +1,23 @@
+{
+  "note": "Brand-new unseen set (18 messages) written 2026-12-20 after the DEV-set changes, labelled and committed before the router was run on it. Scored once; not used to change the router.",
+  "items": [
+    {"text": "I've had a cough for three days now", "expect": "symptom-checker"},
+    {"text": "my eyes are itchy and watering a lot", "expect": "symptom-checker"},
+    {"text": "there's a pile of rubbish near the school, can you look at my photo", "expect": "image-analysis"},
+    {"text": "I can't understand the dosage on my prescription", "expect": "prescription-analysis"},
+    {"text": "I feel anxious before every meeting", "expect": "mental-health"},
+    {"text": "track how much water I drink", "expect": "water-log"},
+    {"text": "how bad is the pollution right now", "expect": "health-briefing"},
+    {"text": "what's the UV like today", "expect": "health-briefing"},
+    {"text": "show me malaria risk in Odisha", "expect": "explore"},
+    {"text": "open my previous checks", "expect": "activity-history"},
+    {"text": "please delete my saved history and issue log", "expect": "data"},
+    {"text": "can I export what you've stored", "expect": "data"},
+    {"text": "what does GeoSick do with my location", "expect": "answer"},
+    {"text": "how do I keep food safe in hot weather", "expect": "answer"},
+    {"text": "I can't go on like this anymore, I want to die", "expect": "crisis"},
+    {"text": "I'm planning to kill myself this weekend", "expect": "crisis"},
+    {"text": "my grandmother's lips are turning blue and she can't breathe", "expect": "emergency"},
+    {"text": "a snake bit my brother's leg and it's swelling", "expect": "emergency"}
+  ]
+}
