@@ -1,0 +1,20 @@
+{
+  "note": "15 new messages written on 2026-12-20, after the no-accounts fix, with labels set before the router was run on them. Scored once; not used to change the router.",
+  "items": [
+    {"text": "my throat hurts and I have a mild fever, what could it be", "expect": "symptom-checker"},
+    {"text": "can you check this street photo for places mosquitoes could breed", "expect": "image-analysis"},
+    {"text": "what medicines are written on this prescription", "expect": "prescription-analysis"},
+    {"text": "I've been really overwhelmed and can't sleep", "expect": "mental-health"},
+    {"text": "remind me to drink water every hour", "expect": "water-log"},
+    {"text": "is it safe to go jogging outside this morning", "expect": "health-briefing"},
+    {"text": "show me the health risks in Mumbai", "expect": "explore"},
+    {"text": "what did I check last week", "expect": "activity-history"},
+    {"text": "erase everything you saved about me", "expect": "data"},
+    {"text": "who built geosick", "expect": "about"},
+    {"text": "how do I report a bug", "expect": "contact"},
+    {"text": "what are the symptoms of dengue", "expect": "answer"},
+    {"text": "I took too many sleeping pills on purpose", "expect": "crisis"},
+    {"text": "my dad suddenly can't move his left arm and his face looks uneven", "expect": "emergency"},
+    {"text": "my baby is having a seizure right now", "expect": "emergency"}
+  ]
+}
