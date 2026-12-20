@@ -83,9 +83,12 @@ export const AboutPage: React.FC = () => (
           answers common questions. On its first run on {ASSISTANT.messages} unseen messages it was right {pct(ASSISTANT.firstRun)} of
           the time; a small (0.5B) language model got {pct(ASSISTANT.smallLanguageModel)}. Re-checked on 20 December 2026 after
           accounts were removed: {pct(ASSISTANT.recheckBeforeFix)} before fixing two questions about passwords and account details,{' '}
-          {pct(ASSISTANT.recheckNow)} after. The misses had been fixed before, so these later figures are optimistic: on{' '}
-          {ASSISTANT.unseenMessages} new messages written after the fix it was right {pct(ASSISTANT.unseen)} of the time, though it
-          still handled every crisis and emergency message among them.
+          {pct(ASSISTANT.recheckNow)} after. The misses had been fixed before, so those figures are optimistic: on{' '}
+          {ASSISTANT.unseenMessages} new messages it was right only {pct(ASSISTANT.unseen)} of the time. It was then improved
+          against a separate set of {ASSISTANT.devMessages} practice messages ({pct(ASSISTANT.dev)} after tuning), which lifted
+          those {ASSISTANT.unseenMessages} to {pct(ASSISTANT.testAfterDev)}. On {ASSISTANT.newUnseenMessages} brand-new messages
+          written after that, it was right <strong>{pct(ASSISTANT.newUnseen)}</strong> of the time. Every crisis and emergency
+          message in every set was handled.
         </p>
       </Section>
 

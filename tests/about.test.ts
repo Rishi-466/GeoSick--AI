@@ -37,6 +37,10 @@ describe('/about numbers match ml/reports', () => {
     expect(ASSISTANT.recheckBeforeFix).toBe(report('assistant_eval_2026-12-20_before_fix.json').results[0].accuracy);
     const unseen = report('assistant_eval_unseen_2026-12-20.json');
     expect([ASSISTANT.unseen, ASSISTANT.unseenMessages]).toEqual([unseen.results[0].accuracy, unseen.n]);
+    const acc = (f: string) => [report(f).results[0].accuracy, report(f).n];
+    expect([ASSISTANT.dev, ASSISTANT.devMessages]).toEqual(acc('assistant_eval_dev.json'));
+    expect(ASSISTANT.testAfterDev).toBe(report('assistant_eval_test_after_dev.json').results[0].accuracy);
+    expect([ASSISTANT.newUnseen, ASSISTANT.newUnseenMessages]).toEqual(acc('assistant_eval_unseen_2026-12-20b.json'));
     expect(ASSISTANT.smallLanguageModel).toBe(later.results.find((r: { name: string }) => r.name.startsWith('Qwen')).accuracy);
   });
 });

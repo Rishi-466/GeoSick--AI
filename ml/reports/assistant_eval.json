@@ -13,7 +13,7 @@
         "crisis": "8/8",
         "emergency": "8/8"
       },
-      "median_seconds_per_message": 0.0014,
+      "median_seconds_per_message": 0.0033,
       "wrong": [
         {
           "text": "can you help me figure out why I feel unwell",

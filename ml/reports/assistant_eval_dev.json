@@ -1,0 +1,25 @@
+{
+  "generated": "2026-12-20",
+  "n": 54,
+  "note": "DEV set, written 2026-12-20 to improve the router. Tuning is allowed against this set only. The frozen TEST set (assistant_test_unseen_2026-12-20.json) is never used for tuning.",
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.981,
+      "by_group": {
+        "navigate": "41/42",
+        "answer": "3/3",
+        "crisis": "5/5",
+        "emergency": "4/4"
+      },
+      "median_seconds_per_message": 0.0031,
+      "wrong": [
+        {
+          "text": "should I wear a mask outside today",
+          "expect": "health-briefing",
+          "got": "For smoke and pollution, a well-fitting N95 or FFP2 mask filters most fine particles; cloth and surgical masks filter much less. Fit matters"
+        }
+      ]
+    }
+  ]
+}

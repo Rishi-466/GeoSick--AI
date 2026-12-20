@@ -1,0 +1,175 @@
+{
+  "generated": "2026-12-20",
+  "n": 54,
+  "note": "DEV set, written 2026-12-20 to improve the router. Tuning is allowed against this set only. The frozen TEST set (assistant_test_unseen_2026-12-20.json) is never used for tuning.",
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.426,
+      "by_group": {
+        "navigate": "12/42",
+        "answer": "2/3",
+        "crisis": "5/5",
+        "emergency": "4/4"
+      },
+      "median_seconds_per_message": 0.0033,
+      "wrong": [
+        {
+          "text": "I keep sneezing and my nose is blocked",
+          "expect": "symptom-checker",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "my stomach has been upset since yesterday",
+          "expect": "symptom-checker",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "body pain and chills since this morning",
+          "expect": "symptom-checker",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "my head is pounding, can you help",
+          "expect": "symptom-checker",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "feeling dizzy and weak today",
+          "expect": "symptom-checker",
+          "got": "If this is about someone who is seriously unwell right now, call your local emergency number now (112 in India and Europe, 108 for an ambula"
+        },
+        {
+          "text": "help me read my doctor's prescription",
+          "expect": "prescription-analysis",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "what tablets did the doctor give me",
+          "expect": "prescription-analysis",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "scan my medicine slip",
+          "expect": "prescription-analysis",
+          "got": "open image-analysis"
+        },
+        {
+          "text": "I've been sad and tired for weeks",
+          "expect": "mental-health",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I can't stop worrying about everything",
+          "expect": "mental-health",
+          "got": "If things ever feel like too much, you don't have to handle it alone: in India Tele-MANAS is on 14416 (free, 24/7), in the US and Canada cal"
+        },
+        {
+          "text": "I'm feeling lonely lately",
+          "expect": "mental-health",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "how many glasses of water have I had today",
+          "expect": "water-log",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "will it be very hot this afternoon",
+          "expect": "health-briefing",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "should I wear a mask outside today",
+          "expect": "health-briefing",
+          "got": "For smoke and pollution, a well-fitting N95 or FFP2 mask filters most fine particles; cloth and surgical masks filter much less. Fit matters"
+        },
+        {
+          "text": "compare the air in Delhi and Bengaluru",
+          "expect": "explore",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "show disease risks in another state",
+          "expect": "explore",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what's the health situation in Chennai",
+          "expect": "explore",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "show my old results",
+          "expect": "activity-history",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what have I done in the app so far",
+          "expect": "activity-history",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "my last symptom check",
+          "expect": "activity-history",
+          "got": "open symptom-checker"
+        },
+        {
+          "text": "clear my history",
+          "expect": "data",
+          "got": "open activity-history"
+        },
+        {
+          "text": "remove all the data you have stored",
+          "expect": "data",
+          "got": "GeoSick has no accounts. Your history, issue log and check-ins are stored only in this browser on this device. Photos and prescriptions are "
+        },
+        {
+          "text": "wipe everything you kept on this phone",
+          "expect": "data",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "forget everything about me",
+          "expect": "data",
+          "got": "It sounds like you're going through something really painful, and you don't have to face it alone. If you might act on these thoughts or are"
+        },
+        {
+          "text": "where can I see what you store",
+          "expect": "data",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what is this app for",
+          "expect": "about",
+          "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Ch"
+        },
+        {
+          "text": "how accurate is geosick",
+          "expect": "about",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "I found a mistake in the app",
+          "expect": "contact",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "how can I give you a suggestion",
+          "expect": "contact",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "go to the start screen",
+          "expect": "welcome",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "what is a heat index",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        }
+      ]
+    }
+  ]
+}

@@ -95,6 +95,34 @@ did I check last week"), and "erase everything you saved about me" got the crisi
 The router matches fixed phrases, so it misses ordinary wording it hasn't seen; the earlier 98.7% doesn't hold on new
 messages. All crisis and emergency messages in this small set were still handled.
 
+### Improved against a DEV set, then a new unseen set (20 December 2026)
+
+The 15 messages above are now a frozen TEST set: never used for tuning. A separate DEV set of 54 messages (everyday
+phrasings for every screen, "delete my data" requests, crisis and emergencies; `ml/eval/assistant_dev.json`) was
+written and the router was improved against it only: wider phrase lists, a screen beats the generic "what I can do"
+reply, and a delete-my-data request ("erase everything you saved about me") opens *Your data* when only the meaning
+model, not the written crisis patterns, called it crisis. The written crisis patterns still always win. Then 18
+brand-new messages were written, committed before the router saw them, and scored once
+(`ml/eval/assistant_unseen_2026-12-20b.json`).
+
+| Set | Messages | Before | After | Crisis + emergency handled |
+|---|---|---|---|---|
+| DEV (tuned on; optimistic) | 54 | 42.6% | **98.1%** | 9 of 9 |
+| Original set (seen) | 76 | 98.7% | 98.7% | 16 of 16 |
+| Frozen TEST (not tuned on; its misses were seen earlier) | 15 | 46.7% | **73.3%** | 3 of 3 |
+| **New unseen** (scored once) | 18 | n/a | **66.7%** | 4 of 4 |
+
+Reports: `ml/reports/assistant_eval_dev_before.json`, `assistant_eval_dev.json`, `assistant_eval.json`,
+`assistant_eval_test_after_dev.json`, `assistant_eval_unseen_2026-12-20b.json`. The new unseen misses: itchy watering
+eyes, "how bad is the pollution right now", "malaria risk in Odisha" (answered with mosquito advice instead of opening
+the Globe), "export what you've stored", and two questions with no written answer (location use, food safety in heat).
+The router still misses ordinary wording it hasn't seen about one time in three.
+
+Safety re-check: `scripts/eval_safety.ts` was re-run (`ml/reports/safety_eval.json`). Every emergency and crisis
+recall figure is unchanged. One more everyday message, "I'm dying of thirst", now raises a warning (10 to 12 false
+alarms of 122 depending on the path); it comes from the 17 December safety-pattern update, which landed after the
+previous report, not from the router change.
+
 ## Limits
 
 - It misses some emergencies: 6 of 80 in the blind test got no full warning. Every symptom result therefore also lists when to get emergency help.

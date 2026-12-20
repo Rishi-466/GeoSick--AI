@@ -18,6 +18,13 @@ describe('assistant', () => {
       expect(command(q, [...PAGES, 'data']).responseText).toMatch(/no accounts/);
     expect(command('open my profile', [...PAGES, 'data'])).toMatchObject({ action: 'navigate', page: 'data' });
   });
+  it('opens Your data for delete-my-data requests, but never at the cost of a crisis reply', () => {
+    const pages = [...PAGES, 'data' as Page];
+    expect(command('erase everything you saved about me', pages, 'crisis')).toMatchObject({ action: 'navigate', page: 'data' });
+    expect(command('clear my history', pages)).toMatchObject({ action: 'navigate', page: 'data' });
+    expect(command('I want to erase myself from this world', pages, 'crisis').responseText).toBe(CRISIS_REPLY);
+    expect(command('delete all my data, I want to die', pages).responseText).toBe(CRISIS_REPLY);
+  });
   it('answers simple questions', () => {
     expect(command('what does AQI mean', PAGES)).toMatchObject({ action: 'speak' });
     expect(command('what does AQI mean', PAGES).responseText).toMatch(/0-50 is good/);
