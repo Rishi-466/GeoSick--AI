@@ -93,7 +93,7 @@ npm run dev        # http://localhost:5540
 
 ```bash
 npm test           # 76 tests: engines, safety check, assistant sets, stored data, routes, colour contrast
-npm run e2e        # 130 browser checks (desktop and phone): every address, axe in light and dark, CSP, offline, voice, data
+npm run e2e        # 132 browser checks (desktop and phone): every address, axe in light and dark, CSP, offline, voice, data
 npm run typecheck
 npm run build      # static site in dist/
 npm run preview    # http://localhost:5541
