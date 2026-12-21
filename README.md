@@ -1,5 +1,21 @@
 # GeoSick
 
+![GeoSick: health risks around you, checked on your device](docs/banner.svg)
+
+[![CI](https://github.com/nikshith-nooka/GeoSick--AI/actions/workflows/ci.yml/badge.svg)](https://github.com/nikshith-nooka/GeoSick--AI/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-6B6A12)](LICENSE)
+[![Live](https://img.shields.io/badge/live-geosick.nikshith.cv-6B6A12)](https://geosick.nikshith.cv)
+
+**Health risks around you, from the air outside to a photo of your street, checked in your browser with no account and no API keys.**
+
+- **Live conditions**: air quality, UV, heat, cold, pollen and rain risks for where you are or any place on the globe.
+- **On-device checks**: Area Scan reads hazards in a photo, the Symptom Checker and Mind Check give cautious next steps, the Prescription Reader finds medicine names. Nothing you type, say or photograph is uploaded.
+- **Safety first**: every message goes through a crisis and emergency check before anything else, and emergency numbers are always on screen.
+
+| Desktop, light | Desktop, dark | Phone, light | Phone, dark |
+|---|---|---|---|
+| ![Symptom Checker result on a desktop, light theme](docs/screenshots/symptoms-desktop-light.png) | ![Symptom Checker result on a desktop, dark theme](docs/screenshots/symptoms-desktop-dark.png) | ![Symptom Checker result on a phone, light theme](docs/screenshots/symptoms-mobile-light.png) | ![Symptom Checker result on a phone, dark theme](docs/screenshots/symptoms-mobile-dark.png) |
+
 GeoSick helps you spot health risks around you: what the air, sun and heat are like right now, what a photo of your surroundings shows, what to do about symptoms, and which medicines are named on a prescription. Photos, symptoms and prescriptions are read on your own device. There are no API keys, no paid services and no server.
 
 Live site: [geosick.nikshith.cv](https://geosick.nikshith.cv). No sign-up: everything GeoSick keeps stays in your browser.
@@ -22,11 +38,12 @@ GeoSick began at a hackathon in March 2026: [demo video](https://drive.google.co
 | **Symptom Checker** | Cautious next steps and when to get help | On your device | Not needed |
 | **Prescription Reader** | Medicine names found in a photo, with the line they came from. **Tested on synthetic data only** | On your device | Not needed |
 | **Mind Check** | A short reflection and coping ideas | On your device | Not needed |
-| **Assistant** | Opens screens (MiniLM intent layer) and answers common questions | On your device | Not needed |
+| **Assistant** | Opens screens (MiniLM intent layer), answers common questions and questions about GeoSick itself, links to "Report a problem" | On your device | Not needed |
+| **Voice typing** | Speak instead of typing in the Symptom Checker and the assistant (Whisper tiny.en) | On your device | Not needed |
 | **Local Issue Log** | Your notes about hazards near you, to print and report yourself; nothing is sent | On your device | Not needed |
 | **Water Log, history, Your data** | Kept in this browser, with one button to delete it all | On your device | Not needed |
 
-"Not needed" means once the app and its model files have been loaded in that browser tab; GeoSick is not installed as an offline app. Voice typing uses your browser's own speech feature, which may send audio to the browser's maker. Typing avoids that.
+"Not needed" means once you have used that screen in this browser: a service worker keeps the app and its model files (see [Offline](#offline)). Voice typing runs Whisper tiny on your device; the audio never leaves the browser.
 
 ## Measured results
 
@@ -40,6 +57,31 @@ GeoSick began at a hackathon in March 2026: [demo video](https://drive.google.co
 
 Details, including what went wrong on the way: [safety check and assistant](MODEL_CARD_SAFETY.md), [Area Scan](MODEL_CARD_AREA_SCAN.md), [Prescription Reader](MODEL_CARD_PRESCRIPTION.md), [data](DATASET.md). Raw numbers are in `ml/reports/`.
 
+### Model card summary
+
+| Model | What it is | Headline number | Metrics file |
+|---|---|---|---|
+| Area Scan | DINOv2-small features + our logistic head | [86.9% on 297 test photos](ml/reports/hazard_eval.json) | `ml/reports/hazard_eval.json` |
+| Prescription Reader | tesseract.js + fuzzy match to the FDA list | [precision 0.998, recall 0.960, synthetic](ml/reports/prescription_eval.json) | `ml/reports/prescription_eval.json` |
+| Safety check | written patterns + MiniLM head | [92.5% emergencies, 88% crises on 230 blind messages](ml/reports/safety_blind.json) | `ml/reports/safety_blind.json` |
+| Assistant intent head | MiniLM + our head | [72.5% vs 27.5% on 40 fresh messages](ml/reports/assistant_eval_unseen_2026-12-20c.json); [77.8% on 36 independent](ml/reports/assistant_eval_unseen_2026-12-21d.json) | `ml/reports/assistant_eval_unseen_*.json` |
+| Assistant, questions about GeoSick | written answers, keyword retrieval | [7/20 before the app answers](ml/reports/app_help_eval_before.json), [20/20 after](ml/reports/app_help_eval.json) (written by the same person, so not unseen) | `ml/reports/app_help_eval*.json` |
+| Voice typing | Whisper tiny.en, 8-bit (pretrained) | [4.3% word error rate on 10 synthetic-voice sentences](ml/reports/speech_eval.json) (a smoke test, not real speech) | `ml/reports/speech_eval.json` |
+
+### AI map
+
+| Feature | Ours (trained here) | Pretrained | Written rules | Gemini or other paid AI |
+|---|---|---|---|---|
+| Area Scan | hazard head (`ml/train.py`) | DINOv2-small | | none |
+| Safety check | safety head (`ml/train_safety.py`) | all-MiniLM-L6-v2 | crisis and red-flag patterns (`services/safety.ts`) | none |
+| Assistant | intent head (`ml/train_intent.py`) | all-MiniLM-L6-v2 | written answers and phrase lists (`services/assistant.ts`) | none |
+| Symptom Checker, Mind Check | | | written guidance (`services/symptoms.ts`, `services/wellness.ts`) | none |
+| Prescription Reader | | tesseract.js | fuzzy name matching (`services/prescription.ts`) | none |
+| Voice typing | | Whisper tiny.en | | none |
+| Read aloud | | your browser's `speechSynthesis` voices | | none |
+
+No Gemini key exists for this project, so nothing calls Gemini.
+
 ## Run it
 
 Needs Node.js 22 or newer. There is no `.env` file, key, database or Docker image to set up, and no API of its own.
@@ -50,14 +92,20 @@ npm run dev        # http://localhost:5540
 ```
 
 ```bash
-npm test           # 69 tests: engines, safety check, stored data, routes, colour contrast
-npm run e2e        # 38 browser checks (desktop and phone): every address, issue log, deleting data
+npm test           # 76 tests: engines, safety check, assistant sets, stored data, routes, colour contrast
+npm run e2e        # 130 browser checks (desktop and phone): every address, axe in light and dark, CSP, offline, voice, data
 npm run typecheck
 npm run build      # static site in dist/
 npm run preview    # http://localhost:5541
 ```
 
-`.github/workflows/ci.yml` runs the install, type check, tests and build on every push to `main` and `dev` and on pull requests.
+`.github/workflows/ci.yml` runs the type check, the unit tests with coverage (services: 65.6% of lines) and the build, then the browser checks in the Playwright Linux image (axe on every screen in both themes, the live Content-Security-Policy, offline, voice typing, and screenshot comparison of five screens). JUnit reports are uploaded as artifacts. Screenshot baselines are Linux images; make new ones with `docker run --rm -v "$PWD:/src" -w /src mcr.microsoft.com/playwright:v1.66.0-noble npx playwright test e2e/visual.spec.ts --update-snapshots` (after `npm ci` in the container).
+
+Model and assistant checks: `npx tsx scripts/eval_app_help.ts ml/reports/app_help_eval.json`, `npx tsx scripts/eval_speech.ts`, and the scripts listed under Retrain.
+
+### Environment variables
+
+None. There is no `.env`, key or secret; the deploy uses the owner's Cloudflare login.
 
 Every screen has its own address (`/dashboard`, `/area-scan`, `/prescription`, `/symptoms`, `/mind-check`, `/briefing`, `/history`, `/water-log`, `/issues`, `/explore`, `/about`, `/privacy`, `/contact`, `/your-data`). The Worker answers any other address with a 404 status; the list is in `cloudflare/routes.js` and a test keeps it in step with `services/pages.ts`.
 
@@ -89,6 +137,21 @@ npx tsx scripts/eval_safety.ts
 
 After an Area Scan, "Was this right?" saves your answer in the browser (photo features, never the photo). You can download the answers and use them for retraining.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  W[Cloudflare Worker<br/>static files + security headers] --> A[React app in the browser]
+  A --> SW[Service worker<br/>offline copy]
+  A --> S{Safety check<br/>patterns + MiniLM}
+  S --> G[Symptom Checker / Mind Check / Assistant]
+  A --> P[Area Scan: DINOv2 + head]
+  A --> R[Prescription Reader: tesseract.js]
+  A --> V[Voice typing: Whisper tiny]
+  A --> L[(localStorage + IndexedDB<br/>history, logs, answers)]
+  A -. live data .-> O[Open-Meteo, OpenStreetMap, WHO]
+```
+
 ## How it is built
 
 What happens to a symptom description:
@@ -116,6 +179,16 @@ What happens to a symptom description:
 | `cloudflare/` | Prepares and serves the live site |
 | `docs/` | Diagrams |
 
+## Security
+
+- Report a problem privately: [SECURITY.md](SECURITY.md).
+- The live site sends a Content-Security-Policy with no `unsafe-inline` or `unsafe-eval` (the globe libraries' style tags are allowed by hash), HSTS, `nosniff`, a Referrer-Policy, a Permissions-Policy and `frame-ancestors 'self'`.
+- CI checks the policy in a browser; Dependabot and CodeQL watch the dependencies and code; the history has been scanned with gitleaks.
+
+## Offline
+
+A service worker (`public/sw.js`) keeps a copy of the app and of every model file once it has been used. Online, it always asks the network first, so a new version shows straight away. Offline, the Symptom Checker, Mind Check, Area Scan, Prescription Reader, voice typing, the assistant and your logs keep working, and a note at the top says what needs internet (the Globe, the Health Briefing, nearby facilities and new WHO alerts).
+
 ## Privacy
 
 - There are no accounts. History, the water log, the issue log and check-ins stay in this browser, unencrypted: anyone who uses the same browser profile can read them.
@@ -138,12 +211,12 @@ What happens to a symptom description:
 - "Request a checkup" and the Local Issue Log don't send anything; they prepare text for you. Questions go to GitHub issues.
 - The language menu lists 15 languages, but only English, Hindi and Telugu menus are translated.
 
-## Future work
+## Roadmap
 
 - Review of the safety wording by a clinician and by Hindi and Telugu speakers.
 - A safety model trained on more than English.
 - Tests of the Prescription Reader on real handwriting and Indian brand names.
 
-## Licence
+## Licence and citation
 
-MIT for the code. Models, data and pictures keep their own licences: see [CREDITS.md](CREDITS.md).
+MIT for the code ([LICENSE](LICENSE)); to cite GeoSick, see [CITATION.cff](CITATION.cff). Models, data and pictures keep their own licences: see [CREDITS.md](CREDITS.md).

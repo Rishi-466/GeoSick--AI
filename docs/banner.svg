@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="t d">
+  <title id="t">GeoSick</title>
+  <desc id="d">GeoSick: health risks around you, checked on your device.</desc>
+  <rect width="1200" height="260" fill="#f7f7f5"/>
+  <rect x="0" y="0" width="12" height="260" fill="#6B6A12"/>
+  <g transform="translate(110 130)" fill="none" stroke="#6B6A12" stroke-width="6">
+    <circle r="62"/>
+    <ellipse rx="26" ry="62"/>
+    <path d="M-62 0H62M-54 -30H54M-54 30H54"/>
+  </g>
+  <text x="210" y="120" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#1f1e06">GeoSick</text>
+  <text x="212" y="172" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="28" fill="#45440d">Health risks around you: air, heat, photos, symptoms and prescriptions,</text>
+  <text x="212" y="208" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="28" fill="#45440d">checked on your device. No account, no API keys.</text>
+</svg>
