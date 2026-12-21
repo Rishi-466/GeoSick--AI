@@ -1,0 +1,11 @@
+{
+  "name": "GeoSick",
+  "short_name": "GeoSick",
+  "description": "Health risks around you: air, heat, photos of your surroundings, symptoms and prescriptions, read on your device.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#6B6A12",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

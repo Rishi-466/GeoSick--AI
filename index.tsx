@@ -21,3 +21,8 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+// Offline copy of the app and its models (public/sw.js). Production only, so development always shows fresh files.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}

@@ -34,6 +34,23 @@ function loadHistory(): ActivityLogItem[] {
   }
 }
 
+/** Says what still works when the device goes offline. */
+function OfflineNote() {
+  const [offline, setOffline] = useState(() => !navigator.onLine);
+  useEffect(() => {
+    const on = () => setOffline(false), off = () => setOffline(true);
+    addEventListener('online', on); addEventListener('offline', off);
+    return () => { removeEventListener('online', on); removeEventListener('offline', off); };
+  }, []);
+  if (!offline) return null;
+  return (
+    <p role="status" className="border-b border-slate-200 bg-white px-4 py-2 text-sm text-slate-800">
+      <strong>You're offline.</strong> Works offline once you have used it here: Area Scan, Symptom Checker, Prescription Reader, Mind Check, the assistant and your logs.
+      Needs internet: the Globe, the Health Briefing, nearby facilities and new WHO alerts.
+    </p>
+  );
+}
+
 /** Every screen but the landing page: sidebar, mobile header and the assistant. */
 function Shell({ children }: { children: React.ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -52,6 +69,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="w-7"></div>
         </header>
+        <OfflineNote />
         <main className="flex-1 overflow-y-auto">{children}</main>
       </div>
       <ChatBot onNavigate={page => navigate(PATHS[page])} />
