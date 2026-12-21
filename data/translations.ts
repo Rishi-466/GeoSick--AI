@@ -63,7 +63,7 @@ export const translations: Translations = {
     'chatbot_placeholder_ask': { 'en-US': 'Ask or give a command...', 'hi-IN': 'पूछें या कमांड दें...', 'te-IN': 'అడగండి లేదా ఆదేశం ఇవ్వండి...' },
     'chatbot_placeholder_listening': { 'en-US': 'Listening...', 'hi-IN': 'सुन रहा हूँ...', 'te-IN': 'వింటున్నాను...' },
     'language_label': { 'en-US': 'Language: {lang}', 'hi-IN': 'भाषा: {lang}', 'te-IN': 'భాష: {lang}' },
-    'voice_not_available': { 'en-US': 'Voice output is not available for this language on your device', 'hi-IN': 'आपके डिवाइस पर इस भाषा के लिए वॉयస్ అవుట్‌పుట్ ઉપલબ્ધ નથી', 'te-IN': 'మీ పరికరంలో ఈ భాషకు వాయిస్ అవుట్‌పుట్ అందుబాటులో లేదు' },
+    'voice_not_available': { 'en-US': 'Voice output is not available for this language on your device', 'hi-IN': 'आपके डिवाइस पर इस भाषा के लिए आवाज़ आउटपुट उपलब्ध नहीं है', 'te-IN': 'మీ పరికరంలో ఈ భాషకు వాయిస్ అవుట్‌పుట్ అందుబాటులో లేదు' },
     'unmute': { 'en-US': 'Unmute', 'hi-IN': 'अनम्यूट', 'te-IN': 'అన్‌మ్యూట్ చేయండి' },
     'mute': { 'en-US': 'Mute', 'hi-IN': 'म्यूट', 'te-IN': 'మ్యూట్ చేయండి' },
     'chatbot_error': { 'en-US': 'Sorry, I encountered an error. Please try again.', 'hi-IN': 'क्षमा करें, मुझे एक त्रुटि मिली। कृपया पुन: प्रयास करें।', 'te-IN': 'క్షమించండి, నాకు ఒక దోషం ఎదురైంది. దయచేసి మళ్లీ ప్రయత్నించండి.' },
