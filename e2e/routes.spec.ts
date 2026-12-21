@@ -89,3 +89,13 @@ test('the assistant works from the keyboard alone', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/explore$/, { timeout: 15_000 });
 });
+
+test('three.js and the globe load only on the Globe screen', async ({ page }) => {
+  const globe: string[] = [];
+  page.on('request', r => { if (/\/assets\/GlobePage-/.test(r.url())) globe.push(r.url()); });
+  await page.goto('/dashboard');
+  await page.waitForLoadState('networkidle');
+  expect(globe).toEqual([]);
+  await page.goto('/explore');
+  await expect.poll(() => globe.length).toBeGreaterThan(0);
+});

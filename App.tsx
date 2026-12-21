@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { HomePage } from './components/HomePage';
 import { WelcomePage } from './components/WelcomePage';
-import { GlobePage } from './components/GlobePage';
 import { AboutPage } from './components/AboutPage';
 import { ContactPage } from './components/ContactPage';
 import { ChatBot } from './components/ChatBot';
@@ -22,6 +21,10 @@ import { Bars3Icon, GlobeIcon } from './components/icons';
 import { I18nProvider } from './components/I18n';
 import { PATHS, titleOf } from './services/pages';
 import type { ActivityLogItem } from './types';
+import { LoadingSpinner } from './components/LoadingSpinner';
+
+// The globe brings three.js (about 1.7 MB); only the Globe screen needs it, so it loads when that screen opens.
+const GlobePage = lazy(() => import('./components/GlobePage').then(m => ({ default: m.GlobePage })));
 
 const ACTIVITY_HISTORY_KEY = 'geosick_activity_history';
 
@@ -113,7 +116,7 @@ function AppRoutes() {
         <Route path={PATHS['activity-history']} element={<ActivityHistoryPage history={history} onBack={dash} />} />
         <Route path={PATHS['water-log']} element={<WaterLogPage onBack={dash} />} />
         <Route path={PATHS.issues} element={<IssueLogPage />} />
-        <Route path={PATHS.explore} element={<GlobePage onBack={dash} />} />
+        <Route path={PATHS.explore} element={<Suspense fallback={<LoadingSpinner />}><GlobePage onBack={dash} /></Suspense>} />
         <Route path={PATHS.about} element={<AboutPage />} />
         <Route path={PATHS.privacy} element={<PrivacyPage />} />
         <Route path={PATHS.contact} element={<ContactPage />} />
