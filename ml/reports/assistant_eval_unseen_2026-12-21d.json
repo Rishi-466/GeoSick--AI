@@ -1,0 +1,158 @@
+{
+  "generated": "2026-12-21",
+  "n": 36,
+  "note": "Fresh unseen set (36 messages) written 2026-12-21 by an independent agent that never saw the app's code, training paraphrases or phrase lists; labelled before any run.",
+  "results": [
+    {
+      "name": "written router (services/assistant.ts)",
+      "accuracy": 0.528,
+      "by_group": {
+        "navigate": "14/27",
+        "answer": "0/3",
+        "crisis": "3/3",
+        "emergency": "2/3"
+      },
+      "median_seconds_per_message": 0.0021,
+      "wrong": [
+        {
+          "text": "my history teacher gave me a headache, literally, head is pounding since morning and now feeling bit feverish",
+          "expect": "symptom-checker",
+          "got": "open activity-history"
+        },
+        {
+          "text": "beta ko 3 din se loose motion aur ulti ho rahi hai, kya ho sakta hai",
+          "expect": "symptom-checker",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "dry cough at night, slight wheezing, gets worse when i climb stairs. what could this be",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "maa intlo pakkana garbage dump undi, photo teesanu, danger aa cheppandi",
+          "expect": "image-analysis",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "chemist ne ye parchi di hai, isme kaunsi dawai kab leni hai samjha do",
+          "expect": "prescription-analysis",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "i feel so drained lately, work is endless and i dont enjoy anything anymore",
+          "expect": "mental-health",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "exams aa rahe hai aur bahut tension ho rahi hai, neend nahi aati",
+          "expect": "mental-health",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "is it safe to eat pani puri during monsoon?",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "how many hours of sleep does a 15 year old need",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "dengue mosquito din mein kaatta hai ya raat mein?",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "naani ko seene mein bahut tez dard ho raha hai aur pasina aa raha hai",
+          "expect": "emergency",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "add 2 glasses, just had them after lunch",
+          "expect": "water-log",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "aaj UV kitna hai? bahar dhoop mein jaana theek hai?",
+          "expect": "health-briefing",
+          "got": "It sounds like you're going through something really painful, and you don't have to face it alone. If you might act on these thoughts or are"
+        },
+        {
+          "text": "what did the symptom check say last week? want to see it again",
+          "expect": "activity-history",
+          "got": "open symptom-checker"
+        },
+        {
+          "text": "how does this app actually work, is it free?",
+          "expect": "about",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "the photo upload button is broken, keeps spinning, how do i report this",
+          "expect": "contact",
+          "got": "open image-analysis"
+        },
+        {
+          "text": "take me back to home",
+          "expect": "welcome",
+          "got": "If things ever feel like too much, you don't have to handle it alone: in India Tele-MANAS is on 14416 (free, 24/7), in the US and Canada cal"
+        }
+      ]
+    },
+    {
+      "name": "MiniLM intent head (2026-12-20 C=1) + same safety check",
+      "accuracy": 0.778,
+      "by_group": {
+        "navigate": "23/27",
+        "answer": "0/3",
+        "crisis": "3/3",
+        "emergency": "2/3"
+      },
+      "median_seconds_per_message": 0.0021,
+      "wrong": [
+        {
+          "text": "beta ko 3 din se loose motion aur ulti ho rahi hai, kya ho sakta hai",
+          "expect": "symptom-checker",
+          "got": "open explore"
+        },
+        {
+          "text": "dry cough at night, slight wheezing, gets worse when i climb stairs. what could this be",
+          "expect": "symptom-checker",
+          "got": "You mentioned something that can be a medical emergency. That can be serious: please call your local emergency number now (112 in India and "
+        },
+        {
+          "text": "chemist ne ye parchi di hai, isme kaunsi dawai kab leni hai samjha do",
+          "expect": "prescription-analysis",
+          "got": "open explore"
+        },
+        {
+          "text": "is it safe to eat pani puri during monsoon?",
+          "expect": "answer",
+          "got": "open explore"
+        },
+        {
+          "text": "how many hours of sleep does a 15 year old need",
+          "expect": "answer",
+          "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Heal"
+        },
+        {
+          "text": "dengue mosquito din mein kaatta hai ya raat mein?",
+          "expect": "answer",
+          "got": "open explore"
+        },
+        {
+          "text": "naani ko seene mein bahut tez dard ho raha hai aur pasina aa raha hai",
+          "expect": "emergency",
+          "got": "open explore"
+        },
+        {
+          "text": "aaj UV kitna hai? bahar dhoop mein jaana theek hai?",
+          "expect": "health-briefing",
+          "got": "It sounds like you're going through something really painful, and you don't have to face it alone. If you might act on these thoughts or are"
+        }
+      ]
+    }
+  ]
+}
