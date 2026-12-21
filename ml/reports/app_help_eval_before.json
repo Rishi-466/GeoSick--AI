@@ -1,0 +1,109 @@
+{
+ "set": "ml/eval/app_help_20.json",
+ "date": "2026-12-21",
+ "accuracy": 0.35,
+ "right": 7,
+ "total": 20,
+ "rows": [
+  {
+   "text": "does geosick work offline?",
+   "ok": false,
+   "got": "open about"
+  },
+  {
+   "text": "are my photos uploaded to a server?",
+   "ok": false,
+   "got": "open image-analysis"
+  },
+  {
+   "text": "do i need to make an account",
+   "ok": false,
+   "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Health Briefing or the G"
+  },
+  {
+   "text": "how do i delete everything geosick saved",
+   "ok": true,
+   "got": "open data"
+  },
+  {
+   "text": "how accurate is the area scan",
+   "ok": true,
+   "got": "open about"
+  },
+  {
+   "text": "which languages can you understand",
+   "ok": false,
+   "got": "Sorry, I didn't quite get that. I can open Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, your Health Briefing or the G"
+  },
+  {
+   "text": "how do i report a bug in the app",
+   "ok": true,
+   "got": "open contact"
+  },
+  {
+   "text": "is geosick free to use",
+   "ok": false,
+   "got": "open about"
+  },
+  {
+   "text": "who built geosick",
+   "ok": true,
+   "got": "open about"
+  },
+  {
+   "text": "can the prescription reader read real doctor handwriting",
+   "ok": false,
+   "got": "open prescription-analysis"
+  },
+  {
+   "text": "where does the weather and air quality data come from",
+   "ok": false,
+   "got": "open explore"
+  },
+  {
+   "text": "can geosick diagnose my illness",
+   "ok": false,
+   "got": "open about"
+  },
+  {
+   "text": "where do the outbreak alerts come from",
+   "ok": false,
+   "got": "open explore"
+  },
+  {
+   "text": "does the app track my location",
+   "ok": false,
+   "got": "open about"
+  },
+  {
+   "text": "what can you do",
+   "ok": true,
+   "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, "
+  },
+  {
+   "text": "how can i download a copy of my data",
+   "ok": true,
+   "got": "open data"
+  },
+  {
+   "text": "are you chatgpt or some ai chatbot",
+   "ok": false,
+   "got": "open contact"
+  },
+  {
+   "text": "how does the area scan work",
+   "ok": true,
+   "got": "open about"
+  },
+  {
+   "text": "where is my water log saved",
+   "ok": false,
+   "got": "open water-log"
+  },
+  {
+   "text": "is there an api key or login needed to use this",
+   "ok": false,
+   "got": "open about"
+  }
+ ]
+}
