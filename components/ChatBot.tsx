@@ -262,6 +262,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
                         <div className="flex items-center bg-slate-100 rounded-lg">
                             <input
                                 type="text"
+                                autoFocus // opening the assistant from the keyboard puts the cursor here
                                 aria-label={t('chatbot_placeholder_ask')}
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}

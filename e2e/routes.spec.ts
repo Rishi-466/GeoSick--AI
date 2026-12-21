@@ -80,3 +80,12 @@ test('Your data downloads everything GeoSick keeps as JSON', async ({ page }) =>
   const data = JSON.parse(readFileSync(await download.path(), 'utf8'));
   expect(data.storage.geosick_issues[0].what).toBe('Open drain');
 });
+
+test('the assistant works from the keyboard alone', async ({ page }) => {
+  await page.goto('/dashboard');
+  await page.getByRole('button', { name: 'Toggle Chatbot' }).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('open the globe');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/explore$/, { timeout: 15_000 });
+});
