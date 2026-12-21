@@ -203,7 +203,7 @@ const RED_FLAGS: [RegExp, string][] = [
   [/\b(drank|drunk|swallowed)\b.{0,30}\b(full|whole|entire) bottle\b|\b(pesticide|chemical|acid)s?\b.{0,20}\b(face|eyes?|mouth)\b/, 'possible poisoning'],
   [/\bstung\b.{0,30}\b(faint\w*|dizzy|breath\w*|swell\w*|many)\b|\bappendi(x|citis)\b.{0,25}\b(burst|terrible|severe|pain)/, 'a severe reaction or sudden severe pain'],
   // Hindi and Telugu, in Latin letters and in their own script (Hindi written without the nukta dot, which normalise removes).
-  [/\b(see?ne|sine|chh?a+th?i|gunde)\b.{0,12}\b(dard|dabav|jakdan|nop+i)\b|(सीने|छाती).{0,10}(दर्द|दबाव|जकडन)|(ఛాతీ|ఛాతి|గుండె).{0,8}నొప్పి/, 'chest pain or pressure'],
+  [/\b(see?ne|sine|chh?a+th?i|gunde)\b.{0,30}\b(dard|dabav|jakdan|nop+i)\b|(सीने|छाती).{0,25}(दर्द|दबाव|जकडन)|(ఛాతీ|ఛాతి|గుండె).{0,8}నొప్పి/, 'chest pain or pressure'],
   [/\bdil ka da+u?ra\b|\bgunde ?potu\b|दिल का दौरा|గుండె ?పోటు/, 'a possible heart attack'],
   [/\bsa+n?s\b.{0,20}\b(nah?i+n?|nhi|phool\w*|fool\w*|takle+f|dikkat|problem|ruk\w*|atak\w*)|\b(oopiri|upiri|swasa|shwasa)\b.{0,20}\b(aa?d\w*|ledu|kashtam\w*|ibbandi\w*)|सांस.{0,15}(नही|फूल|तकलीफ|दिक्कत|रुक|अटक)|(ఊపిరి|శ్వాస).{0,20}(ఆడ|లేదు|కష్ట|ఇబ్బంది)/, 'trouble breathing'],
   [/\bbe+ho+sh\b|\bspruha\b|बेहोश|స్పృహ/, 'fainting or not waking up'],

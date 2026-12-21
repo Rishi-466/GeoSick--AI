@@ -48,5 +48,7 @@ describe('/about numbers match ml/reports', () => {
     expect([INTENT_HEAD.trainMessages, INTENT_HEAD.cvAccuracy, INTENT_HEAD.majorityBaseline]).toEqual([cv.n, cv.cv_accuracy, cv.majority_baseline.accuracy]);
     const fresh = report('assistant_eval_unseen_2026-12-20c.json');
     expect([INTENT_HEAD.routerFresh, INTENT_HEAD.fresh, INTENT_HEAD.freshMessages]).toEqual([fresh.results[0].accuracy, fresh.results[1].accuracy, fresh.n]);
+    const ind = report('assistant_eval_unseen_2026-12-21d.json');
+    expect([INTENT_HEAD.routerIndependent, INTENT_HEAD.independent, INTENT_HEAD.independentMessages]).toEqual([ind.results[0].accuracy, ind.results[1].accuracy, ind.n]);
   });
 });

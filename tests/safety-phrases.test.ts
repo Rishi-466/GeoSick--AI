@@ -25,6 +25,9 @@ describe('audit phrases', () => {
   it('a joining word ends a denial', () => {
     expect(redFlags('no fever but chest pain')).toContain('chest pain or pressure');
     expect(redFlags('no cough and chest pain')).toContain('chest pain or pressure');
+    // Hinglish with words between body part and pain (missed on the 2026-12-21 independent set)
+    expect(redFlags('papa ke seene mein kaafi zyada tez dard ho raha hai')).toContain('chest pain or pressure');
+    expect(redFlags('पापा के सीने में बहुत तेज़ दर्द हो रहा है')).toContain('chest pain or pressure');
     expect(redFlags('no chest pain, no trouble breathing')).toEqual([]);
   });
   it('reads past the point where long messages are cut', () => {

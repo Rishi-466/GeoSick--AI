@@ -29,4 +29,6 @@ export const ASSISTANT = { messages: 76, firstRun: 0.789, recheckBeforeFix: 0.96
 /** The MiniLM intent head that now picks the assistant's screen (ml/train_intent.py): seeded 5-fold CV on its training
  *  messages (ml/reports/intent_head_cv.json), then it and the written router scored once on a fresh set
  *  (ml/reports/assistant_eval_unseen_2026-12-20c.json). */
-export const INTENT_HEAD = { trainMessages: 156, cvAccuracy: 0.7628, majorityBaseline: 0.1218, freshMessages: 40, fresh: 0.725, routerFresh: 0.275 };
+export const INTENT_HEAD = { trainMessages: 156, cvAccuracy: 0.7628, majorityBaseline: 0.1218, freshMessages: 40, fresh: 0.725, routerFresh: 0.275,
+  // A second fresh set by an independent writer that never saw the code or training data (ml/reports/assistant_eval_unseen_2026-12-21d.json).
+  independentMessages: 36, independent: 0.778, routerIndependent: 0.528 };

@@ -95,7 +95,9 @@ export const AboutPage: React.FC = () => (
           check uses, trained on {INTENT_HEAD.trainMessages} written examples ({pct(INTENT_HEAD.cvAccuracy)} in
           cross-validation; always guessing the commonest kind would get {pct(INTENT_HEAD.majorityBaseline)}). The safety
           check still runs first and always wins. On {INTENT_HEAD.freshMessages} fresh messages scored once, it was right{' '}
-          <strong>{pct(INTENT_HEAD.fresh)}</strong> of the time; the written phrase lists got {pct(INTENT_HEAD.routerFresh)}.
+          <strong>{pct(INTENT_HEAD.fresh)}</strong> of the time; the written phrase lists got {pct(INTENT_HEAD.routerFresh)}. On {INTENT_HEAD.independentMessages} more messages
+          written by someone who never saw its examples, also scored once: <strong>{pct(INTENT_HEAD.independent)}</strong>, against
+          {pct(INTENT_HEAD.routerIndependent)} for the phrase lists.
           Until the model has downloaded, the written phrase lists are used.
         </p>
       </Section>
