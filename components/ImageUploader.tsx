@@ -17,6 +17,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onFileSelect, disa
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
 
   const startCamera = useCallback(async () => {
     setCameraError(null);
@@ -64,9 +65,17 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onFileSelect, disa
     };
   }, [mode, startCamera, stopCamera]);
 
-  const handleFileChange = (files: FileList | null) => {
-    if (files && files[0]) {
-      onFileSelect(files[0]);
+  // Only files this browser can decode as a picture go on to the readers, so a wrong or broken file gets a clear
+  // message here instead of a failed analysis.
+  const handleFileChange = async (files: FileList | null) => {
+    const file = files?.[0];
+    if (!file) return;
+    setFileError(null);
+    try {
+      (await createImageBitmap(file)).close();
+      onFileSelect(file);
+    } catch {
+      setFileError(`"${file.name}" isn't a photo this browser can open. Use a JPEG, PNG or WebP picture.`);
     }
   };
 
@@ -134,7 +143,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onFileSelect, disa
                 >
                     <input 
                         type="file" 
-                        accept="image/jpeg, image/png"
+                        accept="image/jpeg, image/png, image/webp"
                         ref={fileInputRef}
                         onChange={(e) => handleFileChange(e.target.files)}
                         className="hidden" 
@@ -144,10 +153,11 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onFileSelect, disa
                         <UploadIcon className="w-12 h-12 mb-3 text-slate-400" />
                         <p className="text-base font-semibold text-slate-700">Drag & drop an image</p>
                         <p className="text-sm">or click to select a file</p>
-                        <p className="text-xs mt-2 text-slate-400">PNG or JPG</p>
+                        <p className="text-xs mt-2 text-slate-600">JPEG, PNG or WebP</p>
                     </div>
                 </div>
             )}
+            {mode === 'upload' && fileError && <ErrorText title="Can't open this file" className="mt-3 text-sm">{fileError}</ErrorText>}
             {mode === 'camera' && (
                  <div className="light h-full flex flex-col items-center justify-center bg-black rounded-lg overflow-hidden">
                     {cameraError ? (

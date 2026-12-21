@@ -99,3 +99,15 @@ test('three.js and the globe load only on the Globe screen', async ({ page }) =>
   await page.goto('/explore');
   await expect.poll(() => globe.length).toBeGreaterThan(0);
 });
+
+test('a file that is not a picture gets a clear message, with an icon, before any analysis', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  for (const path of ['/area-scan', '/prescription']) {
+    await page.goto(path);
+    await page.locator('input[type=file]').setInputFiles({ name: 'notes.txt', mimeType: 'image/jpeg', buffer: Buffer.from('not an image') });
+    await expect(page.getByRole('alert')).toContainText("isn't a photo this browser can open");
+    await expect(page.getByRole('alert').locator('svg')).toHaveCount(1);
+  }
+  expect(errors).toEqual([]);
+});
