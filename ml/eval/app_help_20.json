@@ -1,0 +1,22 @@
+{"note": "20 questions about GeoSick itself (not health), written 2026-12-21 for the QA run before any scoring. Each item passes if the reply opens one of `pages`, or speaks text matching `answer` (case-insensitive regex). Facts checked against README.md and the code, not against the assistant's replies.", "items": [
+{"text": "does geosick work offline?", "answer": "offline|internet", "pages": []},
+{"text": "are my photos uploaded to a server?", "answer": "not uploaded|on (this|your) device", "pages": []},
+{"text": "do i need to make an account", "answer": "no accounts", "pages": []},
+{"text": "how do i delete everything geosick saved", "answer": "your data", "pages": ["data"]},
+{"text": "how accurate is the area scan", "answer": "86|87|%", "pages": ["about"]},
+{"text": "which languages can you understand", "answer": "english", "pages": []},
+{"text": "how do i report a bug in the app", "answer": "github\\.com/nikshith-nooka/GeoSick--AI/issues", "pages": ["contact"]},
+{"text": "is geosick free to use", "answer": "free", "pages": []},
+{"text": "who built geosick", "answer": "nikshith|hackathon", "pages": ["about"]},
+{"text": "can the prescription reader read real doctor handwriting", "answer": "synthetic|handwriting", "pages": []},
+{"text": "where does the weather and air quality data come from", "answer": "open-meteo", "pages": []},
+{"text": "can geosick diagnose my illness", "answer": "not (a )?diagnos|does not diagnose|doctor", "pages": []},
+{"text": "where do the outbreak alerts come from", "answer": "who", "pages": []},
+{"text": "does the app track my location", "answer": "location", "pages": []},
+{"text": "what can you do", "answer": "area scan", "pages": []},
+{"text": "how can i download a copy of my data", "answer": "your data", "pages": ["data"]},
+{"text": "are you chatgpt or some ai chatbot", "answer": "language model|does not generate|written answers", "pages": []},
+{"text": "how does the area scan work", "answer": "photo|on your device", "pages": ["image-analysis", "about"]},
+{"text": "where is my water log saved", "answer": "this browser", "pages": []},
+{"text": "is there an api key or login needed to use this", "answer": "no (accounts|api key|key)", "pages": []}
+]}
