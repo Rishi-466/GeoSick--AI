@@ -27,5 +27,35 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      - run: npx vitest run --coverage --coverage.include='services/**' --coverage.reporter=text-summary --coverage.reporter=json-summary --reporter=default --reporter=junit --outputFile.junit=reports/unit.xml
       - run: npm run build
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-junit-and-coverage
+          path: |
+            reports/
+            coverage/coverage-summary.json
+
+  # Browser checks in the same image the visual baselines were made in, so screenshots compare like for like.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: npm run build && node cloudflare/prepare.mjs
+      - run: npx playwright test --reporter=list,junit
+        env:
+          HOME: /root
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: reports/e2e.xml
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-junit-and-results
+          path: |
+            reports/
+            test-results/
