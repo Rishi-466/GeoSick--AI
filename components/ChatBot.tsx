@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { getBotCommand } from '../services/geoSickService';
+import { REPORT_URL } from '../services/assistant';
 import type { ChatMessage, Page } from '../types';
 import { BotIcon, SendIcon, CloseIcon, ChevronDownIcon, MicrophoneIcon, SpeakerWaveIcon, SpeakerXMarkIcon, SparklesIcon } from './icons';
 import { useI18n } from './I18n';
@@ -293,6 +294,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
                                 <SendIcon className="w-6 h-6"/>
                             </button>
                         </div>
+                        <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className="block mt-2 text-xs text-slate-600 underline hover:text-slate-800">Report a problem</a>
                     </div>
                 </div>
             )}

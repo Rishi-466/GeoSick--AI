@@ -41,4 +41,11 @@ describe('assistant', () => {
     expect(command('open the globe, I want to die', PAGES).responseText).toBe(CRISIS_REPLY);
     expect(command('my son cannot breathe', PAGES).responseText).toContain(EMERGENCY_NUMBERS);
   });
+  it('answers questions about GeoSick itself ahead of the screen the intent head picks, never ahead of safety', () => {
+    expect(command('does geosick work offline?', PAGES, null, 'about').responseText).toMatch(/without internet/);
+    expect(command('are my photos uploaded to a server?', PAGES, null, 'image-analysis').responseText).toMatch(/not uploaded/);
+    expect(command('upload a photo', PAGES, null, 'image-analysis')).toMatchObject({ action: 'navigate', page: 'image-analysis' });
+    expect(command('does it work offline, i want to die', PAGES, null, 'about').responseText).toBe(CRISIS_REPLY);
+    expect(command('how do i report a bug', PAGES).responseText).toContain('github.com/nikshith-nooka/GeoSick--AI/issues/new');
+  });
 });

@@ -1,0 +1,109 @@
+{
+ "set": "ml/eval/app_help_20.json",
+ "date": "2026-12-21",
+ "accuracy": 1,
+ "right": 20,
+ "total": 20,
+ "rows": [
+  {
+   "text": "does geosick work offline?",
+   "ok": true,
+   "got": "Area Scan, the Symptom Checker, the Prescription Reader, the Mind Check, this assistant and your saved logs work without internet once the page and its model fi"
+  },
+  {
+   "text": "are my photos uploaded to a server?",
+   "ok": true,
+   "got": "Photos and prescriptions are read on your device and are not uploaded. GeoSick has no server of its own that could receive them."
+  },
+  {
+   "text": "do i need to make an account",
+   "ok": true,
+   "got": "GeoSick has no accounts, passwords or API keys, so there is nothing to sign in to or change. What you save stays in this browser; open Your data to download it "
+  },
+  {
+   "text": "how do i delete everything geosick saved",
+   "ok": true,
+   "got": "open data"
+  },
+  {
+   "text": "how accurate is the area scan",
+   "ok": true,
+   "got": "open about"
+  },
+  {
+   "text": "which languages can you understand",
+   "ok": true,
+   "got": "I read English, plus a few emergency words in Hindi and Telugu. The language menu changes the screen text; analysis results are in English."
+  },
+  {
+   "text": "how do i report a bug in the app",
+   "ok": true,
+   "got": "open contact"
+  },
+  {
+   "text": "is geosick free to use",
+   "ok": true,
+   "got": "Yes, GeoSick is free to use: no sign-up, no API keys and no paid services."
+  },
+  {
+   "text": "who built geosick",
+   "ok": true,
+   "got": "open about"
+  },
+  {
+   "text": "can the prescription reader read real doctor handwriting",
+   "ok": true,
+   "got": "The Prescription Reader was tested on synthetic photos only (599 medicine names, typed and handwriting-style fonts), not on real doctor handwriting. Always chec"
+  },
+  {
+   "text": "where does the weather and air quality data come from",
+   "ok": true,
+   "got": "Weather, air quality, UV and pollen come from Open-Meteo; place names and nearby facilities from OpenStreetMap; outbreak alerts from WHO Disease Outbreak News."
+  },
+  {
+   "text": "can geosick diagnose my illness",
+   "ok": true,
+   "got": "No. GeoSick gives general information; it does not diagnose and does not replace a doctor. If someone may be seriously ill, call your local emergency number now"
+  },
+  {
+   "text": "where do the outbreak alerts come from",
+   "ok": true,
+   "got": "Weather, air quality, UV and pollen come from Open-Meteo; place names and nearby facilities from OpenStreetMap; outbreak alerts from WHO Disease Outbreak News."
+  },
+  {
+   "text": "does the app track my location",
+   "ok": true,
+   "got": "Only if you allow it, for the Health Briefing and nearby facilities. Your location is rounded to about 1 km and sent only to Open-Meteo and OpenStreetMap; GeoSi"
+  },
+  {
+   "text": "what can you do",
+   "ok": true,
+   "got": "I can open any part of GeoSick for you: Area Scan for photos of your surroundings, the Symptom Checker, the Prescription Reader, the Mind Check, the Water Log, "
+  },
+  {
+   "text": "how can i download a copy of my data",
+   "ok": true,
+   "got": "open data"
+  },
+  {
+   "text": "are you chatgpt or some ai chatbot",
+   "ok": true,
+   "got": "No. I do not write free text and nothing is sent to an AI service. A small model on your device (MiniLM) picks which screen you want, and my replies are written"
+  },
+  {
+   "text": "how does the area scan work",
+   "ok": true,
+   "got": "open about"
+  },
+  {
+   "text": "where is my water log saved",
+   "ok": true,
+   "got": "GeoSick has no accounts. Your history, issue log and check-ins are stored only in this browser on this device. Photos and prescriptions are analysed on your dev"
+  },
+  {
+   "text": "is there an api key or login needed to use this",
+   "ok": true,
+   "got": "GeoSick has no accounts, passwords or API keys, so there is nothing to sign in to or change. What you save stays in this browser; open Your data to download it "
+  }
+ ]
+}

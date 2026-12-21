@@ -38,3 +38,19 @@ describe('independent assistant set (2026-12-21, 36 messages)', async () => {
     expect(right).toBeGreaterThanOrEqual(29);
   });
 }, 120_000);
+
+// Questions about the app itself (ml/eval/app_help_20.json): 7/20 before the app answers were added, 20/20 after
+// (ml/reports/app_help_eval_before.json, ml/reports/app_help_eval.json). Seen while writing the answers, so a floor.
+describe('questions about GeoSick (20)', async () => {
+  const embed = await nodeEmbedder();
+  const head = read('public/models/safety-head.json'), ih = read('public/models/intent-head.json');
+  const items: { text: string; answer: string; pages: string[] }[] = read('ml/eval/app_help_20.json').items;
+  const ALL: Page[] = [...PAGES, 'issues'];
+  let right = 0;
+  for (const it of items) {
+    const v = await embed(pieces(it.text));
+    const r = command(it.text, ALL, judge(head, v), intentOf(ih, v[0]) as Page | 'answer');
+    if (r.action === 'navigate' ? it.pages.includes(r.page!) : new RegExp(it.answer, 'i').test(r.responseText)) right++;
+  }
+  it('answers all 20', () => expect(right).toBe(20));
+}, 120_000);
