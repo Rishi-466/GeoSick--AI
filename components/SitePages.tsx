@@ -2,7 +2,7 @@ import { ErrorText } from './ErrorText';
 // Small pages: Privacy, Your data and Not found.
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { deleteAllData } from '../services/accountData';
+import { deleteAllData, downloadAllData } from '../services/accountData';
 import { downloadFeedback, listFeedback } from '../services/feedback';
 import { listIssues } from '../services/issues';
 import { GlobeIcon } from './icons';
@@ -80,6 +80,9 @@ export const DataPage: React.FC = () => {
           <li>"Was this right?" answers after an Area Scan: <span className="font-mono">{answers ?? '…'}</span></li>
           <li>Your language</li>
         </ul>
+        <button onClick={() => downloadAllData()} className="mt-4 mr-2 rounded-md bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200">
+          Download everything (JSON)
+        </button>
         {!!answers && (
           <button onClick={() => downloadFeedback()} className="mt-4 rounded-md bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200">
             Download my Area Scan answers (JSON)

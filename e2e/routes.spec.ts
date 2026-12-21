@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 // Skip the landing animation: it only plays on "/".
@@ -67,4 +68,15 @@ test('menu links change the address', async ({ page, isMobile }) => {
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Privacy' }).click();
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+});
+
+test('Your data downloads everything GeoSick keeps as JSON', async ({ page }) => {
+  await page.goto('/issues');
+  await page.getByLabel('What is the issue?').fill('Open drain');
+  await page.getByLabel('Where is it?').fill('Main road');
+  await page.getByRole('button', { name: 'Save issue' }).click();
+  await page.goto('/your-data');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download everything (JSON)' }).click()]);
+  const data = JSON.parse(readFileSync(await download.path(), 'utf8'));
+  expect(data.storage.geosick_issues[0].what).toBe('Open drain');
 });
