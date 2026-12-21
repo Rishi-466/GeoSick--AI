@@ -208,9 +208,9 @@ export const MentalHealthPage: React.FC<MentalHealthPageProps> = ({ onBack, onAn
                 </div>
             </div>
             
-            <main className="w-full max-w-2xl mx-auto mt-8 flex-grow flex items-center justify-center">
+            <div className="w-full max-w-2xl mx-auto mt-8 flex-grow flex items-center justify-center">
                {renderContent()}
-            </main>
+            </div>
             <p className="w-full max-w-2xl mx-auto mt-6 mb-16 md:mb-0 text-center text-sm text-slate-600 relative z-10"><EmergencyLinks /></p>
         </div>
     );

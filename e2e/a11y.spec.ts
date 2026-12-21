@@ -12,6 +12,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await page.waitForTimeout(800);
       const { violations } = await new AxeBuilder({ page }).analyze();
       const bad = violations.filter(v => v.impact === 'serious' || v.impact === 'critical');
+      expect(await page.locator('main').count()).toBeLessThanOrEqual(1); // one main landmark, never nested
       expect(bad.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
   }

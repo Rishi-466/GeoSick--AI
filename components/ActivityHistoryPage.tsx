@@ -81,7 +81,7 @@ export const ActivityHistoryPage: React.FC<ActivityHistoryPageProps> = ({ histor
             </div>
         </header>
 
-        <main className="w-full max-w-2xl mx-auto">
+        <div className="w-full max-w-2xl mx-auto">
             {history.length > 0 ? (
                 <div className="space-y-4">
                     {history.map(item => (
@@ -113,7 +113,7 @@ export const ActivityHistoryPage: React.FC<ActivityHistoryPageProps> = ({ histor
                     <p className="text-slate-500 mt-2">Your analysis reports will appear here once you use the app's features.</p>
                 </div>
             )}
-        </main>
+        </div>
         
         {selectedItem && <ReportModal item={selectedItem} onClose={() => setSelectedItem(null)} />}
     </div>

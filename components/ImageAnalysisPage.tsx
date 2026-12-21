@@ -79,7 +79,7 @@ export const ImageAnalysisPage: React.FC<ImageAnalysisPageProps> = ({ onBack, on
 
         <Header />
 
-        <main className="w-full max-w-7xl mx-auto mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="w-full max-w-7xl mx-auto mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             <div className="animate-fade-in-up">
                 <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200/80 h-full flex flex-col">
                     <h2 className="text-xl font-bold text-slate-800 mb-4">Upload Area Scan</h2>
@@ -149,7 +149,7 @@ export const ImageAnalysisPage: React.FC<ImageAnalysisPageProps> = ({ onBack, on
                     </div>
                 )}
             </div>
-        </main>
+        </div>
     </div>
   );
 };

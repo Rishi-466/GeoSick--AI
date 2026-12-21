@@ -142,7 +142,7 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
                 </div>
             </div>
             
-            <main className="w-full max-w-3xl mx-auto mt-8">
+            <div className="w-full max-w-3xl mx-auto mt-8">
                  <div className="bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 p-4 mb-6 rounded-r-lg" role="alert">
                     <div className="flex items-center">
                         <HazardIcon className="w-6 h-6 text-yellow-500 mr-3 flex-shrink-0"/>
@@ -229,7 +229,7 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
                      )}
                 </div>
 
-            </main>
+            </div>
          </div>
     );
 };

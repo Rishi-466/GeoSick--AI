@@ -168,7 +168,7 @@ export const WaterLogPage: React.FC<WaterLogPageProps> = ({ onBack }) => {
         </div>
       </header>
 
-      <main className="w-full max-w-3xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="w-full max-w-3xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Left Column: Intake Tracker */}
         <div className="space-y-6">
           <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200/80">
@@ -255,7 +255,7 @@ export const WaterLogPage: React.FC<WaterLogPageProps> = ({ onBack }) => {
             )}
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };

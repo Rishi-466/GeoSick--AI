@@ -164,7 +164,7 @@ export const AlertsPage: React.FC = () => {
 
     return (
         <div className="w-full min-h-screen p-4 sm:p-6 lg:p-8 flex flex-col items-center animate-fade-in bg-slate-50">
-            <main className="w-full max-w-3xl mx-auto">
+            <div className="w-full max-w-3xl mx-auto">
                 <header className="mb-8">
                     <div className="flex items-center gap-3">
                         <BellIcon className="w-10 h-10 text-slate-500" />
@@ -189,7 +189,7 @@ export const AlertsPage: React.FC = () => {
                     </div>
                 </header>
                 {renderAlerts()}
-            </main>
+            </div>
             {selectedAlert && <AlertDetailModal alert={selectedAlert} onClose={() => setSelectedAlert(null)} />}
         </div>
     );

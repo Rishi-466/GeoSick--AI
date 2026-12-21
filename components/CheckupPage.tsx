@@ -181,7 +181,7 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
             <BackButton onClick={onBack}>Back to Report</BackButton>
         </header>
 
-        <main className="flex-grow flex flex-col items-center mt-8">
+        <div className="flex-grow flex flex-col items-center mt-8">
             <div className="text-center">
                 <HeartPulseIcon className="w-16 h-16 mx-auto text-green-500" />
                 <h1 className="text-4xl md:text-5xl font-bold text-slate-800 tracking-tight mt-4">Schedule a Checkup</h1>
@@ -391,7 +391,7 @@ export const CheckupPage: React.FC<CheckupPageProps> = ({ onBack }) => {
                     )}
                 </div>
             </div>
-        </main>
+        </div>
     </div>
   );
 };
