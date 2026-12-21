@@ -1,0 +1,79 @@
+{
+ "model": "onnx-community/whisper-tiny.en (8-bit encoder and merged decoder)",
+ "set": "ml/eval/speech (synthetic voice)",
+ "date": "2026-12-21",
+ "wer": 0.043,
+ "exact_sentences": "9/10",
+ "rows": [
+  {
+   "file": "s1.wav",
+   "ref": "I have had a fever and a sore throat since yesterday.",
+   "heard": "I have had a fever and a sore throat since yesterday.",
+   "word_errors": 0,
+   "seconds": 0.44
+  },
+  {
+   "file": "s2.wav",
+   "ref": "Open the globe.",
+   "heard": "Open the globe.",
+   "word_errors": 0,
+   "seconds": 0.31
+  },
+  {
+   "file": "s3.wav",
+   "ref": "My child has a cough and a runny nose.",
+   "heard": "My child has a cough and a runny nose.",
+   "word_errors": 0,
+   "seconds": 0.34
+  },
+  {
+   "file": "s4.wav",
+   "ref": "Read my prescription please.",
+   "heard": "Read my prescription please.",
+   "word_errors": 0,
+   "seconds": 0.32
+  },
+  {
+   "file": "s5.wav",
+   "ref": "Is the air quality safe for a morning run today?",
+   "heard": "Is the air quality safe for a morning run today?",
+   "word_errors": 0,
+   "seconds": 0.44
+  },
+  {
+   "file": "s6.wav",
+   "ref": "I feel dizzy and my stomach hurts.",
+   "heard": "I feel dizzy and my stomach hurts.",
+   "word_errors": 0,
+   "seconds": 0.31
+  },
+  {
+   "file": "s7.wav",
+   "ref": "How much water should I drink in hot weather?",
+   "heard": "How much water should I drink in hot weather?",
+   "word_errors": 0,
+   "seconds": 0.4
+  },
+  {
+   "file": "s8.wav",
+   "ref": "Show my past reports.",
+   "heard": "Show my past reports.",
+   "word_errors": 0,
+   "seconds": 0.25
+  },
+  {
+   "file": "s9.wav",
+   "ref": "There is standing water near the park gate.",
+   "heard": "their astounding water near the park gate.",
+   "word_errors": 3,
+   "seconds": 0.35
+  },
+  {
+   "file": "s10.wav",
+   "ref": "Does GeoSick work offline?",
+   "heard": "Does GeoSick work offline?",
+   "word_errors": 0,
+   "seconds": 0.27
+  }
+ ]
+}

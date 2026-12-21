@@ -1,0 +1,13 @@
+{"note": "10 sentences spoken by the macOS text-to-speech voice Samantha (`say -v Samantha`), 16 kHz mono WAV. A synthetic voice: clearer than a person in a noisy room, so this is a smoke test of the on-device speech model, not a measure of real-world accuracy.",
+ "items": [
+  {"file": "s1.wav", "text": "I have had a fever and a sore throat since yesterday."},
+  {"file": "s2.wav", "text": "Open the globe."},
+  {"file": "s3.wav", "text": "My child has a cough and a runny nose."},
+  {"file": "s4.wav", "text": "Read my prescription please."},
+  {"file": "s5.wav", "text": "Is the air quality safe for a morning run today?"},
+  {"file": "s6.wav", "text": "I feel dizzy and my stomach hurts."},
+  {"file": "s7.wav", "text": "How much water should I drink in hot weather?"},
+  {"file": "s8.wav", "text": "Show my past reports."},
+  {"file": "s9.wav", "text": "There is standing water near the park gate."},
+  {"file": "s10.wav", "text": "Does GeoSick work offline?"}
+ ]}

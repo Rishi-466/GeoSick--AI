@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { getBotCommand } from '../services/geoSickService';
 import { REPORT_URL } from '../services/assistant';
 import type { ChatMessage, Page } from '../types';
-import { BotIcon, SendIcon, CloseIcon, ChevronDownIcon, MicrophoneIcon, SpeakerWaveIcon, SpeakerXMarkIcon, SparklesIcon } from './icons';
+import { BotIcon, SendIcon, CloseIcon, ChevronDownIcon, SpeakerWaveIcon, SpeakerXMarkIcon, SparklesIcon } from './icons';
+import { VoiceButton } from './VoiceButton';
 import { useI18n } from './I18n';
 import { supportedLanguages } from '../data/translations';
 import { LanguageSelector } from './LanguageSelector';
@@ -10,21 +11,6 @@ import { LanguageSelector } from './LanguageSelector';
 interface ChatBotProps {
     onNavigate: (page: Page) => void;
 }
-
-// Manually defining SpeechRecognition for browsers that support it to resolve TypeScript error.
-interface SpeechRecognition {
-  continuous: boolean;
-  interimResults: boolean;
-  lang: string;
-  onresult: (event: any) => void;
-  onerror: (event: any) => void;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-}
-
-// For cross-browser compatibility
-const SpeechRecognitionAPI = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
 export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -34,9 +20,6 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const { language: selectedLanguage, t } = useI18n();
     
-    const [isListening, setIsListening] = useState(false);
-    const recognitionRef = useRef<SpeechRecognition | null>(null);
-    const isSpeechSupported = !!SpeechRecognitionAPI;
 
     const [isMuted, setIsMuted] = useState(false);
     const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -53,6 +36,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
     
     useEffect(() => {
         // This effect is for loading voices for TTS
+        if (!('speechSynthesis' in window)) { setIsVoiceAvailable(false); return; }
         const loadVoices = () => {
             const availableVoices = window.speechSynthesis.getVoices();
 
@@ -104,47 +88,6 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
         setTimeout(() => window.speechSynthesis.speak(utterance), 100);
     };
 
-    useEffect(() => {
-        if (!isSpeechSupported) return;
-
-        if (recognitionRef.current) {
-            recognitionRef.current.onresult = null;
-            recognitionRef.current.onend = null;
-            recognitionRef.current.onerror = null;
-            recognitionRef.current.stop();
-        }
-
-        const recognition = new SpeechRecognitionAPI();
-        recognition.continuous = true;
-        recognition.interimResults = true; 
-        recognition.lang = selectedLanguage;
-
-        recognition.onresult = (event: any) => {
-            let fullTranscript = '';
-            for (let i = 0; i < event.results.length; i++) {
-                fullTranscript += event.results[i][0].transcript;
-            }
-            setInput(fullTranscript);
-        };
-
-        recognition.onerror = (event: any) => {
-            console.error("Speech recognition error:", event.error);
-            setIsListening(false);
-        };
-        
-        recognition.onend = () => setIsListening(false);
-        
-        recognitionRef.current = recognition;
-
-        return () => {
-            if (recognitionRef.current) {
-                recognitionRef.current.onend = null;
-                recognitionRef.current.stop();
-            }
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        };
-    }, [isSpeechSupported, selectedLanguage]);
-
     useLayoutEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages]);
@@ -154,9 +97,6 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
         
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-        if (isListening && recognitionRef.current) {
-            recognitionRef.current.stop();
-        }
 
         const userMessageText = input;
         const userMessage: ChatMessage = { id: Date.now().toString(), role: 'user', text: userMessageText };
@@ -192,22 +132,6 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
         }
     };
 
-    const handleToggleListening = () => {
-        if (!recognitionRef.current) return;
-        if (isListening) {
-            recognitionRef.current.stop();
-        } else {
-            setInput('');
-            try {
-                recognitionRef.current.start();
-                setIsListening(true);
-            } catch (e) {
-                console.error("Could not start recognition:", e);
-                setIsListening(false);
-            }
-        }
-    };
-
     return (
         <>
             <button
@@ -240,6 +164,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
                         </div>
                     </header>
 
+                    {!isVoiceAvailable && <p className="px-3 py-1.5 text-xs text-slate-700 border-b border-slate-200">{t('voice_not_available')}. Replies are shown as text only.</p>}
                     <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50" role="log" aria-live="polite">
                         {messages.map((msg) => (
                             <div key={msg.id} className={`flex items-end gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
@@ -267,30 +192,16 @@ export const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                                placeholder={isListening ? t('chatbot_placeholder_listening') : t('chatbot_placeholder_ask')}
+                                placeholder={t('chatbot_placeholder_ask')}
                                 className="flex-1 bg-transparent py-2 px-3 text-slate-800 placeholder-slate-400 focus:outline-none"
                                 disabled={isLoading}
                             />
-                            {isSpeechSupported ? (
-                                <button
-                                    onClick={handleToggleListening}
-                                    disabled={isLoading}
-                                    className={`p-2 transition-colors ${
-                                        isListening ? 'text-red-500 animate-pulse' : 'text-slate-500 hover:text-slate-700'
-                                    }`}
-                                    aria-label={isListening ? 'Stop listening' : 'Start listening'}
-                                >
-                                    <MicrophoneIcon className="w-6 h-6" />
-                                </button>
-                            ) : (
-                                 <button
-                                    className="p-2 text-slate-400 cursor-not-allowed"
-                                    title="Voice input is not supported by your browser."
-                                    disabled
-                                >
-                                    <MicrophoneIcon className="w-6 h-6" />
-                                </button>
-                            )}
+                            <VoiceButton
+                                onText={text => setInput(prev => (prev ? `${prev} ${text}` : text))}
+                                onError={text => setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text }])}
+                                disabled={isLoading}
+                                className="p-2 rounded-full"
+                            />
                             <button onClick={handleSend} aria-label="Send" disabled={isLoading || !input} className="p-2 text-blue-500 disabled:text-slate-400 hover:text-blue-600 transition-colors">
                                 <SendIcon className="w-6 h-6"/>
                             </button>

@@ -6,6 +6,7 @@
 |---|---|---|
 | Photo features: DINOv2-small, 8-bit ONNX | `onnx-community/dinov2-small`, from `facebook/dinov2-small` | Apache-2.0 |
 | Sentence meaning: all-MiniLM-L6-v2, 8-bit ONNX | `Xenova/all-MiniLM-L6-v2`, from sentence-transformers | Apache-2.0 |
+| Voice typing: Whisper tiny.en, 8-bit ONNX | `onnx-community/whisper-tiny.en`, from `openai/whisper-tiny.en` | Apache-2.0 (ONNX conversion); original weights MIT |
 | Text reading: tesseract.js 7 and English data | `tesseract.js`, `tesseract.js-core`, `@tesseract.js-data/eng` | Apache-2.0 |
 
 ## Data

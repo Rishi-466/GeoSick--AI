@@ -1,6 +1,7 @@
 import { ErrorText } from './ErrorText';
-import React, { useState, useEffect, useRef } from 'react';
-import { StethoscopeIcon, SendIcon, HazardIcon, MicrophoneIcon } from './icons';
+import React, { useState, useEffect } from 'react';
+import { StethoscopeIcon, SendIcon, HazardIcon } from './icons';
+import { VoiceButton } from './VoiceButton';
 import { analyzeSymptoms } from '../services/geoSickService';
 import { tooShort } from '../services/symptoms';
 import type { SymptomAnalysisResult, ActivityLogItem } from '../types';
@@ -16,89 +17,12 @@ interface SymptomCheckerPageProps {
   onAnalysisComplete: (item: Omit<ActivityLogItem, 'id' | 'timestamp'>) => void;
 }
 
-// Manually defining SpeechRecognition for browsers that support it
-interface SpeechRecognition {
-  continuous: boolean;
-  interimResults: boolean;
-  lang: string;
-  onresult: (event: any) => void;
-  onerror: (event: any) => void;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-}
-
-const SpeechRecognitionAPI = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-
 export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, onAnalysisComplete }) => {
     const [symptoms, setSymptoms] = useState('');
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [result, setResult] = useState<SymptomAnalysisResult | null>(null);
     const [error, setError] = useState<string | null>(null);
     const { language: selectedLanguage, t } = useI18n();
-
-    // Voice input state
-    const [isListening, setIsListening] = useState(false);
-    const recognitionRef = useRef<SpeechRecognition | null>(null);
-    const isSpeechSupported = !!SpeechRecognitionAPI;
-    
-
-    // Setup speech recognition
-    useEffect(() => {
-        if (!isSpeechSupported) return;
-
-        if (recognitionRef.current) {
-            recognitionRef.current.onresult = null;
-            recognitionRef.current.onend = null;
-            recognitionRef.current.onerror = null;
-            recognitionRef.current.stop();
-        }
-
-        const recognition = new SpeechRecognitionAPI();
-        recognition.continuous = true; // Listen until manually stopped
-        recognition.interimResults = true;
-        recognition.lang = selectedLanguage;
-
-        recognition.onresult = (event: any) => {
-            let fullTranscript = '';
-            for (let i = 0; i < event.results.length; i++) {
-                fullTranscript += event.results[i][0].transcript;
-            }
-            setSymptoms(fullTranscript);
-        };
-
-        recognition.onerror = (event: any) => {
-            console.error("Speech recognition error:", event.error);
-            setIsListening(false);
-        };
-        
-        recognition.onend = () => setIsListening(false);
-        
-        recognitionRef.current = recognition;
-
-        return () => {
-            if (recognitionRef.current) {
-                recognitionRef.current.onend = null;
-                recognitionRef.current.stop();
-            }
-        };
-    }, [isSpeechSupported, selectedLanguage]);
-
-    const handleToggleListening = () => {
-        if (!recognitionRef.current) return;
-        if (isListening) {
-            recognitionRef.current.stop();
-        } else {
-            setSymptoms(''); // Clear previous text before starting
-            try {
-                recognitionRef.current.start();
-                setIsListening(true);
-            } catch (e) {
-                console.error("Could not start recognition:", e);
-                setIsListening(false);
-            }
-        }
-    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -172,31 +96,15 @@ export const SymptomCheckerPage: React.FC<SymptomCheckerPageProps> = ({ onBack, 
                                 value={symptoms}
                                 onChange={(e) => setSymptoms(e.target.value)}
                                 className="w-full p-3 bg-slate-50 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition pr-12"
-                                placeholder={isListening ? t('symptom_placeholder_listening') : t('symptom_placeholder_example')}
+                                placeholder={t('symptom_placeholder_example')}
                                 disabled={status === 'loading'}
                             />
-                            {isSpeechSupported ? (
-                                <button
-                                    type="button"
-                                    onClick={handleToggleListening}
-                                    disabled={status === 'loading'}
-                                    className={`absolute top-3 right-3 p-2 rounded-full transition-colors ${
-                                        isListening ? 'text-red-500 bg-red-100 animate-pulse' : 'text-slate-500 hover:bg-slate-200'
-                                    }`}
-                                    aria-label={isListening ? 'Stop listening' : 'Start listening'}
-                                >
-                                    <MicrophoneIcon className="w-6 h-6" />
-                                </button>
-                            ) : (
-                                <button
-                                    type="button"
-                                    className="absolute top-3 right-3 p-2 text-slate-400 cursor-not-allowed"
-                                    title="Voice input is not supported by your browser."
-                                    disabled
-                                >
-                                    <MicrophoneIcon className="w-6 h-6" />
-                                </button>
-                            )}
+                            <VoiceButton
+                                onText={text => setSymptoms(prev => (prev ? `${prev} ${text}` : text))}
+                                onError={setError}
+                                disabled={status === 'loading'}
+                                className="absolute top-3 right-3 p-2 rounded-full"
+                            />
                         </div>
                          {error && status === 'idle' && <ErrorText className="text-sm mt-2">{error}</ErrorText>}
                         <button
