@@ -22,9 +22,25 @@ import { I18nProvider } from './components/I18n';
 import { PATHS, titleOf } from './services/pages';
 import type { ActivityLogItem } from './types';
 import { LoadingSpinner } from './components/LoadingSpinner';
+import { ErrorText } from './components/ErrorText';
 
 // The globe brings three.js (about 1.7 MB); only the Globe screen needs it, so it loads when that screen opens.
 const GlobePage = lazy(() => import('./components/GlobePage').then(m => ({ default: m.GlobePage })));
+
+/** If the Globe's code can't be downloaded (usually: offline before it was ever opened), say so and offer a retry. */
+class GlobeLoadError extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="mx-auto max-w-xl p-8">
+        <ErrorText title="The Globe needs internet">It couldn't be loaded. Check your connection and try again; the other screens still work offline.</ErrorText>
+        <button onClick={() => location.reload()} className="mt-4 rounded-md bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700">Retry</button>
+      </div>
+    );
+  }
+}
 
 const ACTIVITY_HISTORY_KEY = 'geosick_activity_history';
 
@@ -116,7 +132,7 @@ function AppRoutes() {
         <Route path={PATHS['activity-history']} element={<ActivityHistoryPage history={history} onBack={dash} />} />
         <Route path={PATHS['water-log']} element={<WaterLogPage onBack={dash} />} />
         <Route path={PATHS.issues} element={<IssueLogPage />} />
-        <Route path={PATHS.explore} element={<Suspense fallback={<LoadingSpinner />}><GlobePage onBack={dash} /></Suspense>} />
+        <Route path={PATHS.explore} element={<GlobeLoadError><Suspense fallback={<LoadingSpinner />}><GlobePage onBack={dash} /></Suspense></GlobeLoadError>} />
         <Route path={PATHS.about} element={<AboutPage />} />
         <Route path={PATHS.privacy} element={<PrivacyPage />} />
         <Route path={PATHS.contact} element={<ContactPage />} />

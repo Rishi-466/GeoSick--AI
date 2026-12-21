@@ -19,3 +19,13 @@ test('the Symptom Checker works after going offline and reloading', async ({ pag
   await page.goto('/no-such-page'); // any address opens the app offline
   await expect(page.getByRole('heading', { name: "There's nothing on this page" })).toBeVisible();
 });
+
+test('offline, the Globe says it needs internet and offers a retry instead of a blank page', async ({ page, context }) => {
+  await page.goto('/dashboard');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await context.setOffline(true);
+  await page.goto('/explore');
+  await expect(page.getByRole('alert')).toContainText('The Globe needs internet');
+  await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
+});
