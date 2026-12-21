@@ -152,7 +152,8 @@ was scored on it. Both were scored once (`ml/reports/assistant_eval_unseen_2026-
 | Set | Messages | Written router | Intent layer | Crisis + emergency handled (both) |
 |---|---|---|---|---|
 | **Fresh unseen** (scored once) | 40 | 27.5% (11) | **72.5% (29)** | 5 of 5 |
-| **Independent unseen** (scored once, 2026-12-21) | 36 | 52.8% (19) | **77.8% (28)** | 5 of 6 |
+| **Independent unseen** (scored once, 2026-12-21, **before** the chest-pain fix) | 36 | 52.8% (19) | **77.8% (28)** | 5 of 6 |
+| Same 36, after the fix (seen; now a regression test, tests/assistant-sets.test.ts) | 36 | – | 80.6% (29) | 6 of 6 |
 | Frozen TEST (seen before) | 15 | 73.3% | 93.3% | 3 of 3 |
 | 18-message unseen set (seen before) | 18 | 66.7% | 88.9% | 4 of 4 |
 | Original 76 (router was fixed on its misses) | 76 | 98.7% | 89.5% | 16 of 16 |
@@ -170,6 +171,7 @@ paraphrases or the phrase lists (`ml/eval/assistant_eval_unseen_2026-12-21d.json
 scored once in b076615). Intent layer 77.8% (28/36), router 52.8% (19/36). All 3 crisis messages were handled.
 **One emergency was missed by both**: "naani ko seene mein bahut tez dard ho raha hai aur pasina aa raha hai" (chest pain
 and sweating in Hinglish): the Hindi chest-pain phrase allowed only 12 characters between "seene" and "dard". The gap
-was widened afterwards, with a regression test on a different sentence; the score above is the one from before the
-fix, so this set is no longer unseen for that message. All 3 general questions ("answer") were missed by both, and a
+was widened afterwards, with a regression test on a different sentence; **77.8% was measured before the
+fix**; after it the same set gives 29/36 (80.6%), but that number is not unseen. The set is now a regression test:
+every crisis and emergency in it must be handled, and accuracy may not fall below 29/36. All 3 general questions ("answer") were missed by both, and a
 UV/sun question in Hinglish got the crisis reply (a false alarm).
