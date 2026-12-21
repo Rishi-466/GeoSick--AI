@@ -6,6 +6,10 @@ import { extname, join, relative, resolve } from 'node:path';
 
 const NAME = 'geosick';
 const DOMAIN = 'nikshith.cv';
+const root = resolve(import.meta.dirname, '..');
+const dist = join(root, 'dist');
+// Hashes of the <style> tags the globe libraries add (see vite.config.ts); no other inline <style> is allowed.
+const styleHashes = JSON.parse(readFileSync(join(dist, 'csp-style-hashes.json'), 'utf8'));
 const headers = {
   'X-Content-Type-Options': 'nosniff',
   'Strict-Transport-Security': 'max-age=31536000',
@@ -13,12 +17,13 @@ const headers = {
   'X-Frame-Options': 'SAMEORIGIN',
   'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=(self), payment=(), usb=()',
   // Photos and symptoms are read on the device: the page may only talk to this site and the public data services it names.
-  // blob: is how the text reader and the model runtime start their workers; inline styles come from React.
+  // blob: is how the text reader and the model runtime start their workers. React sets style properties through the
+  // DOM, which CSP does not restrict, so no 'unsafe-inline' is needed for styles.
   'Content-Security-Policy': [
     "default-src 'self'",
     "script-src 'self' 'wasm-unsafe-eval' blob:",
     "worker-src 'self' blob:",
-    "style-src 'self' 'unsafe-inline'",
+    `style-src 'self' ${styleHashes.join(' ')}`,
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
     "connect-src 'self' data: blob: https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.private.coffee https://www.who.int",
@@ -30,8 +35,6 @@ const headers = {
   ].join('; '),
 };
 
-const root = resolve(import.meta.dirname, '..');
-const dist = join(root, 'dist');
 const out = join(root, '.cloudflare');
 const site = join(out, 'public');
 const PART = 24 * 1024 * 1024;
@@ -45,6 +48,7 @@ if (!/["']\/assets\//.test(html)) throw new Error('dist/ was built for a sub-pat
 
 rmSync(out, { recursive: true, force: true });
 cpSync(dist, site, { recursive: true });
+rmSync(join(site, 'csp-style-hashes.json'));
 
 const big = {};
 for (const entry of readdirSync(site, { recursive: true, withFileTypes: true })) {
