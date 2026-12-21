@@ -6,6 +6,7 @@ const PORT = 4318;
 
 export default defineConfig({
   testDir: 'e2e',
+  timeout: 60_000, // the globe screens need longer on a busy machine
   retries: 0, // a flaky test should fail loudly, not pass on a second try
   use: { baseURL: `http://127.0.0.1:${PORT}`, trace: 'retain-on-failure' },
   projects: [

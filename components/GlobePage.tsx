@@ -198,7 +198,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               className="w-full pl-4 pr-12 py-3 bg-white/80 backdrop-blur-md border border-slate-300/50 rounded-full shadow-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400"
               disabled={isSearching}
             />
-            <button type="submit" className="absolute top-1/2 right-2 -translate-y-1/2 p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600">
+            <button type="submit" aria-label="Search" className="absolute top-1/2 right-2 -translate-y-1/2 p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600">
               {isSearching ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> : <MagnifyingGlassIcon className="w-5 h-5" />}
             </button>
           </form>
