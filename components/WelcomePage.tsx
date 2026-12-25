@@ -213,7 +213,7 @@ export const WelcomePage: React.FC<{
                                     title="Area Scan" 
                                     desc="Check a photo of your surroundings for visible health hazards." 
                                     icon={<ScanIcon className="w-6 h-6" />}
-                                    imageUrl="/images/scan-card.jpg"
+                                    imageUrl="/images/scan-card.webp"
                                     colorClass="from-blue-500 to-cyan-500"
                                     onClick={onAnalyze}
                                 />
@@ -221,7 +221,7 @@ export const WelcomePage: React.FC<{
                                     title="Symptom Check" 
                                     desc="Describe how you feel and get cautious guidance on next steps." 
                                     icon={<StethoscopeIcon className="w-6 h-6" />}
-                                    imageUrl="/images/symptom-card.jpg"
+                                    imageUrl="/images/symptom-card.webp"
                                     colorClass="from-teal-500 to-emerald-500"
                                     onClick={onCheckSymptoms}
                                 />
@@ -229,7 +229,7 @@ export const WelcomePage: React.FC<{
                                     title="Script Reader" 
                                     desc="Read the medicine names on a prescription photo." 
                                     icon={<DocumentChartBarIcon className="w-6 h-6" />}
-                                    imageUrl="/images/script-card.jpg"
+                                    imageUrl="/images/script-card.webp"
                                     colorClass="from-orange-500 to-rose-500"
                                     onClick={onAnalyzePrescription}
                                 />
