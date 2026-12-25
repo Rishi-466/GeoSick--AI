@@ -156,7 +156,7 @@ export const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             ref={globeEl}
             width={globeDimensions.width}
             height={globeDimensions.height}
-            globeImageUrl="/textures/earth-blue-marble.jpg"
+            globeImageUrl="/textures/earth-blue-marble.webp"
             backgroundImageUrl="/textures/night-sky.png"
             onGlobeClick={handleGlobeClick}
             atmosphereColor="lightblue"
