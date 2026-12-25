@@ -111,3 +111,28 @@ test('a file that is not a picture gets a clear message, with an icon, before an
   }
   expect(errors).toEqual([]);
 });
+
+test('the dashboard asks for location only when the visitor presses the button', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).geoCalls = 0;
+    navigator.geolocation.getCurrentPosition = (_ok, fail) => { (window as any).geoCalls++; fail?.({ code: 1, message: 'denied' } as GeolocationPositionError); };
+  });
+  await page.goto('/dashboard');
+  const button = page.getByRole('button', { name: 'Use my location' });
+  await expect(button).toBeVisible();
+  expect(await page.evaluate(() => (window as any).geoCalls)).toBe(0);
+  await button.click();
+  expect(await page.evaluate(() => (window as any).geoCalls)).toBe(1);
+  await expect(page.getByText('Allow location access to see live weather')).toBeVisible();
+});
+
+test('the dashboard loads live conditions straight away once location is allowed', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await page.addInitScript(() => {
+    (window as any).geoCalls = 0;
+    navigator.geolocation.getCurrentPosition = () => { (window as any).geoCalls++; };
+  });
+  await page.goto('/dashboard');
+  await expect.poll(() => page.evaluate(() => (window as any).geoCalls)).toBe(1);
+  await expect(page.getByRole('button', { name: 'Use my location' })).toHaveCount(0);
+});

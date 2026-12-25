@@ -80,11 +80,13 @@ export const WelcomePage: React.FC<{
     const navigate = useNavigate();
     const [forecast, setForecast] = useState<HealthForecastData | null>(null);
     const [forecastNote, setForecastNote] = useState('Checking live weather and air quality for your location...');
+    const [askLocation, setAskLocation] = useState(false);
     const [waterLog, setWaterLog] = useState<WaterLogEntry[]>([]);
     const { t, language } = useI18n();
 
-    // Load Data
-    useEffect(() => {
+    const locate = () => {
+        setAskLocation(false);
+        setForecastNote('Checking live weather and air quality for your location...');
         navigator.geolocation.getCurrentPosition(
             async (pos) => {
                 try {
@@ -95,12 +97,27 @@ export const WelcomePage: React.FC<{
             },
             () => setForecastNote('Allow location access to see live weather and air quality where you are.')
         );
+    };
+
+    // Load Data. Location is fetched straight away only if it was already allowed; otherwise the visitor asks for it
+    // with a button, so the browser's permission prompt never appears unprompted on page load.
+    useEffect(() => {
+        let live = true;
+        (navigator.permissions?.query({ name: 'geolocation' }) ?? Promise.reject())
+            .then(p => p.state === 'granted')
+            .catch(() => false)
+            .then(granted => {
+                if (!live) return;
+                if (granted) locate();
+                else { setAskLocation(true); setForecastNote('See live weather and air quality where you are.'); }
+            });
 
         const storedWater = localStorage.getItem(WATER_LOG_TODAY_KEY);
         if (storedWater) {
             const today = new Date().toDateString();
             setWaterLog(JSON.parse(storedWater).filter((e: any) => new Date(e.timestamp).toDateString() === today));
         }
+        return () => { live = false; };
     }, [language]);
 
     const totalIntake = useMemo(() => waterLog.reduce((sum, e) => sum + e.amount, 0), [waterLog]);
@@ -159,6 +176,11 @@ export const WelcomePage: React.FC<{
                                     <p className="text-slate-600 font-medium leading-relaxed">
                                         {forecast?.summary || forecastNote}
                                     </p>
+                                    {askLocation && !forecast && (
+                                        <button onClick={locate} className="mr-3 border border-blue-600 text-blue-700 font-black py-3 px-8 rounded-2xl text-sm transition-all hover:bg-blue-50 active:scale-95">
+                                            Use my location
+                                        </button>
+                                    )}
                                     <button 
                                         onClick={() => navigate('/briefing')}
                                         className="bg-blue-600 text-white font-black py-3 px-8 rounded-2xl text-sm transition-all hover:bg-blue-700 active:scale-95"
