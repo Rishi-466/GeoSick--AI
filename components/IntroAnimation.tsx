@@ -7,7 +7,9 @@ interface IntroAnimationProps {
 type AnimationStage = 'initial' | 'chaos' | 'conductor' | 'creation' | 'resonance' | 'legacy' | 'fading';
 
 const earthTextureUrl = "/textures/earth-dark.jpg";
-const cloudTextureUrl = "/textures/clouds.png";
+// Clouds are pre-flattened onto black: under mix-blend-mode screen black is a no-op, so no alpha channel is needed
+// (1.3 MB PNG -> 100 KB WebP, sized for the 384 px intro globe at 2x).
+const cloudTextureUrl = "/textures/clouds.webp";
 const starfieldBg = "radial-gradient(ellipse at center, rgba(10, 15, 30, 1) 0%, rgba(5, 8, 15, 1) 100%)";
 
 const ChaosParticle: React.FC<{ style: React.CSSProperties }> = ({ style }) => (
