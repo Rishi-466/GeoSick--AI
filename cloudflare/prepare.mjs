@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { extname, join, relative, resolve } from 'node:path';
 
 const NAME = 'geosick';
-const DOMAIN = 'nikshith.cv';
+const DOMAIN = 'rishikas.cv';
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 // Hashes of the <style> tags the globe libraries add (see vite.config.ts); no other inline <style> is allowed.
@@ -76,7 +76,7 @@ writeFileSync(join(out, 'headers.json'), JSON.stringify(headers));
 cpSync(join(import.meta.dirname, 'worker.js'), join(out, 'worker.js'));
 cpSync(join(import.meta.dirname, 'routes.js'), join(out, 'routes.js'));
 writeFileSync(join(out, 'wrangler.json'), JSON.stringify({
-  name: `nikshith-${NAME}`,
+  name: `${NAME}-rishikas`,
   main: 'worker.js',
   compatibility_date: '2026-12-01',
   workers_dev: true,

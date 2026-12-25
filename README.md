@@ -111,7 +111,7 @@ Every screen has its own address (`/dashboard`, `/area-scan`, `/prescription`, `
 
 ### Deploy
 
-The live site is a Cloudflare Workers static site. `npm run deploy` publishes it and needs the owner's Cloudflare login; pushing to GitHub does not publish anything. Details: [cloudflare/README.md](cloudflare/README.md). To look at that build locally without publishing:
+This fork deploys to [geosick.rishikas.cv](https://geosick.rishikas.cv) as the Worker `geosick-rishikas`. The live site is a Cloudflare Workers static site. `npm run deploy` publishes it and needs the owner's Cloudflare login; pushing to GitHub does not publish anything. Details: [cloudflare/README.md](cloudflare/README.md). To look at that build locally without publishing:
 
 ```bash
 npm run build && node cloudflare/prepare.mjs
