@@ -2,7 +2,7 @@ import React from 'react';
 
 export const VideoBackground: React.FC = () => {
   // High-quality medical image matching the nurse/patient theme
-  const imageUrl = "/images/home-hero.jpg";
+  const imageUrl = "/images/home-hero.webp"; // 143 KB; the JPEG was 325 KB
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden bg-white">
