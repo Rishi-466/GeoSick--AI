@@ -82,7 +82,7 @@ writeFileSync(join(out, 'wrangler.json'), JSON.stringify({
   workers_dev: true,
   preview_urls: false,
   send_metrics: false,
-  routes: [{ pattern: `${NAME}.${DOMAIN}/*`, zone_name: DOMAIN }],
+  routes: [{ pattern: `${NAME}.${DOMAIN}`, custom_domain: true }],
   assets: { directory: './public', binding: 'ASSETS', not_found_handling: 'none', run_worker_first: ['/api/*', ...Object.keys(big)] },
 }, null, 2));
 console.log(`.cloudflare/ is ready for ${NAME}.${DOMAIN}. Split files: ${Object.keys(big).join(', ') || 'none'}`);
